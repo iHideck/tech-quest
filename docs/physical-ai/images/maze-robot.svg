@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>迷路のロボットが感じることと、できる動き</title>
+  <desc>ロボットは前・左・右の 3 本の距離センサーで、壁までに空いているマスの数を測る。この図では前が 2、左が 0、右が 1。動きは forward（前へ）・left（左を向いて進む）・right（右を向いて進む）・back（振り返って進む）の 4 つ。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="beam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">迷路のロボットが感じること・できること</text>
+
+  <!-- 迷路の一部。1 マス 34px。# が壁 -->
+  <g fill="#6b7280">
+    <rect x="40" y="64" width="306" height="34"/>
+    <rect x="40" y="302" width="306" height="34"/>
+    <rect x="40" y="98" width="34" height="204"/>
+    <rect x="312" y="98" width="34" height="204"/>
+    <rect x="176" y="98" width="34" height="34"/>
+    <rect x="74" y="132" width="68" height="34"/>
+    <rect x="176" y="132" width="34" height="34"/>
+    <rect x="244" y="132" width="68" height="34"/>
+    <rect x="210" y="166" width="34" height="68"/>
+    <rect x="142" y="200" width="34" height="34"/>
+    <rect x="278" y="200" width="34" height="34"/>
+    <rect x="74" y="234" width="102" height="34"/>
+    <rect x="278" y="234" width="34" height="34"/>
+    <rect x="74" y="268" width="102" height="34"/>
+  </g>
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="74" y1="64" x2="74" y2="336"/>
+    <line x1="108" y1="64" x2="108" y2="336"/>
+    <line x1="142" y1="64" x2="142" y2="336"/>
+    <line x1="176" y1="64" x2="176" y2="336"/>
+    <line x1="210" y1="64" x2="210" y2="336"/>
+    <line x1="244" y1="64" x2="244" y2="336"/>
+    <line x1="278" y1="64" x2="278" y2="336"/>
+    <line x1="312" y1="64" x2="312" y2="336"/>
+    <line x1="40" y1="98" x2="346" y2="98"/>
+    <line x1="40" y1="132" x2="346" y2="132"/>
+    <line x1="40" y1="166" x2="346" y2="166"/>
+    <line x1="40" y1="200" x2="346" y2="200"/>
+    <line x1="40" y1="234" x2="346" y2="234"/>
+    <line x1="40" y1="268" x2="346" y2="268"/>
+    <line x1="40" y1="302" x2="346" y2="302"/>
+  </g>
+  <rect x="40" y="64" width="306" height="272" fill="none" stroke="#9ca3af" stroke-width="2"/>
+
+  <!-- 3 本の光。前（東）は 2 マス、右（南）は 1 マス、左（北）は 0 マス -->
+  <line x1="140" y1="183" x2="206" y2="183" stroke="#ea580c" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#beam)"/>
+  <line x1="125" y1="198" x2="125" y2="230" stroke="#ea580c" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#beam)"/>
+  <polygon points="113,171 113,195 138,183" fill="#2563eb"/>
+
+  <g font-size="13" font-weight="bold" fill="#9a3412" text-anchor="middle">
+    <rect x="94" y="140" width="56" height="22" rx="11" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="122" y="156">左 0</text>
+    <rect x="158" y="140" width="56" height="22" rx="11" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="186" y="156">前 2</text>
+    <rect x="140" y="204" width="56" height="22" rx="11" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="168" y="220">右 1</text>
+  </g>
+  <g font-size="13" fill="#1f2937">
+    <text x="40" y="360"><tspan font-weight="bold" fill="#2563eb">▶</tspan> ロボット（とがった方が前）　<tspan fill="#ea580c" font-weight="bold">- - ▸</tspan> 距離センサーの光</text>
+  </g>
+
+  <!-- センサーの値の札 -->
+  <g font-family="Menlo,Consolas,monospace" font-size="14">
+    <rect x="362" y="74" width="196" height="96" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="378" y="100" fill="#9a3412" font-weight="bold" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15">センサーの値</text>
+    <text x="378" y="124" fill="#1f2937">"front": 2</text>
+    <text x="378" y="144" fill="#1f2937">"left":  0</text>
+    <text x="378" y="164" fill="#1f2937">"right": 1</text>
+  </g>
+  <text x="362" y="196" font-size="13" fill="#4b5563">壁までに空いているマスの数。</text>
+  <text x="362" y="216" font-size="13" fill="#4b5563">すぐ前が壁なら 0。</text>
+
+  <!-- できる動き -->
+  <rect x="580" y="64" width="196" height="272" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="596" y="90" font-size="15" font-weight="bold" fill="#1e40af">できる動き（1 マス）</text>
+  <g>
+    <polygon points="666,190 666,214 691,202" fill="#2563eb"/>
+    <line x1="696" y1="202" x2="740" y2="202" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="676" y1="186" x2="676" y2="140" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="676" y1="218" x2="676" y2="264" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="660" y1="202" x2="616" y2="202" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+  <g font-family="Menlo,Consolas,monospace" font-size="13" fill="#1f2937" text-anchor="middle">
+    <text x="676" y="126">left</text>
+    <text x="676" y="284">right</text>
+    <text x="744" y="230">forward</text>
+    <text x="612" y="230">back</text>
+  </g>
+  <g font-size="13" fill="#1e3a8a">
+    <text x="596" y="312">向きを変えて 1 マス進む。</text>
+    <text x="596" y="328">ぶつかると、そこで終わり</text>
+  </g>
+
+  <!-- 画面の記号 -->
+  <g font-size="13" fill="#1f2937">
+    <text x="362" y="252" font-weight="bold" font-size="15" fill="#374151">画面の記号</text>
+    <text x="362" y="276"><tspan font-family="Menlo,Consolas,monospace" font-weight="bold">#</tspan> 壁　<tspan font-family="Menlo,Consolas,monospace" font-weight="bold">S</tspan> スタート　<tspan font-family="Menlo,Consolas,monospace" font-weight="bold">G</tspan> 出口</text>
+    <text x="362" y="298"><tspan font-family="Menlo,Consolas,monospace" font-weight="bold">^ &gt; v &lt;</tspan> ロボットと向き</text>
+    <text x="362" y="320"><tspan font-family="Menlo,Consolas,monospace" font-weight="bold">.</tspan> 通った所　<tspan font-family="Menlo,Consolas,monospace" font-weight="bold">X</tspan> ぶつかった所</text>
+  </g>
+</svg>

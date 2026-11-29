@@ -1,0 +1,9 @@
+title = "ノイズに負けない距離計"
+goal = "~/missions/physical-ai-02/filter.py に Filter を書き、かたよりの分からない距離センサーで、5 回の走りの誤差（RMSE）の平均を 0.04 m より小さくする"
+lesson = "physical-ai/02-sensors.md"
+workdir = "~/missions/physical-ai-02"
+hints = [
+  "calib.csv は、壁からちょうど 1.000 m の所で測った値です。平均から 1.000 を引くと、このセンサーのかたよりになります。レッスンの「かたよりを測る」と同じ計算です",
+  "移動平均や指数平滑では、0.04 m を切れません。車輪の速さ speed で動いた分を足す、カルマンフィルターを使いましょう",
+  "レッスンの kalman.py を filter.py に写し、BIAS を calib.csv から求めた値に変えます。R は calib.csv の標準偏差の 2 乗です",
+]

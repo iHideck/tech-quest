@@ -1,0 +1,9 @@
+title = "最短ルートで荷物を届けよ"
+goal = "~/missions/physical-ai-04/astar.py を A* に作りかえ、毎回ちがう 5 枚の倉庫の地図で、壁を通らない最短の道を出す。調べるマスは、ダイクストラ法の 95% より少なくする"
+lesson = "physical-ai/04-path-planning.md"
+workdir = "~/missions/physical-ai-04"
+hints = [
+  "A* の優先度は「スタートからの道のり g」と「ゴールまでの見積もり h」の和です。astar.py の中身は、今はダイクストラ法のままです",
+  "heuristic(a, b) には、レッスンの greedy.py の distance と同じ、マンハッタン距離を書きます。上下左右にしか動けないので、本当の道のりより大きくなりません",
+  "優先度を決める 2 か所（frontier の最初の値と heappush）を、道のり + heuristic(マス, goal) に直します",
+]

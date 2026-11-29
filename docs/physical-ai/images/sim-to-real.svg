@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>シミュレーションで学んで現実へ</title>
+  <desc>シミュレーターの中で、重さ・床のすべりやすさ・センサーのノイズ・光を毎回少しずつ変えた世界をたくさん作り、その全部でうまくいく動き方を学ぶ（ドメインランダム化）。本物の世界は、その中の少しちがう世界の 1 つとして扱えるので、学んだ動き方がそのまま通じやすい。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="380" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">シミュレーションで学んで現実へ</text>
+
+  <text x="24" y="72" font-size="15" font-weight="bold" fill="#5b21b6">シミュレーターの中（何万回も試せる）</text>
+  <g font-size="13" fill="#1f2937">
+    <rect x="60" y="104" width="250" height="150" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="44" y="92" width="250" height="150" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="28" y="80" width="250" height="150" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="44" y="106" font-weight="bold" fill="#5b21b6">世界 1・世界 2・世界 3 …</text>
+    <text x="44" y="132">重さ</text><text x="150" y="132">0.9 〜 1.1 倍</text>
+    <text x="44" y="154">すべりやすさ</text><text x="150" y="154">少 〜 多</text>
+    <text x="44" y="176">ノイズ</text><text x="150" y="176">少 〜 多</text>
+    <text x="44" y="198">光</text><text x="150" y="198">明るい 〜 暗い</text>
+    <text x="44" y="220" fill="#5b21b6">毎回、少しずつ変える</text>
+  </g>
+  <text x="28" y="286" font-size="14" font-weight="bold" fill="#5b21b6">ドメインランダム化</text>
+  <text x="28" y="308" font-size="13" fill="#1f2937">ちがう世界の全部で</text>
+  <text x="28" y="328" font-size="13" fill="#1f2937">うまくいく動き方を学ぶ</text>
+
+  <line x1="318" y1="170" x2="392" y2="170" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="396" y="120" width="140" height="100" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="466" y="160" font-size="15" font-weight="bold" fill="#1e40af" text-anchor="middle">学んだ</text>
+  <text x="466" y="184" font-size="15" font-weight="bold" fill="#1e40af" text-anchor="middle">動き方</text>
+
+  <line x1="536" y1="170" x2="606" y2="170" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="610" y="72" font-size="15" font-weight="bold" fill="#166534">本物の世界</text>
+  <rect x="610" y="80" width="166" height="180" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <g font-size="13" fill="#1f2937">
+    <text x="626" y="110">重さ</text><text x="718" y="110">1.04 倍</text>
+    <text x="626" y="134">すべりやすさ</text><text x="718" y="134">ふつう</text>
+    <text x="626" y="158">ノイズ</text><text x="718" y="158">やや多い</text>
+    <text x="626" y="182">光</text><text x="718" y="182">少し暗い</text>
+    <text x="626" y="214" fill="#166534" font-weight="bold">シミュレーターで</text>
+    <text x="626" y="236" fill="#166534" font-weight="bold">見た範囲の中にある</text>
+  </g>
+  <text x="610" y="292" font-size="13" fill="#1f2937">本物とシミュレーターの</text>
+  <text x="610" y="312" font-size="13" fill="#1f2937">ちがい（sim-to-real の</text>
+  <text x="610" y="332" font-size="13" fill="#1f2937">ギャップ）に強くなる</text>
+</svg>

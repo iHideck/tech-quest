@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>倉庫ロボットの頭脳のしくみ</title>
+  <desc>倉庫の地図から、plan（04 の経路計画）で道を探し、曲がり角ごとの区間に分ける。区間ごとに、距離センサーで止まる所までの残りを測り、Filter（02）で見積もり、GAINS の PID（03）でモーターの力を決める。動くと残りの距離が変わるので、また測る。止まったら次の区間へ進み、荷物を運ぶ。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="440" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">倉庫ロボットの頭脳のしくみ</text>
+
+  <!-- 上の段: 道を決める -->
+  <text x="24" y="70" font-size="14" font-weight="bold" fill="#374151">動く前に、道を決める</text>
+  <rect x="24" y="82" width="200" height="80" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <text x="124" y="114" font-size="15" font-weight="bold" fill="#374151" text-anchor="middle">倉庫の地図</text>
+  <text x="124" y="138" font-size="13" fill="#1f2937" text-anchor="middle">D 出荷口・P 荷物・# 棚</text>
+  <line x1="224" y1="122" x2="286" y2="122" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="290" y="82" width="220" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="400" y="110" font-size="15" font-weight="bold" fill="#166534" text-anchor="middle">plan（04 経路計画）</text>
+  <text x="400" y="134" font-size="13" fill="#1f2937" text-anchor="middle">棚を通らない最短の道</text>
+  <text x="400" y="152" font-size="13" fill="#1f2937" text-anchor="middle">A* で探す</text>
+  <line x1="510" y1="122" x2="572" y2="122" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="576" y="82" width="200" height="80" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <text x="676" y="110" font-size="15" font-weight="bold" fill="#374151" text-anchor="middle">曲がり角で区切る</text>
+  <text x="676" y="134" font-size="13" fill="#1f2937" text-anchor="middle">北へ 5 m → 東へ 12 m</text>
+  <text x="676" y="152" font-size="13" fill="#1f2937" text-anchor="middle">→ …</text>
+
+  <path d="M676,162 V198 H400 V218" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="560" y="190" font-size="13" fill="#4b5563" text-anchor="middle">区間ごとに、止まる所までの残りを 0 にする</text>
+
+  <!-- 下の段: 区間を走って止まる -->
+  <rect x="24" y="222" width="752" height="196" rx="12" fill="#f9fafb" stroke="#d1d5db" stroke-dasharray="6 4"/>
+  <text x="40" y="246" font-size="14" font-weight="bold" fill="#374151">1 つの区間を走って止まる（1 秒に 10 回まわる）</text>
+  <g text-anchor="middle">
+    <rect x="44" y="262" width="160" height="84" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <text x="124" y="290" font-size="15" font-weight="bold" fill="#115e59">距離センサー</text>
+    <text x="124" y="312" font-size="13" fill="#1f2937">残りの距離を測る</text>
+    <text x="124" y="332" font-size="13" fill="#1f2937">ノイズとかたより</text>
+
+    <rect x="232" y="262" width="160" height="84" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="312" y="290" font-size="15" font-weight="bold" fill="#1e40af">Filter（02）</text>
+    <text x="312" y="312" font-size="13" fill="#1f2937">かたよりを引き</text>
+    <text x="312" y="332" font-size="13" fill="#1f2937">ノイズをならす</text>
+
+    <rect x="420" y="262" width="160" height="84" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="500" y="290" font-size="15" font-weight="bold" fill="#5b21b6">GAINS（03）</text>
+    <text x="500" y="312" font-size="13" fill="#1f2937">PID でモーターの</text>
+    <text x="500" y="332" font-size="13" fill="#1f2937">力を決める</text>
+
+    <rect x="608" y="262" width="148" height="84" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="682" y="290" font-size="15" font-weight="bold" fill="#9a3412">モーター</text>
+    <text x="682" y="312" font-size="13" fill="#1f2937">進む・ブレーキ</text>
+    <text x="682" y="332" font-size="13" fill="#1f2937">重さと摩擦がある</text>
+  </g>
+  <line x1="204" y1="304" x2="228" y2="304" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="392" y1="304" x2="416" y2="304" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="580" y1="304" x2="604" y2="304" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M682,346 V392 H124 V350" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="403" y="384" font-size="13" fill="#4b5563" text-anchor="middle">動くと、残りの距離が変わる。止まったら、次の区間へ</text>
+</svg>

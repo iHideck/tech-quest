@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>強化学習の輪</title>
+  <desc>エージェント（ロボット）が行動を選ぶと、環境（倉庫）が変わり、次の状態と報酬が返ってくる。エージェントは、もらった報酬で Q 表を直し、また行動を選ぶ。これを何千回もくり返して、報酬が多くなる動き方を学ぶ。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">強化学習の輪</text>
+
+  <!-- エージェント -->
+  <rect x="24" y="70" width="300" height="300" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="44" y="100" font-size="17" font-weight="bold" fill="#1e40af">エージェント（ロボット）</text>
+  <text x="44" y="124" font-size="13" fill="#1f2937">マスごと・向きごとの値 Q を覚える</text>
+  <g font-size="13" fill="#1f2937" text-anchor="middle">
+    <rect x="44" y="140" width="260" height="128" fill="#ffffff" stroke="#93c5fd"/>
+    <line x1="44" y1="166" x2="304" y2="166" stroke="#93c5fd"/>
+    <line x1="44" y1="192" x2="304" y2="192" stroke="#93c5fd"/>
+    <line x1="44" y1="218" x2="304" y2="218" stroke="#93c5fd"/>
+    <line x1="44" y1="244" x2="304" y2="244" stroke="#93c5fd"/>
+    <line x1="104" y1="140" x2="104" y2="268" stroke="#93c5fd"/>
+    <line x1="154" y1="140" x2="154" y2="268" stroke="#93c5fd"/>
+    <line x1="204" y1="140" x2="204" y2="268" stroke="#93c5fd"/>
+    <line x1="254" y1="140" x2="254" y2="268" stroke="#93c5fd"/>
+    <text x="74" y="158" font-weight="bold">マス</text>
+    <text x="129" y="158" font-weight="bold">^</text>
+    <text x="179" y="158" font-weight="bold">v</text>
+    <text x="229" y="158" font-weight="bold">&lt;</text>
+    <text x="279" y="158" font-weight="bold">&gt;</text>
+    <text x="74" y="184" font-family="Menlo,Consolas,monospace">(0,0)</text>
+    <text x="129" y="184">-5.4</text><text x="179" y="184">-4.9</text><text x="229" y="184">-5.5</text>
+    <rect x="254" y="166" width="50" height="26" fill="#bfdbfe"/>
+    <text x="279" y="184" font-weight="bold">-4.7</text>
+    <text x="74" y="210" font-family="Menlo,Consolas,monospace">(0,1)</text>
+    <text x="129" y="210">-5.0</text><text x="179" y="210">-4.4</text><text x="229" y="210">-5.4</text>
+    <rect x="254" y="192" width="50" height="26" fill="#bfdbfe"/>
+    <text x="279" y="210" font-weight="bold">-3.9</text>
+    <text x="74" y="236" font-family="Menlo,Consolas,monospace">…</text>
+    <text x="129" y="236">…</text><text x="179" y="236">…</text><text x="229" y="236">…</text><text x="279" y="236">…</text>
+    <text x="74" y="262" font-family="Menlo,Consolas,monospace">(4,8)</text>
+    <text x="129" y="262">6.8</text><text x="179" y="262">8.1</text><text x="229" y="262">6.8</text>
+    <rect x="254" y="244" width="50" height="24" fill="#bfdbfe"/>
+    <text x="279" y="262" font-weight="bold">9.9</text>
+  </g>
+  <text x="44" y="296" font-size="13" fill="#1f2937">いちばん大きい Q の向きへ進む</text>
+  <text x="44" y="318" font-size="13" fill="#1f2937">練習中は、ときどき（10%）</text>
+  <text x="44" y="338" font-size="13" fill="#1f2937">わざとでたらめに動いて試す</text>
+
+  <!-- 環境 -->
+  <rect x="476" y="70" width="300" height="300" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="496" y="100" font-size="17" font-weight="bold" fill="#166534">環境（倉庫）</text>
+  <g font-family="Menlo,Consolas,monospace" font-size="16" fill="#1f2937">
+    <text x="508" y="140">S . . . . . . . .</text>
+    <text x="508" y="164">. . # # . . . . .</text>
+    <text x="508" y="188">. . # # . . # # .</text>
+    <text x="508" y="212">. . . . . . # # .</text>
+    <text x="508" y="236">. . . . . . . . G</text>
+  </g>
+  <text x="496" y="272" font-size="13" fill="#1f2937">ロボットが動くと、いる場所が変わる</text>
+  <text x="496" y="294" font-size="13" fill="#1f2937">床がすべって、横へずれることもある</text>
+  <text x="496" y="326" font-size="13" fill="#166534" font-weight="bold">報酬の例</text>
+  <text x="496" y="348" font-size="13" fill="#1f2937">ゴール +10　1 歩ごとに −1</text>
+
+  <!-- 矢印 -->
+  <path d="M324,150 H472" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="400" y="140" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">① 行動</text>
+  <text x="400" y="172" font-size="13" fill="#4b5563" text-anchor="middle">上・下・左・右</text>
+  <path d="M476,290 H328" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="400" y="280" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">② 状態と報酬</text>
+  <text x="400" y="312" font-size="13" fill="#4b5563" text-anchor="middle">次のマスと、ほうび</text>
+  <text x="400" y="226" font-size="13" fill="#374151" text-anchor="middle">③ もらった報酬で</text>
+  <text x="400" y="246" font-size="13" fill="#374151" text-anchor="middle">Q を直す</text>
+</svg>

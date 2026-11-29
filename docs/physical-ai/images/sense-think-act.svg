@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>感じる・考える・動く の輪</title>
+  <desc>フィジカルAI は、センサーでまわりを感じ、頭脳で次の動きを考え、モーターなどで世界を動かす。動くと世界が変わるので、また感じ直す。この輪を止まらずに回し続ける。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="440" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">感じる・考える・動く の輪</text>
+
+  <g text-anchor="middle">
+    <rect x="280" y="58" width="240" height="96" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="400" y="88" font-size="17" font-weight="bold" fill="#1e40af">① 感じる（センサー）</text>
+    <text x="400" y="114" font-size="13" fill="#1f2937">カメラ・距離センサー</text>
+    <text x="400" y="136" font-size="13" fill="#1f2937">傾きのセンサー・GPS</text>
+
+    <rect x="540" y="182" width="240" height="96" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="660" y="212" font-size="17" font-weight="bold" fill="#5b21b6">② 考える（頭脳）</text>
+    <text x="660" y="238" font-size="13" fill="#1f2937">人が書いたルール・地図</text>
+    <text x="660" y="260" font-size="13" fill="#1f2937">データから学んだモデル</text>
+
+    <rect x="280" y="306" width="240" height="96" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="400" y="336" font-size="17" font-weight="bold" fill="#9a3412">③ 動く（アクチュエーター）</text>
+    <text x="400" y="362" font-size="13" fill="#1f2937">車輪やプロペラのモーター</text>
+    <text x="400" y="384" font-size="13" fill="#1f2937">ロボットの腕の関節</text>
+
+    <rect x="20" y="182" width="240" height="96" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="140" y="212" font-size="17" font-weight="bold" fill="#166534">世界（まわり）</text>
+    <text x="140" y="238" font-size="13" fill="#1f2937">壁・床・人・物</text>
+    <text x="140" y="260" font-size="13" fill="#1f2937">重さ・勢い・すべり</text>
+
+    <text x="400" y="218" font-size="15" font-weight="bold" fill="#374151">この輪を</text>
+    <text x="400" y="242" font-size="15" font-weight="bold" fill="#374151">止まらずに</text>
+    <text x="400" y="266" font-size="15" font-weight="bold" fill="#374151">回し続ける</text>
+  </g>
+
+  <path d="M520,112 L600,180" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="570" y="128" font-size="13" fill="#4b5563">センサーの値</text>
+  <path d="M600,280 L522,346" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="572" y="338" font-size="13" fill="#4b5563">動きの命令</text>
+  <path d="M280,346 L200,280" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="228" y="338" font-size="13" fill="#4b5563" text-anchor="end">力をかける</text>
+  <path d="M200,180 L278,112" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="228" y="128" font-size="13" fill="#4b5563" text-anchor="end">光・音・揺れ</text>
+  <text x="228" y="148" font-size="13" fill="#6b7280" text-anchor="end">（動くと世界が変わる）</text>
+</svg>
