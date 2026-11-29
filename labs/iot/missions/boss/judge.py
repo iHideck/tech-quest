@@ -110,7 +110,10 @@ def retained_summary() -> bytes | None:
 def main(argv: list[str]) -> None:
     state, pid, log = Path(argv[0]), int(argv[1]), Path(argv[2])
     plan = read_plan(state)
-    names = [d["id"] for d in plan["devices"]]
+    cut, water, revive = (
+        next(d["id"] for d in plan["devices"] if d["role"] == role)
+        for role in ("cut", "water", "revive")
+    )
     watered: set[str] = set()
 
     board = Board()
@@ -157,15 +160,15 @@ def main(argv: list[str]) -> None:
 
     wait_for("見張りを始めた")
 
-    set_power(names[0], False)
-    wait_for(f"{names[0]} の電池が切れた")
+    set_power(cut, False)
+    wait_for(f"{cut} の電池が切れた")
 
-    client.publish(f"{FARM}/{names[1]}/command", "water", qos=1)
-    watered.add(names[1])
-    wait_for(f"{names[1]} に水をまいた")
+    client.publish(f"{FARM}/{water}/command", "water", qos=1)
+    watered.add(water)
+    wait_for(f"{water} に水をまいた")
 
-    set_power(names[4], True)
-    wait_for(f"{names[4]} が電池を替えて戻ってきた")
+    set_power(revive, True)
+    wait_for(f"{revive} が電池を替えて戻ってきた")
 
     client.disconnect()
     client.loop_stop()

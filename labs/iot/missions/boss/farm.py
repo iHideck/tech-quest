@@ -23,19 +23,29 @@ FARM = "lab/iot-boss/farm"
 CROPS = ["tomato", "basil", "berry", "lettuce", "pepper", "mint", "melon", "carrot", "onion"]
 
 
+# 温室ごとの、はじめの様子と、採点で起こす出来事（role）。dry は、水分が 30 より小さい温室
+ROLES = [
+    {"role": "cut", "dry": True, "power": True},
+    {"role": "water", "dry": True, "power": True},
+    {"role": None, "dry": False, "power": True},
+    {"role": None, "dry": False, "power": True},
+    {"role": "revive", "dry": True, "power": False},
+    {"role": None, "dry": False, "power": False},
+]
+
+
 def new_plan(rng: random.Random) -> dict:
-    names = [f"{crop}-{rng.randint(1, 9)}" for crop in rng.sample(CROPS, 6)]
-    # 前の 4 台が動いていて、そのうち 2 台がのどが渇いている。後ろの 2 台は夜のうちに落ちた
-    dry = [True, True, False, False, True, False]
+    names = [f"{crop}-{rng.randint(1, 9)}" for crop in rng.sample(CROPS, len(ROLES))]
     return {
         "devices": [
             {
                 "id": name,
-                "moisture": float(rng.randint(15, 25) if is_dry else rng.randint(45, 70)),
+                "role": spec["role"],
+                "moisture": float(rng.randint(15, 25) if spec["dry"] else rng.randint(45, 70)),
                 "temperature": float(rng.randint(16, 26)),
-                "power": index < 4,
+                "power": spec["power"],
             }
-            for index, (name, is_dry) in enumerate(zip(names, dry, strict=True))
+            for name, spec in zip(names, ROLES, strict=True)
         ]
     }
 
