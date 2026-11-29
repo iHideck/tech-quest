@@ -3,7 +3,7 @@
 ブラウザの中だけで動く、小さなブローカーです。送ったメッセージが、ブローカーを通ってだれに届くかが、動いて見えます。
 
 <div class="playground" data-playground="iot">
-<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/__REPO__/iot/playground/">サイトで開く</a></p>
+<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/tech-quest/iot/playground/">サイトで開く</a></p>
 </div>
 
 ## 試してみよう

@@ -52,10 +52,10 @@ mosquitto_sub -h mqtt -t '$SYS/broker/version' -C 1
 ```
 
 ```text
-mosquitto version 2.0.22
+mosquitto version 2.0.23
 ```
 
-`mosquitto_sub` は、トピックを購読して、届いたメッセージを画面に出すコマンドです。
+版の数字は、ブローカーを新しくすると変わります。`mosquitto_sub` は、トピックを購読して、届いたメッセージを画面に出すコマンドです。
 
 | オプション | 意味 |
 |---|---|
