@@ -303,7 +303,7 @@ curl -sv http://web/news/
 > Accept: */*
 >
 < HTTP/1.1 200 OK
-< Server: nginx/1.30.8
+< Server: nginx/1.31.10
 < Date: Sun, 29 Nov 2026 02:53:37 GMT
 < Content-Type: text/html
 < Content-Length: 208
@@ -335,7 +335,7 @@ printf 'GET /news/ HTTP/1.1\r\nHost: web\r\nConnection: close\r\n\r\n' | nc web 
 
 ```text
 HTTP/1.1 200 OK
-Server: nginx/1.30.8
+Server: nginx/1.31.10
 Date: Sun, 29 Nov 2026 02:53:37 GMT
 Content-Type: text/html
 Content-Length: 208
@@ -377,7 +377,7 @@ curl -sI http://web/news
 
 ```text
 HTTP/1.1 301 Moved Permanently
-Server: nginx/1.30.8
+Server: nginx/1.31.10
 Date: Sun, 29 Nov 2026 02:53:37 GMT
 Content-Type: text/html
 Content-Length: 169
