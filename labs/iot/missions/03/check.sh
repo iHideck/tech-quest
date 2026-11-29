@@ -9,6 +9,7 @@ require_workdir
 secret="/var/lib/lab/$MISSION_ID/device-id"
 [ -f "$secret" ] || fail "準備の記録がありません。lab reset $MISSION_ID でやり直してください"
 [ -f "$WORK_DIR/device.py" ] || fail "device.py がありません。lab reset $MISSION_ID で作り直せます"
+refuse_if_running device.py
 topic="lab/iot-03/$(cat "$secret")/status"
 
 # 保持かどうかに関わらず、届いたものをすべて書き残す。保持し忘れを見分けるのに使う

@@ -16,6 +16,13 @@ retained() {
   fi
 }
 
+# 同じプログラムを学ぶ人がほかのターミナルで動かしていると、採点の値が混ざるので、止めてもらう
+refuse_if_running() {
+  if pgrep -u "$LAB_USER" -f "python.*$1" >/dev/null; then
+    fail "$1 が、ほかのターミナルで動いています。止めてから、もう一度 lab check $MISSION_ID を打ってください"
+  fi
+}
+
 # 学ぶ人のプログラムを、作業場所で裏に動かす。PID は LEARNER_PID、出力は LEARNER_LOG に入る。
 # setpriv は exec するので、LEARNER_PID がプログラムそのものになり、kill -9 で電源を切ったようにできる
 start_learner() {
