@@ -11,6 +11,9 @@ for candidate in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" 
   if command -v "$candidate" >/dev/null 2>&1 || [ -x "$candidate" ]; then chrome="$candidate"; fi
 done
 [ -n "$chrome" ] || { echo "Chrome が見つかりません。CHROME=<パス> で指定してください" >&2; exit 1; }
+# 開いている Chrome とぶつからないよう、使い捨てのプロフィールで動かす
+profile="$(mktemp -d)"
+trap 'rm -rf "$profile"' EXIT
 for svg in "$@"; do
   abs="$(cd "$(dirname "$svg")" && pwd)/$(basename "$svg")"
   read -r width height < <(sed -n 's/.*viewBox="0 0 \([0-9.]*\) \([0-9.]*\)".*/\1 \2/p' "$abs" | head -1)
@@ -20,6 +23,7 @@ for svg in "$@"; do
 <img src="file://$abs" width="$width"><div><img src="file://$abs" width="$width"></div>
 HTML
   "$chrome" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files \
+    --user-data-dir="$profile" --no-first-run \
     --window-size="$((${width%.*} + 96)),$((${height%.*} * 2 + 120))" \
     --screenshot="$out/$(basename "$svg" .svg).png" "file://$page" >/dev/null 2>&1
   echo "$out/$(basename "$svg" .svg).png"
