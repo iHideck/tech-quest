@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>Linux コースの地図</title>
+  <desc>01 シェルとファイルの地図、02 テキストを自在に扱う、03 ユーザーと権限、04 プロセスとシグナル、05 シェルスクリプトで自動化、と 1 本の道を進み、最後にボス戦「サーバーの不調を直せ」がある。どの回にも、ミッションが 1 つある。</desc>
+  <rect width="800" height="350" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">Linux コースの地図</text>
+
+  <path d="M24,112 H662 C776,112 776,272 662,272 H138" fill="none" stroke="#e5e7eb" stroke-width="18" stroke-linecap="round"/>
+  <path d="M24,112 H662 C776,112 776,272 662,272 H138" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="8 8"/>
+
+  <g stroke-width="2">
+    <rect x="24" y="72" width="228" height="80" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="286" y="72" width="228" height="80" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="548" y="72" width="228" height="80" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="548" y="232" width="228" height="80" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="286" y="232" width="228" height="80" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="24" y="232" width="228" height="80" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+  </g>
+
+  <g font-size="13" font-weight="bold" fill="#1e40af">
+    <text x="40" y="102">01 シェルとファイルの地図</text>
+    <text x="302" y="102">02 テキストを自在に扱う</text>
+    <text x="564" y="102">03 ユーザーと権限</text>
+    <text x="564" y="262">04 プロセスとシグナル</text>
+    <text x="302" y="262">05 シェルスクリプトで自動化</text>
+    <text x="40" y="262" fill="#991b1b">ボス戦</text>
+  </g>
+
+  <g fill="#ea580c">
+    <path d="M42,118 V138 M42,118 L54,123 L42,128 z"/>
+    <path d="M304,118 V138 M304,118 L316,123 L304,128 z"/>
+    <path d="M566,118 V138 M566,118 L578,123 L566,128 z"/>
+    <path d="M566,278 V298 M566,278 L578,283 L566,288 z"/>
+    <path d="M304,278 V298 M304,278 L316,283 L304,288 z"/>
+    <path d="M42,278 V298 M42,278 L54,283 L42,288 z" fill="#dc2626"/>
+  </g>
+  <g stroke="#ea580c" stroke-width="2">
+    <line x1="42" y1="118" x2="42" y2="138"/>
+    <line x1="304" y1="118" x2="304" y2="138"/>
+    <line x1="566" y1="118" x2="566" y2="138"/>
+    <line x1="566" y1="278" x2="566" y2="298"/>
+    <line x1="304" y1="278" x2="304" y2="298"/>
+    <line x1="42" y1="278" x2="42" y2="298" stroke="#dc2626"/>
+  </g>
+  <g font-size="13" fill="#1e3a8a">
+    <text x="62" y="133">迷子の宝を探せ</text>
+    <text x="324" y="133">アクセスログの犯人を探せ</text>
+    <text x="586" y="133">秘密の日記を守れ</text>
+    <text x="586" y="293">暴走プロセスを止めろ</text>
+    <text x="324" y="293">バックアップ係を作れ</text>
+    <text x="62" y="293" fill="#7f1d1d">サーバーの不調を直せ</text>
+  </g>
+
+  <g font-size="13" fill="#6b7280">
+    <text x="24" y="64">スタート</text>
+    <text x="24" y="334">ゴール</text>
+  </g>
+  <text x="776" y="334" font-size="13" fill="#6b7280" text-anchor="end">旗はミッション。lab start で始める</text>
+</svg>

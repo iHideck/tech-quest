@@ -1,0 +1,9 @@
+title = "サーバーの不調を直せ"
+goal = "/srv/shop のお店が開かない。不調をすべて直して ./start.sh で開店させ、curl http://127.0.0.1:<ポート>/ で本日のおすすめが出るようにする"
+lesson = "linux/boss.md"
+workdir = "/srv/shop"
+hints = [
+  "cd /srv/shop で入り、./start.sh のエラーの文を読みます。1 つ直したら、もう一度 ./start.sh を打ちましょう。不調は 1 つではありません",
+  "No space left on device はディスクがいっぱい（df -h、ls -lh logs）、Permission denied は権限（ls -l shop.conf、sudo chown）、Address already in use はポートをほかのプロセスが使っている、という意味です",
+  "ポートをふさぐプロセスは ps aux | grep <ポート> で探します。止めても生き返るなら、pstree -p で親を探し、親から止めます（sudo kill）",
+]

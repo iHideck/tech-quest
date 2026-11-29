@@ -60,8 +60,10 @@ ls /
 ```
 
 ```text
-bin   dev  home  lib    mnt  proc  run   srv  tmp  var
-boot  etc  labs  media  opt  root  sbin  sys  usr  workspace
+bin                etc   lib.usr-is-merged  proc  sbin.usr-is-merged  usr
+bin.usr-is-merged  home  media              root  srv                 var
+boot               labs  mnt                run   sys                 workspace
+dev                lib   opt                sbin  tmp
 ```
 
 `ls` は、フォルダの中身を並べます。図の木と同じ名前が見つかりますね。`-l` を付けると、大きさや持ち主などの詳しいことも出ます。
