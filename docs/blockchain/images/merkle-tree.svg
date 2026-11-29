@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>マークルツリーで、データを 1 つのハッシュにまとめる</title>
+  <desc>4 つのデータをそれぞれ SHA-256 にかけて葉にし、葉を 2 つずつつないでハッシュにして段 1 を作り、段 1 の 2 つをつないでハッシュにしたものがマークルルート（根）になる。bob -> carol 3 を書きかえると、その葉と、上の段 1 と、根のハッシュが変わり、ほかのハッシュは変わらない。</desc>
+  <rect width="800" height="430" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">マークルツリーで、データを 1 つのハッシュにまとめる</text>
+
+  <g fill="none" stroke-width="2">
+    <path d="M171,298 V266 M511,298 V266 M681,298 V266" stroke="#9ca3af"/>
+    <path d="M511,220 V204 H681 V220 M596,204 V188" stroke="#9ca3af"/>
+    <path d="M596,142 V126 H426 V110" stroke="#9ca3af"/>
+    <path d="M171,220 V204 H256" stroke="#9ca3af"/>
+    <path d="M341,298 V266 M341,220 V204 H256 V188 M256,142 V126 H426 V110" stroke="#ea580c" stroke-width="3"/>
+  </g>
+
+  <g font-size="14" font-weight="bold" fill="#4b5563">
+    <text x="24" y="88">根</text>
+    <text x="24" y="169">段 1</text>
+    <text x="24" y="247">葉</text>
+    <text x="24" y="325">データ</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="326" y="58" width="200" height="52" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="426" y="79" font-size="13" font-weight="bold" fill="#9a3412">マークルルート</text>
+    <text x="426" y="99" font-size="14" fill="#9a3412" font-family="Menlo,Consolas,monospace">37f68595…</text>
+
+    <rect x="171" y="142" width="170" height="46" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="256" y="171" font-size="14" fill="#9a3412" font-family="Menlo,Consolas,monospace">3c0fe386…</text>
+    <rect x="511" y="142" width="170" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="596" y="171" font-size="14" fill="#1e40af" font-family="Menlo,Consolas,monospace">ad0b2965…</text>
+
+    <rect x="96" y="220" width="150" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="171" y="249" font-size="14" fill="#1e40af" font-family="Menlo,Consolas,monospace">2bff7b9f…</text>
+    <rect x="266" y="220" width="150" height="46" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="341" y="249" font-size="14" fill="#9a3412" font-family="Menlo,Consolas,monospace">46c32978…</text>
+    <rect x="436" y="220" width="150" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="511" y="249" font-size="14" fill="#1e40af" font-family="Menlo,Consolas,monospace">34fd69e7…</text>
+    <rect x="606" y="220" width="150" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="681" y="249" font-size="14" fill="#1e40af" font-family="Menlo,Consolas,monospace">b85ba406…</text>
+
+    <g font-size="13" font-family="Menlo,Consolas,monospace">
+      <rect x="96" y="298" width="150" height="46" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+      <text x="171" y="326" fill="#1f2937">alice -&gt; bob 5</text>
+      <rect x="266" y="298" width="150" height="46" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+      <text x="341" y="326" fill="#9a3412">bob -&gt; carol 3</text>
+      <rect x="436" y="298" width="150" height="46" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+      <text x="511" y="326" fill="#1f2937">carol -&gt; dave 1</text>
+      <rect x="606" y="298" width="150" height="46" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+      <text x="681" y="326" fill="#1f2937">dave -&gt; alice 2</text>
+    </g>
+  </g>
+
+  <text x="24" y="384" font-size="13" fill="#4b5563">葉は、データ 1 つずつの SHA-256。上の段は、下の 2 つのハッシュをつないだ文字の SHA-256。</text>
+  <text x="24" y="406" font-size="13" font-weight="bold" fill="#9a3412">bob -&gt; carol 3 を書きかえると、橙の道（葉・段 1・根）のハッシュが変わる。ほかは変わらない。</text>
+</svg>
