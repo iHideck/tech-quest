@@ -1,0 +1,9 @@
+title = "改ざんされたファイルを探せ"
+goal = "~/missions/blockchain-01/files の 30 個のレシートのうち、ハッシュの一覧 SHA256SUMS を作ったあとで書きかえられた 1 つを見つけ、その名前を answer.txt に書く"
+lesson = "blockchain/01-hash.md"
+workdir = "~/missions/blockchain-01"
+hints = [
+  "cd ~/missions/blockchain-01 で作業場所に入り、cat SHA256SUMS で一覧を見ましょう。左がハッシュ、右がファイルの名前です",
+  "sha256sum -c SHA256SUMS と打つと、一覧のハッシュと、今のファイルのハッシュを 1 つずつ比べます。合わないファイルには FAILED と出ます",
+  "FAILED と出たファイルの名前を answer.txt に書きます。例: echo files/receipt-01.txt > answer.txt",
+]
