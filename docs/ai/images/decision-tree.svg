@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>決定木は、質問をくり返す木</title>
+  <desc>左は 0 番の手書きの数字（答え 0）の 8×8 の画像で、真ん中の点 36、その上の点 28、右上の点 21 に印がある。右は深さ 2 の決定木。点 36 のインクが 0.5 以下なら、点 28 のインクが 4.5 以下で 0、そうでなければ 9。点 36 にインクがあれば、点 21 のインクが 0.5 以下で 6、そうでなければ 7。0 番の画像は、点 36 も点 28 も白なので、0 にたどり着く。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">決定木は、質問をくり返す木</text>
+  <g stroke="#e5e7eb" stroke-width="1">
+    <rect x="40" y="70" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="68" y="70" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="96" y="70" width="28" height="28" fill="#1f2937" fill-opacity="0.31"/>
+    <rect x="124" y="70" width="28" height="28" fill="#1f2937" fill-opacity="0.81"/>
+    <rect x="152" y="70" width="28" height="28" fill="#1f2937" fill-opacity="0.56"/>
+    <rect x="180" y="70" width="28" height="28" fill="#1f2937" fill-opacity="0.06"/>
+    <rect x="208" y="70" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="236" y="70" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="40" y="98" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="68" y="98" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="96" y="98" width="28" height="28" fill="#1f2937" fill-opacity="0.81"/>
+    <rect x="124" y="98" width="28" height="28" fill="#1f2937" fill-opacity="0.94"/>
+    <rect x="152" y="98" width="28" height="28" fill="#1f2937" fill-opacity="0.62"/>
+    <rect x="180" y="98" width="28" height="28" fill="#1f2937" fill-opacity="0.94"/>
+    <rect x="208" y="98" width="28" height="28" fill="#1f2937" fill-opacity="0.31"/>
+    <rect x="236" y="98" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="40" y="126" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="68" y="126" width="28" height="28" fill="#1f2937" fill-opacity="0.19"/>
+    <rect x="96" y="126" width="28" height="28" fill="#1f2937" fill-opacity="0.94"/>
+    <rect x="124" y="126" width="28" height="28" fill="#1f2937" fill-opacity="0.12"/>
+    <rect x="152" y="126" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="180" y="126" width="28" height="28" fill="#1f2937" fill-opacity="0.69"/>
+    <rect x="208" y="126" width="28" height="28" fill="#1f2937" fill-opacity="0.50"/>
+    <rect x="236" y="126" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="40" y="154" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="68" y="154" width="28" height="28" fill="#1f2937" fill-opacity="0.25"/>
+    <rect x="96" y="154" width="28" height="28" fill="#1f2937" fill-opacity="0.75"/>
+    <rect x="124" y="154" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="152" y="154" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="180" y="154" width="28" height="28" fill="#1f2937" fill-opacity="0.50"/>
+    <rect x="208" y="154" width="28" height="28" fill="#1f2937" fill-opacity="0.50"/>
+    <rect x="236" y="154" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="40" y="182" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="68" y="182" width="28" height="28" fill="#1f2937" fill-opacity="0.31"/>
+    <rect x="96" y="182" width="28" height="28" fill="#1f2937" fill-opacity="0.50"/>
+    <rect x="124" y="182" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="152" y="182" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="180" y="182" width="28" height="28" fill="#1f2937" fill-opacity="0.56"/>
+    <rect x="208" y="182" width="28" height="28" fill="#1f2937" fill-opacity="0.50"/>
+    <rect x="236" y="182" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="40" y="210" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="68" y="210" width="28" height="28" fill="#1f2937" fill-opacity="0.25"/>
+    <rect x="96" y="210" width="28" height="28" fill="#1f2937" fill-opacity="0.69"/>
+    <rect x="124" y="210" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="152" y="210" width="28" height="28" fill="#1f2937" fill-opacity="0.06"/>
+    <rect x="180" y="210" width="28" height="28" fill="#1f2937" fill-opacity="0.75"/>
+    <rect x="208" y="210" width="28" height="28" fill="#1f2937" fill-opacity="0.44"/>
+    <rect x="236" y="210" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="40" y="238" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="68" y="238" width="28" height="28" fill="#1f2937" fill-opacity="0.12"/>
+    <rect x="96" y="238" width="28" height="28" fill="#1f2937" fill-opacity="0.88"/>
+    <rect x="124" y="238" width="28" height="28" fill="#1f2937" fill-opacity="0.31"/>
+    <rect x="152" y="238" width="28" height="28" fill="#1f2937" fill-opacity="0.62"/>
+    <rect x="180" y="238" width="28" height="28" fill="#1f2937" fill-opacity="0.75"/>
+    <rect x="208" y="238" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="236" y="238" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="40" y="266" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="68" y="266" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="96" y="266" width="28" height="28" fill="#1f2937" fill-opacity="0.38"/>
+    <rect x="124" y="266" width="28" height="28" fill="#1f2937" fill-opacity="0.81"/>
+    <rect x="152" y="266" width="28" height="28" fill="#1f2937" fill-opacity="0.62"/>
+    <rect x="180" y="266" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="208" y="266" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+    <rect x="236" y="266" width="28" height="28" fill="#1f2937" fill-opacity="0.00"/>
+  </g>
+  <rect x="40" y="70" width="224" height="224" fill="none" stroke="#9ca3af" stroke-width="2"/>
+  <rect x="154" y="184" width="24" height="24" rx="4" fill="#ffffff" fill-opacity="0.75" stroke="#2563eb" stroke-width="3"/>
+  <text x="166.0" y="201.0" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">36</text>
+  <rect x="154" y="156" width="24" height="24" rx="4" fill="#ffffff" fill-opacity="0.75" stroke="#7c3aed" stroke-width="3"/>
+  <text x="166.0" y="173.0" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">28</text>
+  <rect x="182" y="128" width="24" height="24" rx="4" fill="#ffffff" fill-opacity="0.75" stroke="#ea580c" stroke-width="3"/>
+  <text x="194.0" y="145.0" font-size="13" font-weight="bold" fill="#ea580c" text-anchor="middle">21</text>
+  <text x="152" y="320" font-size="14" fill="#1f2937" text-anchor="middle">0 番の画像（答えは 0）</text>
+  <text x="152" y="342" font-size="13" fill="#6b7280" text-anchor="middle">濃いほどインクが多い（0〜16）</text>
+  <rect x="420" y="64" width="240" height="52" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="540.0" y="85" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">点 36 のインクは</text>
+  <text x="540.0" y="104" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">0.5 以下？</text>
+  <rect x="300" y="176" width="210" height="52" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="405.0" y="197" font-size="14" font-weight="bold" fill="#5b21b6" text-anchor="middle">点 28 のインクは</text>
+  <text x="405.0" y="216" font-size="14" font-weight="bold" fill="#5b21b6" text-anchor="middle">4.5 以下？</text>
+  <rect x="570" y="176" width="206" height="52" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="673.0" y="197" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="middle">点 21 のインクは</text>
+  <text x="673.0" y="216" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="middle">0.5 以下？</text>
+  <rect x="316" y="290" width="64" height="52" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="348.0" y="324" font-size="24" font-weight="bold" fill="#166534" text-anchor="middle">0</text>
+  <rect x="440" y="290" width="64" height="52" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <text x="472.0" y="324" font-size="24" font-weight="bold" fill="#374151" text-anchor="middle">9</text>
+  <rect x="586" y="290" width="64" height="52" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <text x="618.0" y="324" font-size="24" font-weight="bold" fill="#374151" text-anchor="middle">6</text>
+  <rect x="706" y="290" width="64" height="52" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <text x="738.0" y="324" font-size="24" font-weight="bold" fill="#374151" text-anchor="middle">7</text>
+  <g fill="none" stroke-width="2">
+    <path d="M500,118 L420,172" stroke="#16a34a" stroke-width="3" marker-end="url(#arrow-green)"/>
+    <path d="M580,118 L660,172" stroke="#6b7280" marker-end="url(#arrow)"/>
+    <path d="M370,230 L352,284" stroke="#16a34a" stroke-width="3" marker-end="url(#arrow-green)"/>
+    <path d="M440,230 L466,284" stroke="#6b7280" marker-end="url(#arrow)"/>
+    <path d="M640,230 L622,284" stroke="#6b7280" marker-end="url(#arrow)"/>
+    <path d="M710,230 L734,284" stroke="#6b7280" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="13" fill="#4b5563">
+    <text x="446" y="146">はい</text>
+    <text x="628" y="146">いいえ</text>
+    <text x="330" y="262">はい</text>
+    <text x="462" y="262">いいえ</text>
+    <text x="600" y="262">はい</text>
+    <text x="728" y="262">いいえ</text>
+  </g>
+  <text x="538" y="374" font-size="14" fill="#1f2937" text-anchor="middle">質問 2 回（深さ 2）では、答えは 4 種類まで</text>
+</svg>
