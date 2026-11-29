@@ -45,6 +45,10 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+      # 見出しのアンカーを、GitHub の画面と同じく日本語のままにする
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
   - admonition
   - github-callouts
   - pymdownx.highlight
