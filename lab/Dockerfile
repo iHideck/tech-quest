@@ -51,7 +51,9 @@ RUN cd /opt/lab \
  && rm -rf /root/.cache
 
 # 教材は /workspace（リポジトリ）にあり、git pull だけで新しくなる。イメージには入れない
+# 学ぶ人が同じ秒のうちに直した Python を、古い読み込みの控え（.pyc）で動かさない
 ENV PATH=/workspace/lab/bin:/opt/venv/bin:$PATH \
+    PYTHONDONTWRITEBYTECODE=1 \
     MPLBACKEND=Agg \
     MUJOCO_GL=osmesa \
     PYOPENGL_PLATFORM=osmesa

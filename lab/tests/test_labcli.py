@@ -177,3 +177,20 @@ def test_cutting_the_output_short_prints_no_error():
     )
     os.close(write_end)
     assert result.stderr == ""
+
+
+def test_mission_scripts_read_the_latest_python_even_within_the_same_second(tmp_path):
+    # 学ぶ人が答えを直し、同じ秒のうちに lab check を打った場面をつくる
+    from labcli import runner
+
+    loaded = catalog.load(make_repo(tmp_path, GOOD))
+    env = runner.environment(loaded, loaded.find("linux-01"))
+    answer = tmp_path / "answer.py"
+    read = [sys.executable, "-c", "import answer; print(answer.VALUE)"]
+    for value in ("1", "2"):
+        answer.write_text(f"VALUE = {value}\n", encoding="utf-8")
+        os.utime(answer, (1_000_000_000, 1_000_000_000))
+        result = subprocess.run(
+            read, cwd=tmp_path, env=env, capture_output=True, text=True, check=True
+        )
+        assert result.stdout.strip() == value
