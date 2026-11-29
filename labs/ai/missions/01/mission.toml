@@ -1,0 +1,9 @@
+title = "未知の果物を当てろ"
+goal = "~/missions/ai-01/fruit.py の predict を、近い何個かの多数決にして、初めて見る果物 2000 個の正解率を 90% 以上にする"
+lesson = "ai/01-what-is-ml.md"
+workdir = "~/missions/ai-01"
+hints = [
+  "python3 fruit.py で、今の当たりの数が出ます。train.csv には、札の付け間違いが混じっています。いちばん近い 1 個だけを見ると、その間違いをそのまま答えてしまいます",
+  "nearest[:k] で、近い順に k 個を取り出せます。from collections import Counter の Counter で、名前ごとの数を数えましょう",
+  "Counter(name for _, name in nearest[:5]).most_common(1)[0][0] が、近い 5 個の多数決の答えです",
+]
