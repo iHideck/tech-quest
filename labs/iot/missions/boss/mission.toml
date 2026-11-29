@@ -1,0 +1,9 @@
+title = "スマート農場を見守れ"
+goal = "~/missions/iot-boss/watcher.py を作る。lab/iot-boss/farm の温室のデバイスの様子を集め、online・offline・thirsty（online のうち土の水分が 30 より小さいもの）の 3 つの並びを JSON にして、lab/iot-boss/summary に保持で出し続ける"
+lesson = "iot/boss.md"
+workdir = "~/missions/iot-boss"
+hints = [
+  "まず mosquitto_sub -h mqtt -t 'lab/iot-boss/farm/#' -v -C 12 -W 5 で、農場の木の形を見ましょう。様子（status）は保持、水分（telemetry）は 1 秒ごとに届きます",
+  "デバイスの名前ごとに、最後の様子と最後の水分を辞書に覚えておき、メッセージが届くたびに 3 つの並びを作り直して送ります。トピックの後ろの 2 段が、名前と種類です",
+  "まとめは client.publish(\"lab/iot-boss/summary\", json.dumps(まとめ), qos=1, retain=True) で出します。offline になったデバイスは、thirsty から外します",
+]

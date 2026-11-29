@@ -1,0 +1,9 @@
+title = "遺言を残すデバイス"
+goal = "~/missions/iot-03/device.py を仕上げる。つながったら lab/iot-03/<デバイスの名前>/status に online を、電源が切れたら遺言で offline を、どちらも保持メッセージで出す"
+lesson = "iot/03-qos.md"
+workdir = "~/missions/iot-03"
+hints = [
+  "デバイスの名前は device-id.txt にあり、device.py は STATUS にトピックを用意しています。TODO の 2 か所を埋めます",
+  "online は on_connect の中で client.publish(STATUS, \"online\", qos=1, retain=True) のように送ります。つなぎ直したときも、また出せます",
+  "遺言は client.connect より前に client.will_set(STATUS, \"offline\", qos=1, retain=True) で預けます。つないだあとでは間に合いません",
+]

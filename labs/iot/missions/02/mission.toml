@@ -1,0 +1,9 @@
+title = "ライン 2 の温度だけを集めろ"
+goal = "夜の工場（lab/iot-02/night）から、ライン 2 の温度だけが届くフィルターを filter.txt に書き、そのフィルターで集めた中で、いちばん熱い機械の名前を hottest.txt に書く"
+lesson = "iot/02-topics.md"
+workdir = "~/missions/iot-02"
+hints = [
+  "まず mosquitto_sub -h mqtt -t 'lab/iot-02/night/#' -v -C 20 -W 10 で、工場の木の形を見ましょう。ライン 2 の機械は、毎回ちがいます",
+  "ライン 2 の下の「どの機械でもよい」段は + で書けます。# だと、湿度や目標の温度まで混ざります",
+  "mosquitto_sub に -v を付けて受け取り、sort -k 2 -n で値の小さい順に並べると、最後の行がいちばん熱い機械です。名前はトピックの 5 段目です",
+]

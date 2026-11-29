@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>要求と応答、Pub/Sub</title>
+  <desc>左の要求と応答では、アプリがサーバーに「温度は？」と何度も聞き、そのたびに答えが返る。右の Pub/Sub では、センサーがブローカーに 1 回送るだけで、先に購読していたスマホ・PC・エアコンのすべてに届く。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">要求と応答、Pub/Sub</text>
+  <line x1="400" y1="64" x2="400" y2="376" stroke="#e5e7eb" stroke-width="2"/>
+
+  <text x="24" y="76" font-size="16" font-weight="bold" fill="#1e40af">要求と応答（HTTP など）</text>
+  <g text-anchor="middle">
+    <rect x="40" y="92" width="112" height="44" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="96" y="120" font-size="15" font-weight="bold" fill="#5b21b6">アプリ</text>
+    <rect x="248" y="92" width="112" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="304" y="120" font-size="15" font-weight="bold" fill="#1e40af">サーバー</text>
+  </g>
+  <g stroke="#9ca3af" stroke-width="2" stroke-dasharray="4 4">
+    <line x1="96" y1="136" x2="96" y2="330"/>
+    <line x1="304" y1="136" x2="304" y2="330"/>
+  </g>
+  <g stroke="#6b7280" stroke-width="2">
+    <line x1="98" y1="168" x2="300" y2="168" marker-end="url(#arrow)"/>
+    <line x1="302" y1="196" x2="100" y2="196" marker-end="url(#arrow)"/>
+    <line x1="98" y1="236" x2="300" y2="236" marker-end="url(#arrow)"/>
+    <line x1="302" y1="264" x2="100" y2="264" marker-end="url(#arrow)"/>
+    <line x1="98" y1="304" x2="300" y2="304" marker-end="url(#arrow)"/>
+    <line x1="302" y1="332" x2="100" y2="332" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#374151">
+    <text x="200" y="161">温度は？</text>
+    <text x="200" y="189">23.5 度</text>
+    <text x="200" y="229">温度は？</text>
+    <text x="200" y="257">23.5 度（変わらず）</text>
+    <text x="200" y="297">温度は？</text>
+    <text x="200" y="325">24.0 度</text>
+  </g>
+  <text x="200" y="364" font-size="14" fill="#1f2937" text-anchor="middle">知りたい人が、何度も聞きに行く</text>
+
+  <text x="424" y="76" font-size="16" font-weight="bold" fill="#9a3412">Pub/Sub（MQTT）</text>
+  <g stroke="#6b7280" stroke-width="2">
+    <line x1="520" y1="212" x2="558" y2="212" marker-end="url(#arrow)"/>
+    <line x1="656" y1="200" x2="682" y2="130" marker-end="url(#arrow)"/>
+    <line x1="656" y1="212" x2="682" y2="212" marker-end="url(#arrow)"/>
+    <line x1="656" y1="224" x2="682" y2="294" marker-end="url(#arrow)"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="424" y="184" width="96" height="56" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="472" y="208" font-size="15" font-weight="bold" fill="#1e40af">センサー</text>
+    <text x="472" y="228" font-size="13" fill="#1e3a8a">送り手</text>
+
+    <rect x="560" y="184" width="96" height="56" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="608" y="217" font-size="15" font-weight="bold" fill="#9a3412">ブローカー</text>
+
+    <rect x="684" y="100" width="92" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="730" y="124" font-size="15" font-weight="bold" fill="#166534">スマホ</text>
+    <text x="730" y="144" font-size="13" fill="#14532d">受け手</text>
+    <rect x="684" y="184" width="92" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="730" y="208" font-size="15" font-weight="bold" fill="#166534">PC</text>
+    <text x="730" y="228" font-size="13" fill="#14532d">受け手</text>
+    <rect x="684" y="268" width="92" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="730" y="292" font-size="15" font-weight="bold" fill="#166534">エアコン</text>
+    <text x="730" y="312" font-size="13" fill="#14532d">受け手</text>
+  </g>
+  <text x="472" y="268" font-size="13" fill="#374151" text-anchor="middle">1 回だけ送る</text>
+  <text x="600" y="112" font-size="13" fill="#374151" text-anchor="middle">全員に届く</text>
+  <text x="592" y="352" font-size="14" fill="#1f2937" text-anchor="middle">受け手は、欲しいトピックを先に伝えておく（購読）</text>
+  <text x="592" y="372" font-size="14" fill="#1f2937" text-anchor="middle">新しい値が来たら、聞かなくても届く</text>
+</svg>
