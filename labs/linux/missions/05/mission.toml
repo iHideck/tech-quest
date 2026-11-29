@@ -1,0 +1,9 @@
+title = "バックアップ係を作れ"
+goal = "~/missions/linux-05/backup.sh を書く。./backup.sh <フォルダ> <置き場> で、フォルダを <名前>-<日時>.tar.gz にまとめ、置き場にはそのフォルダのまとめを新しい 3 つだけ残す。フォルダが無ければ説明を出して 1 で終わる"
+lesson = "linux/05-scripts.md"
+workdir = "~/missions/linux-05"
+hints = [
+  "backup.sh を書いたら chmod +x backup.sh で動かせるようにし、./backup.sh data backups のように試しましょう。決まりは backup.sh の頭のコメントにあります",
+  "フォルダが無いかは if [ ! -d \"$1\" ]; then … exit 1; fi で調べます。名前は $(basename \"$1\")、日時は $(date +%Y%m%d-%H%M%S) で作れます",
+  "まとめるのは tar -czf \"$2/$name-$now.tar.gz\" -C \"$(dirname \"$1\")\" \"$name\"、古いものを消すのは find \"$2\" -name \"$name-*.tar.gz\" | sort | head -n -3 | xargs -r rm です",
+]

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>rwx の読み方</title>
+  <desc>ls -l の頭の 10 文字のうち、1 文字目はファイルの種類、続く 3 文字ずつが持ち主・グループ・ほかの人の権限。r は 4、w は 2、x は 1 で、3 文字ずつ足すと 1 けたの数になる。rwxr-x--- は 750。</desc>
+  <rect width="800" height="380" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">rwx の読み方</text>
+
+  <g text-anchor="middle" font-size="14" font-weight="bold">
+    <text x="172" y="82" fill="#374151">種類</text>
+    <text x="280" y="82" fill="#1e40af">持ち主（u）</text>
+    <text x="432" y="82" fill="#166534">グループ（g）</text>
+    <text x="584" y="82" fill="#9a3412">ほかの人（o）</text>
+  </g>
+
+  <g stroke-width="2">
+    <rect x="150" y="92" width="44" height="48" rx="10" fill="#f3f4f6" stroke="#9ca3af"/>
+    <rect x="214" y="92" width="44" height="48" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="258" y="92" width="44" height="48" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="302" y="92" width="44" height="48" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="366" y="92" width="44" height="48" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="410" y="92" width="44" height="48" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="454" y="92" width="44" height="48" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="518" y="92" width="44" height="48" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+    <rect x="562" y="92" width="44" height="48" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+    <rect x="606" y="92" width="44" height="48" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+  </g>
+  <g text-anchor="middle" font-size="26" font-weight="bold" font-family="Menlo,Consolas,monospace">
+    <text x="172" y="125" fill="#374151">-</text>
+    <text x="236" y="125" fill="#1e40af">r</text>
+    <text x="280" y="125" fill="#1e40af">w</text>
+    <text x="324" y="125" fill="#1e40af">x</text>
+    <text x="388" y="125" fill="#166534">r</text>
+    <text x="432" y="125" fill="#166534">-</text>
+    <text x="476" y="125" fill="#166534">x</text>
+    <text x="540" y="125" fill="#9a3412">-</text>
+    <text x="584" y="125" fill="#9a3412">-</text>
+    <text x="628" y="125" fill="#9a3412">-</text>
+  </g>
+
+  <g text-anchor="middle" font-size="13" fill="#6b7280">
+    <text x="172" y="160">- ファイル</text>
+    <text x="172" y="178">d フォルダ</text>
+    <text x="236" y="160">4</text>
+    <text x="280" y="160">2</text>
+    <text x="324" y="160">1</text>
+    <text x="388" y="160">4</text>
+    <text x="432" y="160">2</text>
+    <text x="476" y="160">1</text>
+    <text x="540" y="160">4</text>
+    <text x="584" y="160">2</text>
+    <text x="628" y="160">1</text>
+  </g>
+  <g text-anchor="middle" font-size="15" font-family="Menlo,Consolas,monospace">
+    <text x="280" y="196" fill="#1e40af">4+2+1</text>
+    <text x="432" y="196" fill="#166534">4+0+1</text>
+    <text x="584" y="196" fill="#9a3412">0+0+0</text>
+  </g>
+
+  <text x="196" y="242" font-size="14" fill="#374151" text-anchor="end">数字では</text>
+  <rect x="214" y="212" width="436" height="46" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <g text-anchor="middle" font-size="28" font-weight="bold" font-family="Menlo,Consolas,monospace">
+    <text x="280" y="245" fill="#1e40af">7</text>
+    <text x="432" y="245" fill="#166534">5</text>
+    <text x="584" y="245" fill="#9a3412">0</text>
+  </g>
+  <text x="670" y="242" font-size="14" fill="#374151">chmod 750</text>
+
+  <text x="24" y="296" font-size="14" fill="#374151">ls -l の 1 行では、こう並ぶ</text>
+  <text x="150" y="328" font-size="16" fill="#1f2937" font-family="Menlo,Consolas,monospace" xml:space="preserve">-rwxr-x--- 1 learner team 64 Mar 10 09:00 run.sh</text>
+  <g text-anchor="middle" font-size="13" font-weight="bold">
+    <text x="274" y="356" fill="#1e40af">持ち主</text>
+    <text x="332" y="356" fill="#166534">グループ</text>
+  </g>
+</svg>
