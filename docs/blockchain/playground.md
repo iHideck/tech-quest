@@ -3,7 +3,7 @@
 ブロックを書きかえたり、掘り直したりしながら、チェーンが崩れるようすと、仲間との多数決を目で見られます。
 
 <div class="playground" data-playground="blockchain">
-<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/__REPO__/blockchain/playground/">サイトで開く</a></p>
+<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/tech-quest/blockchain/playground/">サイトで開く</a></p>
 </div>
 
 ## 遊び方
