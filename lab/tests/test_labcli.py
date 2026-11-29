@@ -1,3 +1,6 @@
+import os
+import subprocess
+import sys
 import textwrap
 from pathlib import Path
 
@@ -158,3 +161,19 @@ def test_doctest_expects_marked_blocks_to_fail(tmp_path):
 def test_doctest_stops_a_block_that_hangs(tmp_path):
     page = write_page(tmp_path, "```bash\nsleep 30\n```\n")
     assert not doctest.run(page, limit=1)
+
+
+def test_cutting_the_output_short_prints_no_error():
+    # 読み口を先に閉じた管に書かせて、lab list | head で途中で切られたときと同じにする
+    read_end, write_end = os.pipe()
+    os.close(read_end)
+    result = subprocess.run(
+        [sys.executable, "-m", "labcli", "list"],
+        stdout=write_end,
+        stderr=subprocess.PIPE,
+        text=True,
+        env={**os.environ, "PYTHONPATH": str(REPO / "lab"), "LAB_STATE_DIR": "/tmp/lab-pipe-test"},
+        check=False,
+    )
+    os.close(write_end)
+    assert result.stderr == ""
