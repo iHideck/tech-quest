@@ -15,10 +15,10 @@
     <rect x="44" y="92" width="250" height="150" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
     <rect x="28" y="80" width="250" height="150" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
     <text x="44" y="106" font-weight="bold" fill="#5b21b6">世界 1・世界 2・世界 3 …</text>
-    <text x="44" y="132">重さ　　　　0.9 〜 1.1 倍</text>
-    <text x="44" y="154">すべりやすさ　少 〜 多</text>
-    <text x="44" y="176">ノイズ　　　少 〜 多</text>
-    <text x="44" y="198">光　　　　　明るい 〜 暗い</text>
+    <text x="44" y="132">重さ</text><text x="150" y="132">0.9 〜 1.1 倍</text>
+    <text x="44" y="154">すべりやすさ</text><text x="150" y="154">少 〜 多</text>
+    <text x="44" y="176">ノイズ</text><text x="150" y="176">少 〜 多</text>
+    <text x="44" y="198">光</text><text x="150" y="198">明るい 〜 暗い</text>
     <text x="44" y="220" fill="#5b21b6">毎回、少しずつ変える</text>
   </g>
   <text x="28" y="286" font-size="14" font-weight="bold" fill="#5b21b6">ドメインランダム化</text>
@@ -36,10 +36,10 @@
   <text x="610" y="72" font-size="15" font-weight="bold" fill="#166534">本物の世界</text>
   <rect x="610" y="80" width="166" height="180" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
   <g font-size="13" fill="#1f2937">
-    <text x="626" y="110">重さ　1.04 倍</text>
-    <text x="626" y="134">すべりやすさ　ふつう</text>
-    <text x="626" y="158">ノイズ　やや多い</text>
-    <text x="626" y="182">光　少し暗い</text>
+    <text x="626" y="110">重さ</text><text x="718" y="110">1.04 倍</text>
+    <text x="626" y="134">すべりやすさ</text><text x="718" y="134">ふつう</text>
+    <text x="626" y="158">ノイズ</text><text x="718" y="158">やや多い</text>
+    <text x="626" y="182">光</text><text x="718" y="182">少し暗い</text>
     <text x="626" y="214" fill="#166534" font-weight="bold">シミュレーターで</text>
     <text x="626" y="236" fill="#166534" font-weight="bold">見た範囲の中にある</text>
   </g>
