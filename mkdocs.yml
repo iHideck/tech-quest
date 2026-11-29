@@ -1,0 +1,129 @@
+site_name: __TITLE__
+site_url: https://ihideck.github.io/__REPO__/
+site_description: Linux・ネットワーク・AI・フィジカルAI・IoT・ブロックチェーンを、コマンドを打って図で学ぶ教材
+repo_url: https://github.com/iHideck/__REPO__
+repo_name: iHideck/__REPO__
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: ja
+  # Google Fonts を読まず、端末の日本語のフォントで出す
+  font: false
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: ダークモードにする
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: ライトモードにする
+
+plugins:
+  - search:
+      lang: ja
+
+# 教材は GitHub の画面でも読めるように書く。注意書きは GitHub の書き方（> [!NOTE]）にそろえる
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - admonition
+  - github-callouts
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - assets/stylesheets/extra.css
+extra_javascript:
+  - path: assets/javascripts/playground.js
+    type: module
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - はじめに:
+      - index.md
+      - start.md
+  - Linux:
+      - linux/README.md
+      - linux/01-shell.md
+      - linux/02-text.md
+      - linux/03-permissions.md
+      - linux/04-processes.md
+      - linux/05-scripts.md
+      - linux/boss.md
+      - linux/playground.md
+  - ネットワーク:
+      - network/README.md
+      - network/01-layers.md
+      - network/02-ip-address.md
+      - network/03-routing.md
+      - network/04-tcp-udp.md
+      - network/05-dns-http.md
+      - network/boss.md
+      - network/playground.md
+  - AI:
+      - ai/README.md
+      - ai/01-what-is-ml.md
+      - ai/02-gradient-descent.md
+      - ai/03-classification.md
+      - ai/04-neural-network.md
+      - ai/05-llm.md
+      - ai/boss.md
+      - ai/playground.md
+  - フィジカルAI:
+      - physical-ai/README.md
+      - physical-ai/01-sense-think-act.md
+      - physical-ai/02-sensors.md
+      - physical-ai/03-pid.md
+      - physical-ai/04-path-planning.md
+      - physical-ai/05-robot-learning.md
+      - physical-ai/boss.md
+      - physical-ai/playground.md
+  - IoT・MQTT:
+      - iot/README.md
+      - iot/01-pubsub.md
+      - iot/02-topics.md
+      - iot/03-qos.md
+      - iot/04-python-device.md
+      - iot/05-security.md
+      - iot/boss.md
+      - iot/playground.md
+  - ブロックチェーン:
+      - blockchain/README.md
+      - blockchain/01-hash.md
+      - blockchain/02-signature.md
+      - blockchain/03-chain.md
+      - blockchain/04-mining.md
+      - blockchain/05-transactions.md
+      - blockchain/boss.md
+      - blockchain/playground.md

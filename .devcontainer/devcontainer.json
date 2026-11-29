@@ -1,0 +1,21 @@
+{
+  "name": "__TITLE__",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "lab",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "learner",
+  "shutdownAction": "stopCompose",
+  "forwardPorts": ["web:80", "mqtt:9001"],
+  "portsAttributes": {
+    "web:80": { "label": "web（nginx）" },
+    "mqtt:9001": { "label": "MQTT（WebSocket）" }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+  "customizations": {
+    "codespaces": { "openFiles": ["docs/start.md"] },
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": { "terminal.integrated.defaultProfile.linux": "bash" }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+:root {
+  --md-text-font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo;
+  --md-code-font: "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono";
+}
+
+.md-typeset {
+  line-height: 1.8;
+}
+
+/* 図は白い札なので、暗い画面でも角を丸めてなじませる */
+.md-typeset img[src$=".svg"] {
+  display: block;
+  margin: 1.2em auto;
+  border-radius: 16px;
+}
+
+/* 遊べる図の枠。中身は assets/playgrounds/<名前>.js が作る */
+.md-typeset .playground {
+  margin: 1.5em 0;
+  padding: 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.8rem;
+  background: var(--md-default-bg-color);
+}
+
+/* トップページ */
+.md-typeset .lead {
+  font-size: 1.15em;
+}
+
+.md-typeset .course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.8rem;
+  margin: 1em 0 2em;
+}
+
+.md-typeset .course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.8rem;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.md-typeset .course-card:hover,
+.md-typeset .course-card:focus-visible {
+  border-color: var(--md-accent-fg-color);
+  transform: translateY(-2px);
+}
+
+.md-typeset .course-card .course-emoji {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.md-typeset .course-card span:last-child {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.85em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .course-card {
+    transition: none;
+  }
+}

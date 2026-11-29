@@ -1,0 +1,46 @@
+[project]
+name = "lab"
+version = "0.1.0"
+description = "手を動かして学ぶ技術の教材"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+# 学習用のコンテナに入る道具（lab/Dockerfile が入れる）
+lab = [
+  "cryptography>=46",
+  "gymnasium>=1.2",
+  "matplotlib>=3.10",
+  "mujoco>=3.3",
+  "numpy>=2.2",
+  "paho-mqtt>=2.1",
+  "pandas>=2.3",
+  "plotext>=5.3",
+  "pyopengl>=3.1",
+  "requests>=2.32",
+  "scikit-learn>=1.7",
+]
+# サイトを作る道具
+site = [
+  "markdown-callouts>=0.4",
+  "zensical>=0.1.4",
+]
+dev = [
+  "pytest>=8.4",
+  "ruff>=0.12",
+]
+
+[tool.uv]
+package = false
+default-groups = ["site", "dev"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["lab/tests"]
+pythonpath = ["lab"]

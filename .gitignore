@@ -1,0 +1,13 @@
+# 進み具合と、ミッションで作ったもの（学ぶ人ごとに違う）
+/.lab/
+
+# 道具
+/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# サイトの書き出し先
+/site/
+
+.DS_Store

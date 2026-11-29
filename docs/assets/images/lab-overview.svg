@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>練習用の Linux のしくみ</title>
+  <desc>あなたの PC か Codespaces の中で Docker が動き、練習用の Linux（lab）と、相手役の mqtt・web のコンテナが立ち上がる。教材のフォルダは lab の /workspace に見える。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">練習用の Linux のしくみ</text>
+
+  <rect x="24" y="56" width="752" height="324" rx="12" fill="#f9fafb" stroke="#d1d5db" stroke-dasharray="6 4"/>
+  <text x="44" y="84" font-size="15" font-weight="bold" fill="#374151">あなたの PC（または Codespaces）</text>
+
+  <rect x="44" y="104" width="180" height="256" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="60" y="132" font-size="15" font-weight="bold" fill="#1f2937">教材のフォルダ</text>
+  <text x="60" y="154" font-size="13" fill="#6b7280">このリポジトリ</text>
+  <text x="60" y="194" font-size="14" fill="#1f2937"><tspan font-family="Menlo,Consolas,monospace">docs/</tspan>　教材</text>
+  <text x="60" y="222" font-size="14" fill="#1f2937"><tspan font-family="Menlo,Consolas,monospace">labs/</tspan>　ミッション</text>
+  <text x="60" y="250" font-size="14" fill="#1f2937"><tspan font-family="Menlo,Consolas,monospace">lab/</tspan>　lab コマンド</text>
+
+  <rect x="256" y="104" width="500" height="256" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="272" y="128" font-size="14" font-weight="bold" fill="#2563eb">Docker</text>
+
+  <rect x="276" y="144" width="260" height="196" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="292" y="172" font-size="16" font-weight="bold" fill="#15803d">lab（練習用の Linux）</text>
+  <rect x="290" y="188" width="232" height="34" rx="6" fill="#1f2937"/>
+  <text x="302" y="210" font-size="14" fill="#f9fafb" font-family="Menlo,Consolas,monospace">learner@lab:~$ ▌</text>
+  <text x="292" y="250" font-size="13" fill="#374151">ここでコマンドを打つ</text>
+  <text x="292" y="274" font-size="13" fill="#374151">/workspace に教材が見える</text>
+  <text x="292" y="298" font-size="13" fill="#374151">壊しても make reset で戻る</text>
+
+  <rect x="568" y="144" width="168" height="80" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <text x="584" y="174" font-size="16" font-weight="bold" fill="#c2410c">mqtt</text>
+  <text x="584" y="200" font-size="13" fill="#374151">MQTT ブローカー</text>
+
+  <rect x="568" y="260" width="168" height="80" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="584" y="290" font-size="16" font-weight="bold" fill="#6d28d9">web</text>
+  <text x="584" y="316" font-size="13" fill="#374151">Web サーバー</text>
+
+  <line x1="224" y1="232" x2="272" y2="232" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <line x1="536" y1="184" x2="564" y2="184" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="536" y1="300" x2="564" y2="300" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,9 @@
+title = "迷子の宝を探せ"
+goal = "~/missions/linux-01/maze のどこかに隠れた treasure.txt を、~/missions/linux-01/goal に動かす"
+lesson = "linux/01-shell.md"
+workdir = "~/missions/linux-01"
+hints = [
+  "cd ~/missions/linux-01 で作業場所に入り、ls -a で中を見ましょう。名前が . で始まるフォルダは、-a を付けないと見えません",
+  "find maze -name treasure.txt と打つと、迷路の中から宝の場所を探せます",
+  "見つけた場所を mv に渡して、goal/ に動かします。例: mv maze/……/treasure.txt goal/",
+]

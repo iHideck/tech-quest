@@ -1,0 +1,11 @@
+# make test が重ねる設定。学ぶ人の進み具合とホームを使わず、ポートも開けない
+services:
+  lab:
+    volumes: !override
+      - .:/workspace
+    environment:
+      LAB_STATE_DIR: /tmp/lab-state
+  mqtt:
+    ports: !reset []
+  web:
+    ports: !reset []

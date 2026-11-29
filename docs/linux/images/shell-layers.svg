@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="800" height="250" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>打った命令が届くまで</title>
+  <desc>あなたがキーを打つと、ターミナル、シェル（bash）、カーネル、ハードウェアの順に命令が伝わり、結果が画面に返ってくる。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="250" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">打った命令が届くまで</text>
+
+  <g text-anchor="middle">
+    <rect x="24" y="64" width="128" height="96" rx="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+    <text x="88" y="106" font-size="17" font-weight="bold" fill="#1f2937">あなた</text>
+    <text x="88" y="132" font-size="13" fill="#4b5563">キーを打つ</text>
+
+    <rect x="180" y="64" width="128" height="96" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="244" y="106" font-size="17" font-weight="bold" fill="#1e40af">ターミナル</text>
+    <text x="244" y="132" font-size="13" fill="#1e3a8a">文字を打つ窓</text>
+
+    <rect x="336" y="64" width="128" height="96" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="400" y="106" font-size="17" font-weight="bold" fill="#166534">シェル</text>
+    <text x="400" y="132" font-size="13" fill="#14532d">bash が文字を読む</text>
+
+    <rect x="492" y="64" width="128" height="96" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="556" y="106" font-size="17" font-weight="bold" fill="#9a3412">カーネル</text>
+    <text x="556" y="132" font-size="13" fill="#7c2d12">Linux の中心</text>
+
+    <rect x="648" y="64" width="128" height="96" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="712" y="106" font-size="17" font-weight="bold" fill="#5b21b6">ハードウェア</text>
+    <text x="712" y="132" font-size="13" fill="#4c1d95">CPU やディスク</text>
+  </g>
+
+  <line x1="154" y1="112" x2="176" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="310" y1="112" x2="332" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="466" y1="112" x2="488" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="622" y1="112" x2="644" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <path d="M712,162 V196 H88 V166" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="400" y="226" font-size="14" fill="#4b5563" text-anchor="middle">結果は、同じ道を通って画面に返ってくる</text>
+</svg>

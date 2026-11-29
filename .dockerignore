@@ -1,0 +1,4 @@
+# イメージに要るのは pyproject.toml と uv.lock だけ。教材はコンテナの /workspace に見せる
+*
+!pyproject.toml
+!uv.lock

@@ -1,0 +1,32 @@
+# lab コマンドが読むコースの一覧。並びは教材を進める順
+site = "https://ihideck.github.io/__REPO__/"
+
+[[courses]]
+id = "linux"
+title = "Linux"
+emoji = "🐧"
+
+[[courses]]
+id = "network"
+title = "TCP/IP ネットワーク"
+emoji = "🌐"
+
+[[courses]]
+id = "ai"
+title = "機械学習・AI"
+emoji = "🤖"
+
+[[courses]]
+id = "physical-ai"
+title = "フィジカルAI"
+emoji = "🦾"
+
+[[courses]]
+id = "iot"
+title = "IoT・MQTT"
+emoji = "📡"
+
+[[courses]]
+id = "blockchain"
+title = "ブロックチェーン・暗号資産"
+emoji = "🔗"

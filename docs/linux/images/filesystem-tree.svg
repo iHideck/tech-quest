@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>ファイルは 1 本の木</title>
+  <desc>すべてのファイルは /（ルート）から枝分かれする。/home/learner があなたのホーム（~）で、/var/log にはログがたまる。</desc>
+  <rect width="800" height="380" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">ファイルは 1 本の木</text>
+
+  <g fill="none" stroke="#9ca3af" stroke-width="2">
+    <path d="M400,96 V116 M87,116 H713 M87,116 V136 M212,116 V136 M337,116 V136 M463,116 V136 M588,116 V136 M713,116 V136"/>
+    <path d="M337,194 V250 M588,194 V250"/>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="350" y="48" width="100" height="48" rx="10" fill="#1f2937"/>
+    <text x="400" y="80" font-size="24" font-weight="bold" fill="#ffffff" font-family="Menlo,Consolas,monospace">/</text>
+
+    <rect x="30" y="136" width="114" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="87" y="160" font-size="16" font-weight="bold" fill="#1e40af" font-family="Menlo,Consolas,monospace">bin</text>
+    <text x="87" y="182" font-size="13" fill="#1e3a8a">コマンド</text>
+
+    <rect x="155" y="136" width="114" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="212" y="160" font-size="16" font-weight="bold" fill="#1e40af" font-family="Menlo,Consolas,monospace">etc</text>
+    <text x="212" y="182" font-size="13" fill="#1e3a8a">設定ファイル</text>
+
+    <rect x="280" y="136" width="114" height="58" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="337" y="160" font-size="16" font-weight="bold" fill="#9a3412" font-family="Menlo,Consolas,monospace">home</text>
+    <text x="337" y="182" font-size="13" fill="#7c2d12">ユーザーの部屋</text>
+
+    <rect x="406" y="136" width="114" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="463" y="160" font-size="16" font-weight="bold" fill="#1e40af" font-family="Menlo,Consolas,monospace">tmp</text>
+    <text x="463" y="182" font-size="13" fill="#1e3a8a">一時置き場</text>
+
+    <rect x="531" y="136" width="114" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="588" y="160" font-size="16" font-weight="bold" fill="#1e40af" font-family="Menlo,Consolas,monospace">var</text>
+    <text x="588" y="182" font-size="13" fill="#1e3a8a">増えるデータ</text>
+
+    <rect x="656" y="136" width="114" height="58" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="713" y="160" font-size="16" font-weight="bold" fill="#166534" font-family="Menlo,Consolas,monospace">workspace</text>
+    <text x="713" y="182" font-size="13" fill="#14532d">この教材</text>
+
+    <rect x="280" y="250" width="114" height="58" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="337" y="274" font-size="16" font-weight="bold" fill="#9a3412" font-family="Menlo,Consolas,monospace">learner</text>
+    <text x="337" y="296" font-size="13" fill="#7c2d12">あなたのホーム ~</text>
+
+    <rect x="531" y="250" width="114" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="588" y="274" font-size="16" font-weight="bold" fill="#1e40af" font-family="Menlo,Consolas,monospace">log</text>
+    <text x="588" y="296" font-size="13" fill="#1e3a8a">動いた記録</text>
+  </g>
+
+  <text x="400" y="350" font-size="15" fill="#374151" text-anchor="middle">/ から枝をたどった道すじが「パス」。例: <tspan font-family="Menlo,Consolas,monospace" fill="#9a3412">/home/learner</tspan></text>
+</svg>
