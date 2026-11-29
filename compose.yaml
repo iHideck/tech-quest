@@ -20,7 +20,7 @@ services:
       - web
 
   mqtt:
-    image: eclipse-mosquitto:2.0.22
+    image: eclipse-mosquitto:2.0.23
     volumes:
       - ./labs/iot/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
     ports:
@@ -28,7 +28,7 @@ services:
       - "127.0.0.1:${MQTT_WS_PORT:-9001}:9001"
 
   web:
-    image: nginx:1.30-alpine
+    image: nginx:1.31-alpine
     volumes:
       - ./labs/network/web:/usr/share/nginx/html:ro
     ports:
