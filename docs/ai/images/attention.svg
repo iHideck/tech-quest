@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>注意：前の言葉のどれに注目するか</title>
+  <desc>「紳士は戸を見つけた。それには字が書いてあった。」の「それ」が、前の言葉のどれに注目するかを、線の太さで表した図。「戸」への線がいちばん太く（0.62）、「紳士」は 0.16、ほかは細い。数は説明のための例。下の灰色の枠は、この回の 3-gram が見る、直前の 2 文字（た。）だけを示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="330" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">注意：前の言葉のどれに注目するか</text>
+  <path d="M403.5,210 C403.5,76.7 99.5,76.7 99.5,210" fill="none" stroke="#7c3aed" stroke-opacity="0.45" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="99.5" y="266" font-size="13" fill="#5b21b6" text-anchor="middle" font-weight="bold">0.16</text>
+  <path d="M403.5,210 C403.5,91.0 144.0,91.0 144.0,210" fill="none" stroke="#7c3aed" stroke-opacity="0.37" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M403.5,210 C403.5,102.8 181.0,102.8 181.0,210" fill="none" stroke="#7c3aed" stroke-opacity="0.75" stroke-width="9.7" stroke-linecap="round"/>
+  <text x="181.0" y="266" font-size="13" fill="#5b21b6" text-anchor="middle" font-weight="bold">0.62</text>
+  <path d="M403.5,210 C403.5,114.6 218.0,114.6 218.0,210" fill="none" stroke="#7c3aed" stroke-opacity="0.38" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M403.5,210 C403.5,131.3 270.0,131.3 270.0,210" fill="none" stroke="#7c3aed" stroke-opacity="0.41" stroke-width="2.3" stroke-linecap="round"/>
+  <text x="270.0" y="266" font-size="13" fill="#5b21b6" text-anchor="middle" font-weight="bold">0.09</text>
+  <path d="M403.5,210 C403.5,147.9 322.0,147.9 322.0,210" fill="none" stroke="#7c3aed" stroke-opacity="0.37" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M403.5,210 C403.5,159.8 359.0,159.8 359.0,210" fill="none" stroke="#7c3aed" stroke-opacity="0.37" stroke-width="1.4" stroke-linecap="round"/>
+  <rect x="76.5" y="210" width="46" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="99.5" y="233" font-size="15" fill="#1f2937" text-anchor="middle">紳士</text>
+  <rect x="128.5" y="210" width="31" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="144.0" y="233" font-size="15" fill="#1f2937" text-anchor="middle">は</text>
+  <rect x="165.5" y="210" width="31" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="181.0" y="233" font-size="15" fill="#1e40af" text-anchor="middle" font-weight="bold">戸</text>
+  <rect x="202.5" y="210" width="31" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="218.0" y="233" font-size="15" fill="#1f2937" text-anchor="middle">を</text>
+  <rect x="239.5" y="210" width="61" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="270.0" y="233" font-size="15" fill="#1f2937" text-anchor="middle">見つけ</text>
+  <rect x="306.5" y="210" width="31" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="322.0" y="233" font-size="15" fill="#1f2937" text-anchor="middle">た</text>
+  <rect x="343.5" y="210" width="31" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="359.0" y="233" font-size="15" fill="#1f2937" text-anchor="middle">。</text>
+  <rect x="380.5" y="210" width="46" height="36" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="403.5" y="233" font-size="15" fill="#5b21b6" text-anchor="middle" font-weight="bold">それ</text>
+  <rect x="432.5" y="210" width="46" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="455.5" y="233" font-size="15" fill="#1f2937" text-anchor="middle">には</text>
+  <rect x="484.5" y="210" width="31" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="500.0" y="233" font-size="15" fill="#1f2937" text-anchor="middle">字</text>
+  <rect x="521.5" y="210" width="31" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="537.0" y="233" font-size="15" fill="#1f2937" text-anchor="middle">が</text>
+  <rect x="558.5" y="210" width="61" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="589.0" y="233" font-size="15" fill="#1f2937" text-anchor="middle">書いて</text>
+  <rect x="625.5" y="210" width="61" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="656.0" y="233" font-size="15" fill="#1f2937" text-anchor="middle">あった</text>
+  <rect x="692.5" y="210" width="31" height="36" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="708.0" y="233" font-size="15" fill="#1f2937" text-anchor="middle">。</text>
+  <rect x="303.5" y="254" width="74.0" height="8" rx="3" fill="#9ca3af"/>
+  <text x="340.5" y="286" font-size="13" fill="#4b5563" text-anchor="middle">3-gram が見るのは、直前の 2 文字だけ</text>
+  <text x="400" y="312" font-size="13" fill="#6b7280" text-anchor="middle">線が太いほど、強く注目している（数は説明のための例）</text>
+</svg>
