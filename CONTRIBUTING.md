@@ -186,12 +186,13 @@ source "$LAB_LIB/mission.sh"
 
 - 外のライブラリや CDN を使わず、素の JavaScript と SVG（か Canvas）で書きます
 - 色は Zensical の CSS 変数（`var(--md-default-fg-color)`・`var(--md-accent-fg-color)` など）を使い、明るい画面と暗い画面の両方で読めるようにします。スタイルは、要素に付けたクラスの下にだけ効かせます
+- テーマの CSS（`.md-typeset svg { max-width: 100% }` など）は、遊べる図の中にも効きます。大きさを決めるときは、`.md-typeset .playground …` のように、テーマより強い指定にします
 - 開いたときに、何をすればよいかが 1 文で分かるようにします
 - ボタンには文字のラベルを付け、キーボードでも操れるようにします。幅 320px のスマホでも崩れないようにします
 - `prefers-reduced-motion` が有効なら、動きを止めるか短くします
 - 計算の部分は、画面を作る部分と分けた関数にします
 
-`make serve-site` で開いて、触って確かめます。
+`make serve-site` で開いて、触って確かめます。スマホの幅は、ブラウザの開発者ツールの端末の表示で、幅 320px と 390px にして確かめます（画面なしの Chrome は、窓の幅を 500px より狭くできないので、幅を決めた iframe に入れて撮ります）。
 
 ## 確かめ方
 
