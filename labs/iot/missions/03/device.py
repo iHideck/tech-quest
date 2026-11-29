@@ -13,7 +13,7 @@ def on_connect(client, userdata, flags, reason_code, properties):
     # TODO: STATUS に online を、保持メッセージで送る
 
 
-client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=DEVICE_ID)
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.on_connect = on_connect
 # TODO: 電源が切れたら STATUS に offline が保持で出るよう、遺言を残す
 client.connect("mqtt", 1883, keepalive=10)

@@ -17,7 +17,7 @@ def on_connect(client, userdata, flags, reason_code, properties):
     client.publish(STATUS, "online", qos=1, retain=True)
 
 
-client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=DEVICE_ID)
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.on_connect = on_connect
 client.will_set(STATUS, "offline", qos=1, retain=True)
 client.connect("mqtt", 1883, keepalive=10)

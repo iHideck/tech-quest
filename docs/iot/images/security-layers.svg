@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>ブローカーにかける 3 つの鍵</title>
+  <desc>sensor と viewer は、TLS で暗号にした通り道を通ってブローカーにつなぐ。ブローカーは、まず受付でパスワードを確かめて名無しを断り、次に ACL の表で、sensor は sensors/# に送るだけ、viewer は sensors/# を読むだけ、と決める。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="430" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">ブローカーにかける 3 つの鍵</text>
+
+  <rect x="176" y="76" width="168" height="168" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="260" y="100" font-size="15" font-weight="bold" fill="#115e59" text-anchor="middle">① TLS</text>
+  <text x="260" y="226" font-size="13" fill="#115e59" text-anchor="middle">通り道を暗号にする</text>
+
+  <g text-anchor="middle">
+    <rect x="24" y="104" width="128" height="48" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="88" y="126" font-size="15" font-weight="bold" fill="#1e40af">sensor</text>
+    <text x="88" y="144" font-size="13" fill="#1e3a8a">パスワードあり</text>
+    <rect x="24" y="168" width="128" height="48" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="88" y="190" font-size="15" font-weight="bold" fill="#166534">viewer</text>
+    <text x="88" y="208" font-size="13" fill="#14532d">パスワードあり</text>
+    <rect x="24" y="284" width="128" height="48" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+    <text x="88" y="306" font-size="15" font-weight="bold" fill="#374151">名無し</text>
+    <text x="88" y="324" font-size="13" fill="#374151">パスワードなし</text>
+  </g>
+
+  <rect x="368" y="64" width="408" height="296" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="572" y="88" font-size="16" font-weight="bold" fill="#9a3412" text-anchor="middle">ブローカー</text>
+
+  <rect x="384" y="104" width="96" height="240" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="432" y="160" font-size="15" font-weight="bold" fill="#9a3412">② 受付</text>
+    <text x="432" y="178" font-size="13" fill="#7c2d12">（認証）</text>
+    <text x="432" y="232" font-size="13" fill="#7c2d12">パスワード</text>
+    <text x="432" y="250" font-size="13" fill="#7c2d12">で確かめ、</text>
+    <text x="432" y="268" font-size="13" fill="#7c2d12">名無しは</text>
+    <text x="432" y="286" font-size="13" fill="#7c2d12">断る</text>
+  </g>
+
+  <rect x="496" y="104" width="264" height="240" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <text x="512" y="130" font-size="15" font-weight="bold" fill="#9a3412">③ ACL（認可）</text>
+  <text x="512" y="152" font-size="13" fill="#7c2d12">だれが、どのトピックで、</text>
+  <text x="512" y="170" font-size="13" fill="#7c2d12">何をできるか</text>
+  <g font-size="13">
+    <line x1="512" y1="186" x2="744" y2="186" stroke="#e5e7eb" stroke-width="2"/>
+    <text x="512" y="206" font-weight="bold" fill="#374151">ユーザー</text>
+    <text x="584" y="206" font-weight="bold" fill="#374151">トピック</text>
+    <text x="676" y="206" font-weight="bold" fill="#374151">できること</text>
+    <line x1="512" y1="216" x2="744" y2="216" stroke="#e5e7eb" stroke-width="2"/>
+    <text x="512" y="244" fill="#1e40af" font-family="Menlo,Consolas,monospace">sensor</text>
+    <text x="584" y="244" fill="#1f2937" font-family="Menlo,Consolas,monospace">sensors/#</text>
+    <text x="676" y="244" fill="#1f2937">送るだけ</text>
+    <text x="676" y="262" fill="#6b7280" font-family="Menlo,Consolas,monospace">write</text>
+    <text x="512" y="296" fill="#166534" font-family="Menlo,Consolas,monospace">viewer</text>
+    <text x="584" y="296" fill="#1f2937" font-family="Menlo,Consolas,monospace">sensors/#</text>
+    <text x="676" y="296" fill="#1f2937">読むだけ</text>
+    <text x="676" y="314" fill="#6b7280" font-family="Menlo,Consolas,monospace">read</text>
+  </g>
+
+  <g stroke="#6b7280" stroke-width="2">
+    <line x1="154" y1="128" x2="494" y2="128" marker-end="url(#arrow)"/>
+    <line x1="154" y1="192" x2="494" y2="192" marker-end="url(#arrow)"/>
+    <line x1="154" y1="308" x2="382" y2="308" marker-end="url(#arrow)"/>
+  </g>
+  <g stroke="#dc2626" stroke-width="4" stroke-linecap="round">
+    <line x1="352" y1="294" x2="372" y2="314"/>
+    <line x1="372" y1="294" x2="352" y2="314"/>
+  </g>
+  <text x="260" y="300" font-size="13" fill="#991b1b" text-anchor="middle">受付で断られる</text>
+
+  <text x="24" y="398" font-size="14" fill="#1f2937">① は盗み見と書きかえを、② はなりすましと名無しを、③ は許していない読み書きを防ぐ</text>
+</svg>

@@ -1,0 +1,9 @@
+title = "異常を知らせる見張り番"
+goal = "~/missions/iot-04/guard.py を作る。lab/iot-04/sensors/<デバイス> に届く JSON の temperature が、config.json の threshold を超えたら、lab/iot-04/alerts/<デバイス> に、その温度を temperature に入れた JSON を送る"
+lesson = "iot/04-python-device.md"
+workdir = "~/missions/iot-04"
+hints = [
+  "レッスンの monitor.py が土台になります。購読するトピックを lab/iot-04/sensors/+ にし、しきい値を config.json から読みます",
+  "config.json は with open(\"config.json\") as file: のあと、json.load(file)[\"threshold\"] で読めます。しきい値は始めるたびに変わります",
+  "知らせは on_message の中で client.publish(f\"lab/iot-04/alerts/{device}\", json.dumps({\"temperature\": temperature}), qos=1) のように送ります",
+]

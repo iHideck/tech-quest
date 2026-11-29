@@ -184,7 +184,7 @@ mosquitto_pub -h mqtt -t lab/iot-03/lamp/status -r -n
 ```python
 import paho.mqtt.client as mqtt
 
-client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="lamp")
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.will_set("lab/iot-03/lamp/status", "offline", qos=1, retain=True)
 client.connect("mqtt", 1883, keepalive=10)
 ```
@@ -226,7 +226,7 @@ def on_connect(client, userdata, flags, reason_code, properties):
     # TODO: STATUS に online を、保持メッセージで送る
 
 
-client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=DEVICE_ID)
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.on_connect = on_connect
 # TODO: 電源が切れたら STATUS に offline が保持で出るよう、遺言を残す
 client.connect("mqtt", 1883, keepalive=10)
@@ -270,7 +270,7 @@ def on_connect(client, userdata, flags, reason_code, properties):
     client.publish(STATUS, "online", qos=1, retain=True)
 
 
-client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=DEVICE_ID)
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.on_connect = on_connect
 client.will_set(STATUS, "offline", qos=1, retain=True)
 client.connect("mqtt", 1883, keepalive=10)

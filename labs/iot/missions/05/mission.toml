@@ -1,0 +1,9 @@
+title = "鍵をかけたブローカー"
+goal = "~/missions/iot-05 に、パスワードのファイル・ACL・mosquitto.conf を作り、1885 番でブローカーを動かす。名無しは断り、sensor は sensors/# に送るだけ、viewer は sensors/# を読むだけにする"
+lesson = "iot/05-security.md"
+workdir = "~/missions/iot-05"
+hints = [
+  "パスワードは accounts.txt にあり、始めるたびに変わります。mosquitto_passwd -c -b passwd sensor パスワード でファイルを作り、viewer は -c を付けずに足します",
+  "ACL は user sensor の下に topic write sensors/#、user viewer の下に topic read sensors/# と書きます",
+  "mosquitto.conf には listener 1885・allow_anonymous false・password_file と acl_file（どちらも / から始まるパス）を書き、mosquitto -c mosquitto.conf -d で起こします。直したら、pkill -f 'mosquitto -c mosquitto.conf' で止めてから起こし直します",
+]
