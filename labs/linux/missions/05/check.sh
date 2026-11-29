@@ -8,7 +8,7 @@ secret="/var/lib/lab/$MISSION_ID/word"
 [ -f "$secret" ] || fail "準備の記録がありません。lab reset $MISSION_ID でやり直してください"
 cd "$WORK_DIR"
 [ -f backup.sh ] || fail "backup.sh がありません。lab reset $MISSION_ID で、ひな形を置き直せます"
-[ -x backup.sh ] || fail "backup.sh を動かせません。chmod +x backup.sh で、実行の権限を足しましょう"
+[ -x backup.sh ] || fail "backup.sh を動かせません。chmod +x backup.sh で、動かす権限を足しましょう"
 head -1 backup.sh | grep -q '^#!' || fail "backup.sh の 1 行目に、シバン（#!/bin/bash）を書きましょう"
 
 trial="$(mktemp -d /tmp/lab-linux-05.XXXXXX)"
@@ -28,7 +28,7 @@ archives() {
 run "$trial/nothing" "$trial/out0"
 [ "$code" -ne 0 ] || fail "無いフォルダを渡したのに、終了コードが 0（うまくいった）でした。exit 1 で終わりましょう"
 [ "$code" -eq 1 ] || fail "無いフォルダを渡したときの終了コードが $code でした。exit 1 で終わりましょう"
-[ -n "$output" ] || fail "無いフォルダを渡したときに、何も表示されませんでした。何がいけないかを echo で伝えましょう"
+[ -n "$output" ] || fail "無いフォルダを渡したときに、何も出ませんでした。何がいけないかを echo で伝えましょう"
 [ -z "$(archives "$trial/out0")" ] || fail "無いフォルダを渡したのに、置き場に tar.gz ができています"
 ok "フォルダが無いときは、説明を出して 1 で終わります"
 

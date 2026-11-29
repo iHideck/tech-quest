@@ -20,7 +20,7 @@ as_learner test -r "$conf" || fail "お店（$LAB_USER）が shop.conf を読め
 ok "お店が shop.conf を読めます"
 
 if pgrep -x old-shop-keeper >/dev/null; then
-  fail "古いお店を起こし直す見張り係が、まだ動いています。止めても生き返るなら、親を探しましょう（pstree -p）"
+  fail "古いお店を起こし直す見張り係が、まだ動いています。終わらせても生き返るなら、親を探しましょう（pstree -p）"
 fi
 if pgrep -f -- "--directory /opt/old-shop" >/dev/null; then
   fail "古いお店が、まだポート $port を使っています（ps aux | grep $port）"

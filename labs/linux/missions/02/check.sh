@@ -6,9 +6,10 @@ require_workdir
 secret="/var/lib/lab/$MISSION_ID"
 [ -f "$secret/evidence" ] || fail "準備の記録がありません。lab reset $MISSION_ID でやり直してください"
 culprit="$(cat "$secret/culprit")"
+shown="${WORK_DIR/#$LAB_HOME/\~}"
 
 answer="$WORK_DIR/answer.txt"
-[ -f "$answer" ] || fail "answer.txt がありません。犯人の IP を書き込みましょう（例: echo 192.0.2.1 > answer.txt）"
+[ -f "$answer" ] || fail "$shown/answer.txt がありません。犯人の IP を書き込みましょう（例: echo 192.0.2.1 > answer.txt）"
 ip="$(grep -oE '[0-9]+(\.[0-9]+){3}' "$answer" || true)"
 [ -n "$ip" ] || fail "answer.txt に IP アドレスが見つかりません"
 [ "$(wc -l <<<"$ip")" -eq 1 ] || fail "answer.txt には、IP アドレスを 1 つだけ書いてください"
@@ -31,7 +32,7 @@ fi
 ok "犯人の IP は $culprit です"
 
 evidence="$WORK_DIR/evidence.txt"
-[ -f "$evidence" ] || fail "evidence.txt がありません。犯人の 404 の行を、> でファイルに書き出しましょう"
+[ -f "$evidence" ] || fail "$shown/evidence.txt がありません。犯人の 404 の行を、> でファイルに書き出しましょう"
 lines="$(grep -v '^$' "$evidence" || true)"
 [ -n "$lines" ] || fail "evidence.txt が空です"
 [ -z "$(sort <<<"$lines" | uniq -d)" ] || fail "evidence.txt に、同じ行が 2 回以上あります。>> ではなく > で書き直しましょう"

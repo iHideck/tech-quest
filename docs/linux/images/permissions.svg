@@ -67,7 +67,7 @@
   <text x="24" y="296" font-size="14" fill="#374151">ls -l の 1 行では、こう並ぶ</text>
   <text x="150" y="328" font-size="16" fill="#1f2937" font-family="Menlo,Consolas,monospace" xml:space="preserve">-rwxr-x--- 1 learner team 64 Mar 10 09:00 run.sh</text>
   <g text-anchor="middle" font-size="13" font-weight="bold">
-    <text x="292" y="356" fill="#1e40af">持ち主</text>
-    <text x="350" y="356" fill="#166534">グループ</text>
+    <text x="274" y="356" fill="#1e40af">持ち主</text>
+    <text x="332" y="356" fill="#166534">グループ</text>
   </g>
 </svg>

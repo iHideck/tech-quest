@@ -23,6 +23,6 @@ now=$(date +%Y%m%d-%H%M%S)
 tar -czf "$dest/$name-$now.tar.gz" -C "$(dirname "$src")" "$name"
 echo "$dest/$name-$now.tar.gz を作りました"
 
-find "$dest" -name '*.tar.gz' | sort | head -n -3 | xargs -r rm
+find "$dest" -name "$name-*.tar.gz" | sort | head -n -3 | xargs -r rm
 EOF
 chmod +x backup.sh

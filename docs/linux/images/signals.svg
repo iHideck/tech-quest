@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
   <title>よく使う 4 つのシグナル</title>
-  <desc>TERM・INT・HUP は、プロセスの受け止め口（trap）に届き、プロセスが片付けや読み直しなど、どうするかを決められる。KILL だけは受け止め口を通らず、カーネルがその場でプロセスを止める。</desc>
+  <desc>TERM・INT・HUP は、プロセスの受け止め口（trap）に届き、プロセスが片付けや読み直しなど、どうするかを決められる。KILL だけは受け止め口を通らず、カーネルがその場でプロセスを終わらせる。</desc>
   <defs>
     <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
@@ -56,13 +56,13 @@
   <g font-size="15" font-weight="bold" fill="#1f2937">
     <text x="424" y="113">「終わってください」</text>
     <text x="424" y="185">「中断してください」</text>
-    <text x="424" y="257">「端末が切れました」</text>
-    <text x="424" y="329" fill="#991b1b">「今すぐ止まれ」</text>
+    <text x="424" y="257">「ターミナルが切れました」</text>
+    <text x="424" y="329" fill="#991b1b">「今すぐ終われ」</text>
   </g>
   <g font-size="13" fill="#374151">
     <text x="424" y="136">片付けてから終わる。断ることもできる</text>
-    <text x="424" y="208">ふつうは止まる。片付けてから止まってもよい</text>
-    <text x="424" y="280">ふつうは止まる。設定を読み直す合図に使うものもある</text>
-    <text x="424" y="352" fill="#7f1d1d">断れない。カーネルがその場で止める</text>
+    <text x="424" y="208">ふつうは終わる。片付けてから終わってもよい</text>
+    <text x="424" y="280">ふつうは終わる。設定を読み直す合図に使うものもある</text>
+    <text x="424" y="352" fill="#7f1d1d">断れない。カーネルがその場で終わらせる</text>
   </g>
 </svg>

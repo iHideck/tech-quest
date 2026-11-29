@@ -25,9 +25,9 @@ must_keep letter.txt "$word"
 [ "$(stat -c %a diary.txt)" = 600 ] || fail "diary.txt の権限が $(mode_of diary.txt)です。自分だけが読み書きできる形にしましょう"
 ok "日記は、自分だけが読み書きできます"
 
-[ "$(stat -c %G club)" = club ] || fail "club フォルダのグループが $(stat -c %G club) です。グループを club にしましょう（sudo が要ります）"
+[ "$(stat -c %G club)" = club ] || fail "club フォルダのグループが $(stat -c %G club) です。グループを club にしましょう（club に入っていないので、sudo が要ります）"
 [ "$(stat -c %U club)" = "$LAB_USER" ] || fail "club フォルダの持ち主は $LAB_USER のままにしましょう"
-[ "$(stat -c %a club)" = 770 ] || fail "club フォルダの権限が $(mode_of club)です。自分と club の仲間は中を見てファイルを作れて、ほかの人は入れない形にしましょう"
+[ "$(stat -c %a club)" = 770 ] || fail "club フォルダの権限が $(mode_of club)です。自分と club の仲間は中を見てファイルを作れて、ほかの人は中を見ることも入ることもできない形にしましょう"
 ok "club フォルダを、仲間だけで使えるようにしました"
 
 [ "$(stat -c %U lock.sh)" = "$LAB_USER" ] || fail "lock.sh の持ち主が $(stat -c %U lock.sh) です。$LAB_USER に戻しましょう"

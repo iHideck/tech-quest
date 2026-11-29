@@ -13,12 +13,13 @@ alive() {
 
 while read -r name pid role; do
   [ "$role" = worker ] || continue
-  alive "$name" "$pid" || fail "止めてはいけない仕事 $name（PID $pid）が止まっています。lab reset $MISSION_ID でやり直してください"
+  alive "$name" "$pid" || fail "終わらせてはいけない仕事 $name（PID $pid）が終わっています。lab reset $MISSION_ID でやり直してください"
 done <"$jobs"
-read -r name pid _ < <(grep ' runaway$' "$jobs")
+read -r name pid _ < <(grep ' runaway$' "$jobs") || fail "準備の記録が足りません。lab reset $MISSION_ID でやり直してください"
 if alive "$name" "$pid"; then
+  [ "$(ps -o stat= -p "$pid" | cut -c1)" != T ] || fail "$name（PID $pid）は、一時停止しているだけです。kill で終わらせましょう"
   fail "まだ CPU を食い続けているプロセスがあります。ps の %CPU で探しましょう"
 fi
 [ ! -e "$WORK_DIR/.tired" ] || fail "暴走は 30 分たって、ひとりでに止まりました。lab reset $MISSION_ID でやり直してください"
-ok "暴走していた $name（PID $pid）を止めました"
+ok "暴走していた $name（PID $pid）を終わらせました"
 ok "ほかの 4 つの仕事は、動き続けています"

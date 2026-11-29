@@ -1,6 +1,6 @@
 // 遊べる図「パイプラインを組み立てる」。アクセスログに grep・cut・sort などを順につなぎ、各段の出力をその場で見せる
 
-// labs/linux/data/access.log と同じ中身にする。端末で同じコマンドを打つと、同じ結果が出るように
+// labs/linux/data/access.log と同じ中身にする。ターミナルで同じコマンドを打つと、同じ結果が出るように
 const LOG = `203.0.113.99 - - [10/Mar/2026:09:00:21 +0900] "GET /status HTTP/1.1" 200 404
 203.0.113.21 - - [10/Mar/2026:09:00:53 +0900] "GET /products/tea HTTP/1.1" 200 6312
 203.0.113.21 - - [10/Mar/2026:09:01:03 +0900] "GET /products HTTP/1.1" 200 8240
@@ -207,40 +207,87 @@ export const LOG_LINES = LOG.trimEnd().split("\n");
 
 // ---- 計算（画面に触らない） ----
 
-const META = /[\\^$.*+?()[\]{}|/]/;
-const literal = (c) => (META.test(c) ? `\\${c}` : c);
+class StageError extends Error {}
 
 function stripQuotes(text) {
   const match = text.match(/^(['"])(.*)\1$/s);
   return match ? match[2] : text;
 }
 
-// grep の基本の正規表現のうち、よく使う ^ $ . * [ ] \ だけを、JavaScript の正規表現に直す
-export function grepRegExp(pattern) {
-  let source = "";
-  for (let i = 0; i < pattern.length; i++) {
-    const c = pattern[i];
-    if (c === "\\" && i + 1 < pattern.length) {
-      source += literal(pattern[++i]);
-    } else if (c === "^" && i === 0) {
-      source += "^";
-    } else if (c === "$" && i === pattern.length - 1) {
-      source += "$";
-    } else if (c === "." || (c === "*" && i > 0)) {
-      source += c;
-    } else if (c === "[" && pattern.indexOf("]", i + 2) !== -1) {
-      const end = pattern.indexOf("]", i + 2);
-      source += pattern.slice(i, end + 1).replace(/\\/g, "\\\\");
-      i = end;
+// GNU grep の拡張のうち、図では扱わない書き方（\| \+ \( \{ \< \b \w や、後方参照の \1 など）
+const UNSUPPORTED = new Set([..."|+?(){}<>bBwWsS`'0123456789"]);
+
+// [ ] の中を読む。1 文字を受け取って真偽を返す test と、] の次の位置を返す
+function bracket(chars, start) {
+  let i = start + 1;
+  const negate = chars[i] === "^";
+  if (negate) i++;
+  const ranges = [];
+  for (let first = true; i < chars.length && (chars[i] !== "]" || first); first = false) {
+    if (chars[i] === "[" && [":", "=", "."].includes(chars[i + 1])) {
+      throw new StageError("図の grep では [[:digit:]] のような書き方は使えません。[0-9] のように書きます");
+    }
+    if (chars[i + 1] === "-" && i + 2 < chars.length && chars[i + 2] !== "]") {
+      ranges.push([chars[i], chars[i + 2]]);
+      i += 3;
     } else {
-      source += literal(c);
+      ranges.push([chars[i], chars[i]]);
+      i += 1;
     }
   }
-  try {
-    return new RegExp(source);
-  } catch {
-    return new RegExp([...pattern].map(literal).join(""));
+  if (i >= chars.length) throw new StageError("[ を ] で閉じましょう");
+  const test = (ch) => ranges.some(([low, high]) => ch >= low && ch <= high) !== negate;
+  return { test, next: i + 1 };
+}
+
+// grep の基本の正規表現のうち ^ $ . * [ ] \ だけを読み、1 行を左から 1 回なめて判定する関数を返す。
+// JavaScript の正規表現に渡すと、.*.*.* のような入力で何十秒も固まるので、自分で状態をたどる
+export function grepMatcher(pattern) {
+  const chars = [...pattern];
+  const atoms = [];
+  let anchoredStart = false;
+  let anchoredEnd = false;
+  for (let i = 0; i < chars.length; i++) {
+    const c = chars[i];
+    if (c === "^" && i === 0) {
+      anchoredStart = true;
+    } else if (c === "$" && i === chars.length - 1) {
+      anchoredEnd = true;
+    } else if (c === "*" && atoms.length > 0) {
+      atoms.at(-1).star = true;
+    } else if (c === "\\") {
+      const next = chars[++i];
+      if (next === undefined) throw new StageError("最後の \\ の後ろに、文字が要ります");
+      if (UNSUPPORTED.has(next)) throw new StageError(`図の grep では \\${next} は使えません`);
+      atoms.push({ test: (ch) => ch === next, star: false });
+    } else if (c === ".") {
+      atoms.push({ test: () => true, star: false });
+    } else if (c === "[") {
+      const { test, next } = bracket(chars, i);
+      atoms.push({ test, star: false });
+      i = next - 1;
+    } else {
+      atoms.push({ test: (ch) => ch === c, star: false });
+    }
   }
+  const end = atoms.length;
+  const close = (states) => {
+    const out = new Set(states);
+    for (const s of out) if (s < end && atoms[s].star) out.add(s + 1);
+    return out;
+  };
+  return (line) => {
+    let current = close([0]);
+    if (!anchoredEnd && current.has(end)) return true;
+    for (const ch of line) {
+      const moved = [];
+      for (const s of current) if (s < end && atoms[s].test(ch)) moved.push(atoms[s].star ? s : s + 1);
+      current = close(anchoredStart ? moved : [...moved, 0]);
+      if (!anchoredEnd && current.has(end)) return true;
+      if (current.size === 0) return false;
+    }
+    return current.has(end);
+  };
 }
 
 function quote(text) {
@@ -248,12 +295,10 @@ function quote(text) {
   return `'${text.replace(/'/g, `'\\''`)}'`;
 }
 
-class StageError extends Error {}
-
 // cut の -f の書き方（1、1,9、2-4、3-）を、欄の番号を受け取って真偽を返す関数にする
 function fieldPicker(spec) {
   const ranges = spec.split(",").map((part) => {
-    const match = part.trim().match(/^(\d*)(-?)(\d*)$/);
+    const match = part.match(/^(\d*)(-?)(\d*)$/);
     if (!match || (!match[1] && !match[3])) throw new StageError("欄の番号を、1 や 1,9 のように書きます");
     const from = match[1] ? Number(match[1]) : 1;
     const to = match[2] ? (match[3] ? Number(match[3]) : Infinity) : from;
@@ -262,6 +307,8 @@ function fieldPicker(spec) {
   });
   return (n) => ranges.some(([from, to]) => n >= from && n <= to);
 }
+
+const fieldsOf = (s) => s.fields.replace(/\s+/g, "");
 
 // sort -n と同じく、行の頭の数（空白は飛ばす）で比べる。数が無い行は 0
 function leadingNumber(line) {
@@ -272,24 +319,26 @@ function leadingNumber(line) {
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 function count(value) {
-  const n = Number.parseInt(value, 10);
-  if (Number.isNaN(n) || n < 0) throw new StageError("行の数を、0 以上の数で書きます");
-  return n;
+  if (!/^\d+$/.test(String(value).trim())) throw new StageError("行の数を、0・3・10 のような数で書きます");
+  return Number(value);
 }
 
-// コマンドの表。shell は端末での書き方、run は「行の並び → 行の並び」
+// コマンドの表。shell はターミナルでの書き方、run は「行の並び → 行の並び」
 export const COMMANDS = {
   grep: {
-    shell: (s) => `grep ${s.invert ? "-v " : ""}${quote(stripQuotes(s.pattern))}`,
+    shell: (s) => {
+      const pattern = stripQuotes(s.pattern);
+      return `grep ${s.invert ? "-v " : ""}${pattern.startsWith("-") ? "-e " : ""}${quote(pattern)}`;
+    },
     run: (lines, s) => {
-      const re = grepRegExp(stripQuotes(s.pattern));
-      return lines.filter((line) => re.test(line) !== s.invert);
+      const matches = grepMatcher(stripQuotes(s.pattern));
+      return lines.filter((line) => matches(line) !== s.invert);
     },
   },
   cut: {
-    shell: (s) => `cut -d' ' -f${s.fields.trim()}`,
+    shell: (s) => `cut -d' ' -f${fieldsOf(s)}`,
     run: (lines, s) => {
-      const pick = fieldPicker(s.fields);
+      const pick = fieldPicker(fieldsOf(s));
       return lines.map((line) =>
         line.includes(" ")
           ? line
@@ -323,11 +372,11 @@ export const COMMANDS = {
     },
   },
   head: {
-    shell: (s) => `head -${s.n}`,
+    shell: (s) => `head -${String(s.n).trim()}`,
     run: (lines, s) => lines.slice(0, count(s.n)),
   },
   tail: {
-    shell: (s) => `tail -${s.n}`,
+    shell: (s) => `tail -${String(s.n).trim()}`,
     run: (lines, s) => {
       const n = count(s.n);
       return n === 0 ? [] : lines.slice(-n);
@@ -381,37 +430,47 @@ const sortBy = (flags) => stage("sort", { flags });
 const uniq = (counted) => stage("uniq", { count: counted });
 const head = (n) => stage("head", { n: String(n) });
 
-// お題。答えは、answer のパイプラインを同じ道具で流して作る
+// お題。答えは、answer のパイプラインを同じ道具で流して作る。kind で、比べ方を決める
+//   count   数を答える。wc -l で数えたか、uniq -c の「数 key」の 1 行なら正解
+//   ranking 上から順に比べる。uniq -c の数は、付けても付けなくてもよい
+//   set     中身がそろえば、順と重なりは問わない
 export const CHALLENGES = [
   {
+    kind: "count",
     title: "ログは全部で何行？",
     hint: "行を数えるコマンドは wc -l です。",
     answer: [stage("wc")],
   },
   {
+    kind: "count",
+    key: "404",
     title: "404（ページが無い）は何回？",
     hint: "grep で 404 の行に絞ってから、wc -l で数えます。大きさの欄にも 404 があるので、前後に空白を付けて「 404 」で探します。",
     answer: [grep(" 404 "), stage("wc")],
   },
   {
-    title: "アクセスがいちばん多い IP は？",
-    hint: "cut で 1 番目の欄（IP）を切り出し、sort → uniq -c → sort -rn と並べて、head で 1 行だけにします。",
-    answer: [cut("1"), sortBy(""), uniq(true), sortBy("-rn"), head(1)],
+    kind: "ranking",
+    title: "アクセスが多い IP の上位 3 つは？",
+    hint: "cut で 1 番目の欄（IP）を切り出し、sort → uniq -c → sort -rn と並べて、head で 3 行にします。",
+    answer: [cut("1"), sortBy(""), uniq(true), sortBy("-rn"), head(3)],
   },
   {
+    kind: "ranking",
     title: "404 を多く出した IP の上位 3 つは？",
     hint: "404 の行に絞ってから、IP を数えます。お題 2 と 3 の組み合わせです。",
     answer: [grep(" 404 "), cut("1"), sortBy(""), uniq(true), sortBy("-rn"), head(3)],
   },
   {
-    title: "いちばん見られたページは？",
-    hint: "ページの道すじは、7 番目の欄です。",
-    answer: [cut("7"), sortBy(""), uniq(true), sortBy("-rn"), head(1)],
+    kind: "ranking",
+    title: "よく見られたページの上位 3 つは？",
+    hint: "ページの道すじは、7 番目の欄です。お題 3 の欄を変えます。",
+    answer: [cut("7"), sortBy(""), uniq(true), sortBy("-rn"), head(3)],
   },
   {
-    title: "500（サーバーの失敗）が出たページは？",
-    hint: "grep で 500 の行に絞り、7 番目の欄を切り出して、同じものを 1 つにまとめます。",
-    answer: [grep(" 500 "), cut("7"), sortBy(""), uniq(false)],
+    kind: "set",
+    title: "500（サーバーの失敗）を受けた IP は？",
+    hint: "grep で 500 の行に絞り、1 番目の欄（IP）を切り出します。",
+    answer: [grep(" 500 "), cut("1"), sortBy(""), uniq(false)],
   },
 ];
 
@@ -422,11 +481,19 @@ export function expectedAnswer(challenge) {
 const normalize = (line) => line.trim().replace(/\s+/g, " ");
 const withoutCount = (line) => normalize(line).replace(/^\d+ (?=\S)/, "");
 
-// 数を付けても付けなくても（uniq -c の有無）、同じ答えなら正解にする
-export function isAnswer(actual, expected) {
-  if (actual.length !== expected.length) return false;
-  const same = (f) => actual.every((line, i) => f(line) === f(expected[i]));
-  return same(normalize) || same(withoutCount);
+export function isSolved(challenge, stages, actual) {
+  const expected = expectedAnswer(challenge);
+  if (challenge.kind === "count") {
+    if (actual.length !== 1) return false;
+    const line = normalize(actual[0]);
+    if (line === expected[0] && stages.some((s) => s.cmd === "wc")) return true;
+    return challenge.key !== undefined && line === `${expected[0]} ${challenge.key}`;
+  }
+  if (challenge.kind === "set") {
+    const values = (lines) => [...new Set(lines.map(withoutCount))].sort().join("\n");
+    return actual.length > 0 && values(actual) === values(expected);
+  }
+  return actual.length === expected.length && actual.every((line, i) => withoutCount(line) === withoutCount(expected[i]));
 }
 
 // ---- 画面 ----
@@ -500,19 +567,19 @@ function preview(lines) {
 
 export function mount(element) {
   addStyle();
-  const expected = CHALLENGES.map(expectedAnswer);
   const state = { stages: [], current: 0, solved: new Set(), nextKey: 1, open: null };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const live = el("p", { class: "lxp-sr", "aria-live": "polite", style: "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);" });
   const chips = el("div", { class: "lxp-row", role: "group", "aria-label": "お題を選ぶ" });
-  const question = el("p", { class: "lxp-question" });
+  const question = el("p", { class: "lxp-question", tabindex: "-1" });
   const note = el("p", { class: "lxp-note", hidden: true });
   const hintButton = el("button", { type: "button", "aria-expanded": "false" }, "ヒント");
   const answerButton = el("button", { type: "button", "aria-expanded": "false" }, "答えを見る");
   const stagesList = el("div", { class: "lxp-stages", role: "list", "aria-label": "パイプラインの段" });
   const palette = el("div", { class: "lxp-row lxp-palette", role: "group", "aria-label": "コマンドを足す" });
-  const line = el("div", { class: "lxp-line", tabindex: "0", "aria-label": "いまのコマンド" });
+  const line = el("div", { class: "lxp-line" });
+  const broken = el("p", { class: "lxp-count lxp-error", hidden: true }, "⚠ エラーの出ている段を直すと、ターミナルと同じ結果になります。");
   const copyButton = el("button", { type: "button" }, "コピー");
   const resetButton = el("button", { type: "button" }, "はじめから");
   const result = el("p", { class: "lxp-count" });
@@ -538,6 +605,7 @@ export function mount(element) {
       el("span", { class: "lxp-label" }, "いまのコマンド"),
       line,
       el("p", { class: "lxp-count" }, "練習用の Linux で cd /labs/linux/data してから打つと、同じ結果になります。"),
+      broken,
       el("div", { class: "lxp-row" }, copyButton, resetButton, result),
     ),
     cheer,
@@ -671,7 +739,7 @@ export function mount(element) {
       ),
       controls.length ? el("div", { class: "lxp-row" }, ...controls) : null,
       el("p", { class: "lxp-count", "data-count": "" }),
-      el("pre", { class: "lxp-out", "data-out": "", tabindex: "0", "aria-label": `${index + 2} 段目の出力` }),
+      el("pre", { class: "lxp-out", "data-out": "", tabindex: "0", role: "group", "aria-label": `${index + 2} 段目の出力` }),
     );
   }
 
@@ -681,7 +749,7 @@ export function mount(element) {
       { class: "lxp-stage", role: "listitem" },
       el("div", { class: "lxp-row" }, el("span", { class: "lxp-num", "aria-hidden": "true" }, "1"), el("span", { class: "lxp-cmd lxp-mono" }, "cat access.log")),
       el("p", { class: "lxp-count" }, `→ ${LOG_LINES.length} 行`),
-      el("pre", { class: "lxp-out", tabindex: "0" }, preview(LOG_LINES)),
+      el("pre", { class: "lxp-out", tabindex: "0", role: "group", "aria-label": "1 段目の出力" }, preview(LOG_LINES)),
     );
     stagesList.replaceChildren(source, ...state.stages.map(stageCard));
     refresh();
@@ -711,7 +779,9 @@ export function mount(element) {
     cheer.replaceChildren(
       el("p", {}, allSolved ? "🏆 すべてのお題を解きました！" : `🎉 正解！ お題 ${state.current + 1} クリア`),
       el("p", { class: "lxp-count" }, allSolved ? "いまのコマンドを、練習用の Linux でも打ってみましょう。" : `「${challenge.title}」の答えが出ました。`),
-      next === -1 ? null : el("button", { type: "button", onclick: () => choose(next) }, `つぎのお題（${next + 1}）へ`),
+      next === -1
+        ? null
+        : el("button", { type: "button", onclick: () => { choose(next); question.focus(); } }, `つぎのお題（${next + 1}）へ`),
     );
     cheer.hidden = false;
     announce(allSolved ? "すべてのお題を解きました" : `正解です。お題 ${state.current + 1} をクリアしました`);
@@ -743,9 +813,11 @@ export function mount(element) {
       card.querySelector("[data-out]").textContent = preview(lines);
     }
     line.textContent = commandLine(state.stages);
+    broken.hidden = !results.some((r) => r.error);
     const final = results.at(-1)?.lines ?? LOG_LINES;
     result.textContent = `結果は ${final.length} 行`;
-    if (!state.solved.has(state.current) && state.stages.length > 0 && isAnswer(final, expected[state.current])) {
+    const challenge = CHALLENGES[state.current];
+    if (!state.solved.has(state.current) && state.stages.length > 0 && isSolved(challenge, state.stages, final)) {
       state.solved.add(state.current);
       celebrate();
     }

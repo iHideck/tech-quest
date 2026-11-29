@@ -17,9 +17,8 @@ for name in "${names[@]}"; do
   [ "$name" = "$runaway" ] && role=runaway
   install -m 755 -o "$LAB_USER" -g "$LAB_USER" "$MISSION_DIR/job.py" "$WORK_DIR/bin/$name"
   install -m 644 -o "$LAB_USER" -g "$LAB_USER" /dev/null "$WORK_DIR/logs/$name.log"
-  # sudo だと、lab start を打った端末に結び付いて、端末を閉じたときに一緒に止まることがある
-  setpriv --reuid="$LAB_USER" --regid="$LAB_USER" --init-groups \
-    env ROLE="$role" TIRED_MARK="$WORK_DIR/.tired" \
+  # setsid でターミナルから切り離し、lab start を打ったターミナルを閉じても終わらないようにする
+  as_learner env ROLE="$role" TIRED_MARK="$WORK_DIR/.tired" \
     setsid -f "$WORK_DIR/bin/$name" >>"$WORK_DIR/logs/$name.log" 2>&1 </dev/null
 done
 
