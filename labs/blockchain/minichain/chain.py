@@ -83,9 +83,12 @@ class Mined:
 def find_nonce(prefix: str, difficulty: int, progress: Progress | None = None) -> Mined:
     """prefix の後ろに 0, 1, 2, … と付けてハッシュし、頭に 0 が difficulty 個並ぶものを探す。"""
     target = "0" * difficulty
+    base = hashlib.sha256(prefix.encode())
     started = time.perf_counter()
     for nonce in itertools.count():
-        digest = hashlib.sha256(f"{prefix}{nonce}".encode()).hexdigest()
+        attempt = base.copy()
+        attempt.update(str(nonce).encode())
+        digest = attempt.hexdigest()
         if digest.startswith(target):
             return Mined(nonce, digest, nonce + 1, time.perf_counter() - started)
         if progress and nonce % 1_000_000 == 999_999:
