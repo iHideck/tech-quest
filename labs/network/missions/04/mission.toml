@@ -1,0 +1,9 @@
+title = "ノックに応えよ"
+goal = "visitor が house のどこかのポートをノックし続けている。そのポートを突き止めて house で待ち受け、届いた言葉を ~/missions/network-04/received.txt に保存する"
+lesson = "network/04-tcp-udp.md"
+workdir = "~/missions/network-04"
+hints = [
+  "house の中で tcpdump を動かすと、ノック（SYN）と、閉じたポートが断る返事（RST）が見えます。例: sudo ip netns exec house tcpdump -i eth0 -n -c 4 tcp",
+  "tcpdump の行の「> 10.44.…:」の最後の数字が、ノックされているポートの番号です",
+  "そのポートで待ち受けて、届いたものを tee でファイルにも書きます。例: sudo ip netns exec house nc -l <ポート> | tee ~/missions/network-04/received.txt",
+]

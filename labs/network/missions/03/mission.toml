@@ -1,0 +1,9 @@
+title = "ルーターを作れ"
+goal = "west と east の 2 つのネットワークの間を、ルーター gw が中継するように直し、west から east へ ping を通す"
+lesson = "network/03-routing.md"
+workdir = "~/missions/network-03"
+hints = [
+  "まず sudo ip -n west -4 -br addr、sudo ip -n gw -4 -br addr、sudo ip -n east -4 -br addr で、それぞれのアドレスを調べましょう",
+  "west と east の経路表（sudo ip -n west route）に、相手のネットワークへの道がありません。デフォルトゲートウェイとして gw のアドレスを足します",
+  "gw の中で sysctl net.ipv4.ip_forward を確かめましょう。0 なら、sudo ip netns exec gw sysctl -w net.ipv4.ip_forward=1 で転送を始めます",
+]

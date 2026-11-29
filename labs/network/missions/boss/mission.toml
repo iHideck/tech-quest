@@ -1,0 +1,9 @@
+title = "つながらない！を解決せよ"
+goal = "社内ネットワークの故障をすべて直して、desk から curl http://api.corp:8080/status の返事が取れるようにする"
+lesson = "network/boss.md"
+workdir = "~/missions/network-boss"
+hints = [
+  "下の層から順に切り分けます。まず desk のアドレスと経路（sudo ip -n desk addr、sudo ip -n desk route）を、指令書の図と見比べましょう",
+  "ping が届かないときは、相手の netns で tcpdump を動かすと、行きは届いているのに返事が帰れていないのかが分かります。経路表は行きと帰りの両方に要ります",
+  "ping は届くのに curl が固まるなら、途中で捨てられています（sudo ip netns exec gate iptables -L FORWARD -n）。名前が違うアドレスになるなら、gate-dns.conf を直して dnsmasq を起こし直します",
+]

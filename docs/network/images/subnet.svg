@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" width="800" height="404" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>192.168.2.10/24 を 2 進数で読む</title>
+  <desc>192.168.2.10 を 2 進数にすると 11000000.10101000.00000010.00001010。/24 なので左の 24 ビットがネットワーク部、右の 8 ビットがホスト部。サブネットマスク 255.255.255.0 は、ネットワーク部が 1、ホスト部が 0。ホスト部を全部 0 にしたものがネットワークのアドレス 192.168.2.0、全部 1 にしたものがブロードキャスト 192.168.2.255。機械に付けられるのは 192.168.2.1 から 192.168.2.254 の 254 個。</desc>
+  <rect width="800" height="404" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">192.168.2.10/24 を 2 進数で読む</text>
+
+  <text x="430" y="84" font-size="13" font-weight="bold" fill="#1e40af" text-anchor="middle">ネットワーク部（24 ビット）</text>
+  <text x="560" y="84" font-size="13" font-weight="bold" fill="#9a3412">ホスト部（8 ビット）</text>
+  <path d="M310,100 V94 H550 V100" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M562,100 V94 H634 V100" fill="none" stroke="#ea580c" stroke-width="2"/>
+
+  <g>
+    <rect x="16" y="108" width="768" height="38" rx="10" fill="#f3f4f6"/>
+    <rect x="16" y="152" width="768" height="38" rx="10" fill="#ffffff"/>
+    <rect x="16" y="196" width="768" height="38" rx="10" fill="#f3f4f6"/>
+    <rect x="16" y="240" width="768" height="38" rx="10" fill="#ffffff"/>
+  </g>
+
+  <g font-size="13" font-weight="bold" fill="#1f2937">
+    <text x="28" y="132">アドレス</text>
+    <text x="28" y="176">サブネットマスク</text>
+    <text x="28" y="220">ネットワークのアドレス</text>
+    <text x="28" y="264">ブロードキャスト</text>
+  </g>
+
+  <g font-size="14" font-family="Menlo,Consolas,monospace" fill="#1f2937">
+    <text x="186" y="132">192.168.2.10</text>
+    <text x="186" y="176">255.255.255.0</text>
+    <text x="186" y="220">192.168.2.0</text>
+    <text x="186" y="264">192.168.2.255</text>
+  </g>
+
+  <g font-size="15" font-family="Menlo,Consolas,monospace">
+    <g fill="#1e40af">
+      <text x="310" y="132">11000000</text><text x="394" y="132">10101000</text><text x="478" y="132">00000010</text>
+      <text x="310" y="176">11111111</text><text x="394" y="176">11111111</text><text x="478" y="176">11111111</text>
+      <text x="310" y="220">11000000</text><text x="394" y="220">10101000</text><text x="478" y="220">00000010</text>
+      <text x="310" y="264">11000000</text><text x="394" y="264">10101000</text><text x="478" y="264">00000010</text>
+    </g>
+    <g fill="#9a3412" font-weight="bold">
+      <text x="562" y="132">00001010</text>
+      <text x="562" y="176">00000000</text>
+      <text x="562" y="220">00000000</text>
+      <text x="562" y="264">11111111</text>
+    </g>
+  </g>
+  <line x1="556" y1="104" x2="556" y2="282" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <g font-size="13" fill="#374151">
+    <text x="652" y="176">1 がネットワーク部</text>
+    <text x="652" y="220">ホスト部が全部 0</text>
+    <text x="652" y="264">ホスト部が全部 1</text>
+  </g>
+
+  <g font-size="14" fill="#1f2937">
+    <text x="28" y="318">・ネットワーク部が同じアドレスどうしは、同じサブネット。ルーターなしで直接やりとりできる</text>
+    <text x="28" y="344">・ネットワークのアドレスとブロードキャストは、機械には付けない</text>
+    <text x="28" y="370">・機械に付けられるのは 192.168.2.1 〜 192.168.2.254 の 254 個</text>
+  </g>
+</svg>

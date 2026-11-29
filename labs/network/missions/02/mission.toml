@@ -1,0 +1,9 @@
+title = "2 台の PC をつなげ"
+goal = "red と blue という 2 つの netns を veth でつなぎ、指令書のサブネットのアドレスを付けて、red から blue へ ping を通す"
+lesson = "network/02-ip-address.md"
+workdir = "~/missions/network-02"
+hints = [
+  "cat ~/missions/network-02/order.txt で指令書を読みましょう。ipcalc にサブネットを渡すと、使えるアドレスの一番小さいもの（HostMin）と一番大きいもの（HostMax）が分かります",
+  "sudo ip netns add red と sudo ip netns add blue で 2 台を作り、sudo ip -n red link add eth0 type veth peer name eth0 netns blue で線をつなぎます",
+  "アドレスは sudo ip -n red addr add <HostMin>/<長さ> dev eth0 のように、/ のあとの長さまで付けます。最後に両方の eth0 を link set eth0 up で上げます",
+]
