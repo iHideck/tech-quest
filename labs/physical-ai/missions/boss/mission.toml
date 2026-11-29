@@ -1,0 +1,9 @@
+title = "倉庫ロボットを完成させよ"
+goal = "~/missions/physical-ai-boss/robot.py の Filter・GAINS・plan を直し、毎回ちがう 2 つの倉庫で、3 つの荷物を棚にぶつからずに出荷口まで運び切る"
+lesson = "physical-ai/boss.md"
+workdir = "~/missions/physical-ai-boss"
+hints = [
+  "まず python3 /labs/physical-ai/warehouse.py robot.py --bias <calib.csv から求めたかたより> で走らせ、💥 の行を読みましょう。行の最後に、どのレッスンの部品が怪しいかが書いてあります",
+  "「通り過ぎて」は 03 の PID（D でブレーキを足す）、「手前で止まり・先で止まり」は 02 のかたより、「止まれません」は 02 のノイズ、「経路がおかしい」は 04 の plan が棚を通っていることを示します",
+  "Filter は 02 のミッションのカルマンフィルター（BIAS と R は calib.csv から）、plan は 04 の A* と同じく棚（#）のマスを飛ばし、GAINS は kp 20・ki 0・kd 20 あたりを試します",
+]
