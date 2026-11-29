@@ -23,6 +23,10 @@ RUN apt-get update \
       python3 libosmesa6 \
  && rm -rf /var/lib/apt/lists/*
 
+# TZ を受け取らないもの（sudo で起こした cron など）も、日本の時刻で動くようにする
+RUN ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime \
+ && echo Asia/Tokyo > /etc/timezone
+
 # Ubuntu 26.04 などのホストの AppArmor は、決まった場所の実行ファイル（/usr/sbin/mosquitto など）に守りを付け、
 # 特権コンテナの中でも、ホームの設定ファイルや pcap を読ませない。守りは本体の場所で付くので、本体を別の名前に移し、
 # 元の場所は参照にする。どのホストでも、教材が書いたとおりに動くようにするため
