@@ -137,9 +137,10 @@ def run(path: Path, limit: int = BLOCK_LIMIT) -> bool:
         process.wait()
         reader.join(timeout=5)
         try:
-            # ブロックが裏で起こしたもの（サーバーなど）を残さない
+            # ブロックが裏で起こしたもの（サーバーなど）を残さない。
+            # sudo で起こしたものだけが残ると、学ぶ人の権限では止められない
             os.killpg(process.pid, signal.SIGKILL)
-        except ProcessLookupError:
+        except (ProcessLookupError, PermissionError):
             pass
     if timed_out:
         print(f"  ❌ {current['where']} が {limit} 秒で終わりませんでした")

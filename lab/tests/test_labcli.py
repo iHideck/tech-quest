@@ -163,6 +163,16 @@ def test_doctest_stops_a_block_that_hangs(tmp_path):
     assert not doctest.run(page, limit=1)
 
 
+def test_doctest_passes_when_only_leftovers_it_may_not_stop_remain(tmp_path, monkeypatch):
+    # sudo で裏に回したものだけが残ると、学ぶ人の権限では止められない
+    def refuse(pgid, sig):
+        raise PermissionError(1, "Operation not permitted")
+
+    monkeypatch.setattr(doctest.os, "killpg", refuse)
+    page = write_page(tmp_path, "```bash\ntrue\n```\n")
+    assert doctest.run(page)
+
+
 def test_cutting_the_output_short_prints_no_error():
     # 読み口を先に閉じた管に書かせて、lab list | head で途中で切られたときと同じにする
     read_end, write_end = os.pipe()
