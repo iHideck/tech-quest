@@ -351,12 +351,12 @@ lab check ai-04
 <details markdown="1">
 <summary>答えの例</summary>
 
-ずれを「出力 − 正解」の向きに直し、隠れ層のニューロンを 4 つに増やします。
+ずれを「出力 − 正解」の向きに直し、隠れ層のニューロンを 8 つに増やします。
 
 ```bash
 cd ~/missions/ai-04
 sed -i 's/d_out = (y - out)/d_out = (out - y)/' xor.py
-sed -i 's/^hidden = .*/hidden = 4/' config.toml
+sed -i 's/^hidden = .*/hidden = 8/' config.toml
 python3 xor.py
 lab check ai-04
 ```

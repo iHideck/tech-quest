@@ -16,9 +16,12 @@ def ask_learner(user: str, work: str, script: str, payload, timeout: int = 120):
 
     うまくいけば (答え, None)、だめなら (None, 学ぶ人に見せる理由) を返す。
     """
+    # 読み込みの控え（.pyc）を読まず書かない。字数の同じ直し（y - out → out - y など）が
+    # 1 秒の中で起きると、Python は控えが古いと気づけず、直す前のコードで採点してしまう
+    no_cache = ["-B", "-X", "pycache_prefix=/nonexistent"]
     try:
         run = subprocess.run(
-            ["sudo", "-u", user, "-H", "--", sys.executable, script, "learner", work],
+            ["sudo", "-u", user, "-H", "--", sys.executable, *no_cache, script, "learner", work],
             input=json.dumps(payload, ensure_ascii=False),
             capture_output=True,
             text=True,
