@@ -1,0 +1,8 @@
+title = "最初のメッセージを届けよ"
+goal = "トピック lab/iot-01/orders に届いている合言葉を受け取り、そのままトピック lab/iot-01/reply に保持メッセージで送る"
+lesson = "iot/01-pubsub.md"
+hints = [
+  "mosquitto_sub -h mqtt -t lab/iot-01/orders -C 1 -W 5 で、合言葉を受け取れます。保持メッセージなので、あとから購読してもすぐ届きます",
+  "送るのは mosquitto_pub です。mosquitto_pub -h mqtt -t lab/iot-01/reply -m 合言葉 の形で書きます",
+  "採点は、あとから lab/iot-01/reply を受け取りに来ます。-r を付けて、保持メッセージにして送りましょう",
+]

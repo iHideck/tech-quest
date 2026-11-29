@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>保持メッセージと遺言</title>
+  <desc>左の保持メッセージでは、ブローカーがトピックごとに最後の 1 つを棚に取っておき、あとから購読したアプリにすぐ渡す。右の遺言では、デバイスがつなぐときに遺言を預け、電池が切れて急に切れると、ブローカーが代わりに offline を見張りのアプリへ出す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">保持メッセージと遺言</text>
+  <line x1="400" y1="60" x2="400" y2="376" stroke="#e5e7eb" stroke-width="2"/>
+
+  <text x="24" y="76" font-size="16" font-weight="bold" fill="#9a3412">保持メッセージ（retain）</text>
+  <g text-anchor="middle">
+    <rect x="24" y="104" width="120" height="48" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="84" y="133" font-size="15" font-weight="bold" fill="#1e40af">センサー</text>
+
+    <rect x="196" y="92" width="188" height="148" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="290" y="116" font-size="15" font-weight="bold" fill="#9a3412">ブローカー</text>
+    <rect x="206" y="128" width="168" height="74" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="290" y="150" font-size="13" fill="#7c2d12">棚（トピックごとに 1 つ）</text>
+    <text x="290" y="170" font-size="13" fill="#1f2937" font-family="Menlo,Consolas,monospace">room/temperature</text>
+    <text x="290" y="192" font-size="16" font-weight="bold" fill="#9a3412" font-family="Menlo,Consolas,monospace">23.5</text>
+    <text x="290" y="226" font-size="13" fill="#7c2d12">新しく来たら入れかえる</text>
+
+    <rect x="24" y="276" width="164" height="48" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="106" y="305" font-size="15" font-weight="bold" fill="#5b21b6">あとから来たアプリ</text>
+  </g>
+  <line x1="146" y1="128" x2="194" y2="128" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="170" y="120" font-size="13" fill="#374151" text-anchor="middle">-r</text>
+  <path d="M260,242 V300 H192" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="268" y="270" font-size="13" fill="#374151">購読した瞬間に届く</text>
+  <text x="24" y="358" font-size="14" fill="#1f2937">中身の無いメッセージを -r で送ると、棚から消える</text>
+
+  <text x="424" y="76" font-size="16" font-weight="bold" fill="#991b1b">遺言（Last Will）</text>
+  <g text-anchor="middle">
+    <rect x="424" y="104" width="120" height="48" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="484" y="133" font-size="15" font-weight="bold" fill="#1e40af">デバイス</text>
+
+    <rect x="616" y="104" width="160" height="48" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="696" y="133" font-size="15" font-weight="bold" fill="#9a3412">ブローカー</text>
+
+    <rect x="616" y="276" width="160" height="48" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="696" y="305" font-size="15" font-weight="bold" fill="#166534">見張りのアプリ</text>
+  </g>
+  <line x1="546" y1="128" x2="614" y2="128" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="580" y="172" font-size="13" fill="#374151" text-anchor="middle">① つなぐときに</text>
+  <text x="580" y="190" font-size="13" fill="#374151" text-anchor="middle">遺言を預ける</text>
+
+  <g stroke="#dc2626" stroke-width="4" stroke-linecap="round">
+    <line x1="470" y1="196" x2="498" y2="224"/>
+    <line x1="498" y1="196" x2="470" y2="224"/>
+  </g>
+  <text x="484" y="250" font-size="13" fill="#991b1b" text-anchor="middle">② 電池が切れて</text>
+  <text x="484" y="268" font-size="13" fill="#991b1b" text-anchor="middle">急に切れる</text>
+
+  <line x1="696" y1="154" x2="696" y2="274" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="706" y="208" font-size="13" fill="#374151">③ 代わりに</text>
+  <text x="706" y="228" font-size="13" fill="#374151" font-family="Menlo,Consolas,monospace">offline</text>
+  <text x="706" y="248" font-size="13" fill="#374151">を出す</text>
+  <text x="424" y="358" font-size="14" fill="#1f2937">あいさつ（DISCONNECT）をして切ると、遺言は出ない</text>
+</svg>
