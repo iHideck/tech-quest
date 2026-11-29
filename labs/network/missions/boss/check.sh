@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # shellcheck source=lab/lib/mission.sh
 source "$LAB_LIB/mission.sh"
+# shellcheck source=labs/network/lib/netns.sh
+source "$LABS_DIR/network/lib/netns.sh"
 
 require_workdir
 secret="/var/lib/lab/$MISSION_ID"
 [ -f "$secret/word" ] || fail "準備の記録がありません。lab reset $MISSION_ID でやり直してください"
 for pc in desk gate api; do
-  [ -e "/run/netns/$pc" ] || fail "$pc という netns がありません。lab reset $MISSION_ID で作り直してください"
+  netns_alive "$pc" || fail "$pc という netns が使えません。lab reset $MISSION_ID で作り直してください"
 done
 in_desk() { ip netns exec desk "$@" >/dev/null 2>&1; }
 answer="$(ip netns exec desk dig +short +time=2 +tries=1 api.corp A 2>/dev/null | tail -1 || true)"

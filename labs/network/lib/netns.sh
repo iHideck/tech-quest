@@ -6,7 +6,7 @@ netns_remove() {
   local name pids
   for name in "$@"; do
     if [ -e "/run/netns/$name" ]; then
-      mapfile -t pids < <(ip netns pids "$name")
+      mapfile -t pids < <(ip netns pids "$name" 2>/dev/null)
       if [ ${#pids[@]} -gt 0 ]; then
         kill "${pids[@]}" 2>/dev/null || true
         sleep 0.3
@@ -16,6 +16,11 @@ netns_remove() {
     fi
     rm -rf "/etc/netns/$name"
   done
+}
+
+# netns が使えるか。練習用の Linux を起こし直すと、/run/netns に名前だけが残って使えなくなる
+netns_alive() {
+  ip netns exec "$1" true 2>/dev/null
 }
 
 # netns を、まっさらに作り直す。lo（自分あての線）も上げる。

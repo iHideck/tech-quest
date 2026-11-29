@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # shellcheck source=lab/lib/mission.sh
 source "$LAB_LIB/mission.sh"
+# shellcheck source=labs/network/lib/netns.sh
+source "$LABS_DIR/network/lib/netns.sh"
 
 require_workdir
 secret="/var/lib/lab/$MISSION_ID"
 [ -f "$secret/east" ] || fail "準備の記録がありません。lab reset $MISSION_ID でやり直してください"
 for pc in west gw east; do
-  [ -e "/run/netns/$pc" ] || fail "$pc という netns がありません。lab reset $MISSION_ID で作り直してください"
+  netns_alive "$pc" || fail "$pc という netns が使えません。lab reset $MISSION_ID で作り直してください"
 done
 east="$(cat "$secret/east")"
 gw_west="$(cat "$secret/gw-west")"
