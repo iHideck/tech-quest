@@ -236,7 +236,15 @@ cast send --private-key $ALICE_KEY --nonce 1 --value 1ether $CAROL
 Error: server returned an error response: error code -32003: nonce too low
 ```
 
-「ナンスが小さすぎる（もう使った）」と断られました。carol の残高は 10,000 ETH のままです。
+「ナンスが小さすぎる（もう使った）」と断られました。carol の残高を見ると、増えていません。
+
+```bash
+cast balance --ether $CAROL
+```
+
+```text
+10000.000000000000000000
+```
 
 ### コントラクトを作る
 
