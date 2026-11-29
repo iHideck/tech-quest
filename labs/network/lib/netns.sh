@@ -18,7 +18,7 @@ netns_remove() {
   done
 }
 
-# netns が使えるか。練習用の Linux を起こし直すと、/run/netns に名前だけが残って使えなくなる
+# netns があって使えるか。練習用の Linux を起こし直すと、ミッションの netns は消える
 netns_alive() {
   ip netns exec "$1" true 2>/dev/null
 }

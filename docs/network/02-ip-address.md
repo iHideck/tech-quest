@@ -118,9 +118,6 @@ pc2
 pc1
 ```
 
-> [!TIP]
-> 練習用の Linux を止めて起こし直すと、netns は使えなくなり、`ip netns list` に名前だけが残ります。同じ名前で `ip netns add` すると `File exists` で失敗するので、`sudo ip netns del pc1` で消してから作り直しましょう。
-
 次に、ケーブルでつなぎます。`ip -n pc1` は「pc1 の中で `ip` を動かす」という意味です。pc1 の中に `eth0` を作り、もう片方の端（`peer`）を pc2 の中の `eth0` にします。
 
 ```bash

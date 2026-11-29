@@ -11,7 +11,6 @@ subnet="$(cat "$secret/subnet")"
 
 for pc in red blue; do
   [ -e "/run/netns/$pc" ] || fail "$pc という netns がありません。sudo ip netns add $pc で作りましょう"
-  netns_alive "$pc" || fail "$pc は名前だけが残っていて使えません。sudo ip netns del $pc で消してから作り直しましょう"
   want="$(cat "$secret/$pc")"
   have="$(ip -n "$pc" -4 -o addr show scope global | awk '{print $4}' | paste -sd ' ' -)"
   [ -n "$have" ] || fail "$pc にアドレスがありません。sudo ip -n $pc addr add <アドレス>/<長さ> dev eth0 で付けましょう"

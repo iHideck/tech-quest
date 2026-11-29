@@ -16,6 +16,9 @@ services:
     volumes:
       - .:/workspace
       - home:/home/learner
+    # 起こすたびに空にする。残すと、止めたときに消えた netns の名前だけが残り、同じ名前で作れなくなる
+    tmpfs:
+      - /run/netns
     depends_on:
       - mqtt
       - web
