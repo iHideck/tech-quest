@@ -190,7 +190,7 @@ python3 -m minichain add chain.json "carol -> dave 1"
 
 ### 書きかえて、掘り直す
 
-#1 の取引を書きかえます。
+ブロック #1 の取引を書きかえます。
 
 ```bash
 jq '.blocks[1].data[0] = "alice -> bob 500"' chain.json > tampered.json
