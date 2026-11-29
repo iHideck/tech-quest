@@ -3,7 +3,7 @@
 小さなコマンドも、パイプ（`|`）でつなぐと、大きな仕事ができます。ボタンでコマンドを足して、アクセスログからお題の答えを見つけましょう。各段の出力が、その場で見えます。
 
 <div class="playground" data-playground="linux">
-<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/__REPO__/linux/playground/">サイトで開く</a></p>
+<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/tech-quest/linux/playground/">サイトで開く</a></p>
 </div>
 
 ## 遊び方
