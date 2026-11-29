@@ -1,0 +1,9 @@
+title = "迷惑メッセージを見分けろ"
+goal = "~/missions/ai-boss の train.csv で学習し、標準入力のメッセージ 1 通ごとに迷惑なら 1・ふつうなら 0 を出す filter.py を作って、残しておいた 400 通で F1 0.90 以上を出す"
+lesson = "ai/boss.md"
+workdir = "~/missions/ai-boss"
+hints = [
+  "05 の回の CountVectorizer(analyzer=\"char\", ngram_range=(1, 3)) で文を数の並びにし、03 の回のように fit します。make_pipeline で、数え方とモデルを 1 つにまとめると、保存が楽です",
+  "train.py で学習して model.pkl に保存し、filter.py では pickle.load で読み戻して、sys.stdin の各行を predict します",
+  "決定木は、新しい手口に弱いことがあります。k 近傍法（KNeighborsClassifier(n_neighbors=3)）を試しましょう",
+]

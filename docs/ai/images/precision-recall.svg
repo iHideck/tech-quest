@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>8 かどうかで見た、間違いの 2 つの向き</title>
+  <desc>決定木（深さ 10）の試験の結果を、8 かどうかで数えた表。本当に 8 の 43 枚のうち、37 枚を 8 と当て、6 枚を見のがした。8 ではない 407 枚のうち、11 枚を 8 とまちがえ、396 枚を 8 ではないと当てた。適合率は 37 ÷ (37 + 11) で 0.77、再現率は 37 ÷ (37 + 6) で 0.86。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">8 かどうかで見た、間違いの 2 つの向き</text>
+  <g font-size="14" fill="#374151" text-anchor="middle" font-weight="bold">
+    <text x="248" y="84">予測は 8</text>
+    <text x="378" y="84">予測は 8 以外</text>
+  </g>
+  <g font-size="14" fill="#374151" text-anchor="end" font-weight="bold">
+    <text x="172" y="138">本当は 8</text>
+    <text x="172" y="158" font-weight="normal" fill="#6b7280" font-size="13">（43 枚）</text>
+    <text x="172" y="238">本当は 8 以外</text>
+    <text x="172" y="258" font-weight="normal" fill="#6b7280" font-size="13">（407 枚）</text>
+  </g>
+  <rect x="184" y="98" width="128" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="248" y="146" font-size="28" font-weight="bold" fill="#166534" text-anchor="middle">37</text>
+  <text x="248" y="174" font-size="13" fill="#166534" text-anchor="middle">8 を当てた</text>
+  <rect x="316" y="98" width="128" height="92" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="380" y="146" font-size="28" font-weight="bold" fill="#9a3412" text-anchor="middle">6</text>
+  <text x="380" y="174" font-size="13" fill="#9a3412" text-anchor="middle">見のがした</text>
+  <rect x="184" y="198" width="128" height="92" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="248" y="246" font-size="28" font-weight="bold" fill="#991b1b" text-anchor="middle">11</text>
+  <text x="248" y="274" font-size="13" fill="#991b1b" text-anchor="middle">8 とまちがえた</text>
+  <rect x="316" y="198" width="128" height="92" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <text x="380" y="246" font-size="28" font-weight="bold" fill="#374151" text-anchor="middle">396</text>
+  <text x="380" y="274" font-size="13" fill="#374151" text-anchor="middle">8 以外を当てた</text>
+  <text x="314" y="326" font-size="13" fill="#6b7280" text-anchor="middle">決定木（深さ 10）・試験データ 450 枚</text>
+
+  <rect x="470" y="98" width="306" height="92" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <text x="484" y="124" font-size="15" font-weight="bold" fill="#1f2937">適合率 ＝ 37 ÷ (37 + 11) ＝ 0.77</text>
+  <text x="484" y="150" font-size="13" fill="#1f2937">「8」と答えた 48 枚のうち、</text>
+  <text x="484" y="170" font-size="13" fill="#1f2937">本当に 8 だった割合</text>
+  <rect x="470" y="198" width="306" height="92" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <text x="484" y="224" font-size="15" font-weight="bold" fill="#1f2937">再現率 ＝ 37 ÷ (37 + 6) ＝ 0.86</text>
+  <text x="484" y="250" font-size="13" fill="#1f2937">本当の 8 の 43 枚のうち、</text>
+  <text x="484" y="270" font-size="13" fill="#1f2937">「8」と答えられた割合</text>
+</svg>

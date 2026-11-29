@@ -1,0 +1,9 @@
+title = "手書き数字を当てろ"
+goal = "~/missions/ai-03 の train.npz で学習したモデルを model.pkl に保存し、残しておいた試験用の画像で正解率 95% 以上を出す"
+lesson = "ai/03-classification.md"
+workdir = "~/missions/ai-03"
+hints = [
+  "train.py が出す正解率は、学習に使った画像で測ったものです。初めて見る画像での実力は、学習に使っていない画像で測りましょう",
+  "train_test_split で train.npz の一部を取っておき、その正解率を見ながらモデルを選びます。決定木では 95% に届きません",
+  "レッスンで試した KNeighborsClassifier(n_neighbors=3) に取りかえて、全部のデータで学習し直してから保存しましょう",
+]

@@ -1,0 +1,9 @@
+title = "アクセスログの犯人を探せ"
+goal = "~/missions/linux-02/access.log で 404 をいちばん多く出した IP を answer.txt に書き、その IP の 404 の行を全部 evidence.txt に残す"
+lesson = "linux/02-text.md"
+workdir = "~/missions/linux-02"
+hints = [
+  "レッスンに出てきた 2 つのわなが、どちらも仕掛けてあります。404 の行は ' 404 '、ある IP の行は '^IP ' のように拾いましょう",
+  "404 の行に絞ってから、IP ごとに数えます。grep ' 404 ' access.log | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -3",
+  "いちばん上の IP を echo <IP> > answer.txt で書き、grep '^<IP> ' access.log | grep ' 404 ' > evidence.txt で証拠を残します",
+]

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>誤差の谷を下る（勾配降下）</title>
+  <desc>横が w、縦が誤差の谷の形のグラフ。今の w で坂の傾きを調べると負（右下がり）なので、w を増やす向きに「学習率 × 傾き」だけ進む。1 歩、2 歩、3 歩と進むと、谷の底のいちばん良い w に近づく。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <marker id="step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">誤差の谷を下る（勾配降下）</text>
+
+  <g fill="none" stroke="#6b7280" stroke-width="2">
+    <path d="M60,360 V60" marker-end="url(#arrow)"/>
+    <path d="M60,360 H560" marker-end="url(#arrow)"/>
+  </g>
+  <text x="70" y="68" font-size="14" fill="#4b5563">誤差</text>
+  <text x="552" y="384" font-size="14" fill="#4b5563" text-anchor="end">w</text>
+
+  <path d="M80,80 Q320,580 560,80" fill="none" stroke="#9ca3af" stroke-width="3"/>
+
+  <line x1="80" y1="96" x2="214" y2="305" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="96" y="142" font-size="14" fill="#9a3412" text-anchor="start">
+    <tspan x="186" dy="0">坂の傾き</tspan>
+    <tspan x="186" dy="18">（右下がり＝負）</tspan>
+  </text>
+
+  <line x1="320" y1="330" x2="320" y2="360" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="320" y="352" font-size="13" fill="#166534" text-anchor="middle" dx="64">いちばん良い w</text>
+
+  <g fill="none" stroke="#2563eb" stroke-width="2.5">
+    <path d="M150,200 Q184,232 206,270" marker-end="url(#step)"/>
+    <path d="M224,290 Q246,306 262,315" marker-end="url(#step)"/>
+    <path d="M282,322 Q292,326 299,328" marker-end="url(#step)"/>
+  </g>
+  <circle cx="140" cy="191" r="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+  <text x="74" y="222" font-size="13" fill="#9a3412">今の w</text>
+  <line x1="104" y1="210" x2="130" y2="197" stroke="#9ca3af" stroke-width="1.5"/>
+  <circle cx="214" cy="281" r="7" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="270" cy="319" r="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="304" cy="329" r="5" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="226" y="270" font-size="14" font-weight="bold" fill="#1e40af">1 歩め</text>
+  <text x="276" y="304" font-size="14" font-weight="bold" fill="#1e40af">2</text>
+  <text x="304" y="316" font-size="14" font-weight="bold" fill="#1e40af">3</text>
+
+  <rect x="580" y="96" width="196" height="232" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <text x="596" y="126" font-size="15" font-weight="bold" fill="#1f2937">1 歩の進み方</text>
+  <text x="596" y="160" font-size="14" fill="#1f2937">新しい w ＝</text>
+  <text x="604" y="184" font-size="14" fill="#1f2937">w − 学習率 × 傾き</text>
+  <line x1="596" y1="204" x2="760" y2="204" stroke="#d1d5db" stroke-width="2"/>
+  <text x="596" y="232" font-size="14" fill="#1f2937">傾きが負なら</text>
+  <text x="604" y="254" font-size="14" fill="#1e40af">→ w を増やす（右へ）</text>
+  <text x="596" y="284" font-size="14" fill="#1f2937">傾きが正なら</text>
+  <text x="604" y="306" font-size="14" fill="#1e40af">← w を減らす（左へ）</text>
+</svg>

@@ -1,6 +1,6 @@
 # 学習用のコンテナ。コマンドを打って試すための道具を、1 つのイメージにまとめる
-FROM ghcr.io/foundry-rs/foundry:v1.5.1 AS foundry
-FROM ghcr.io/astral-sh/uv:0.13.6 AS uv
+FROM ghcr.io/foundry-rs/foundry:v1.10.1 AS foundry
+FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
 
 FROM ubuntu:24.04
 
@@ -22,6 +22,14 @@ RUN apt-get update \
       mosquitto mosquitto-clients \
       python3 libosmesa6 \
  && rm -rf /var/lib/apt/lists/*
+
+# Ubuntu 26.04 などのホストの AppArmor は、決まった場所の実行ファイル（/usr/sbin/mosquitto など）に守りを付け、
+# 特権コンテナの中でも、ホームの設定ファイルや pcap を読ませない。守りは本体の場所で付くので、本体を別の名前に移し、
+# 元の場所は参照にする。どのホストでも、教材が書いたとおりに動くようにするため
+RUN for path in /usr/sbin/mosquitto /usr/bin/tshark /usr/bin/dig /usr/bin/nslookup /usr/bin/nc.openbsd; do \
+      dpkg-divert --local --rename --divert "$path.real" --add "$path" >/dev/null \
+   && ln -s "$(basename "$path").real" "$path"; \
+    done
 
 # 公式のイメージにある ubuntu（UID 1000）を、学ぶ人の learner に置きかえる
 RUN userdel -r ubuntu \
@@ -51,7 +59,9 @@ RUN cd /opt/lab \
  && rm -rf /root/.cache
 
 # 教材は /workspace（リポジトリ）にあり、git pull だけで新しくなる。イメージには入れない
+# 学ぶ人が同じ秒のうちに直した Python を、古い読み込みの控え（.pyc）で動かさない
 ENV PATH=/workspace/lab/bin:/opt/venv/bin:$PATH \
+    PYTHONDONTWRITEBYTECODE=1 \
     MPLBACKEND=Agg \
     MUJOCO_GL=osmesa \
     PYOPENGL_PLATFORM=osmesa

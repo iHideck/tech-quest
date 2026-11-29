@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>XOR は、1 本の線では分けられない</title>
+  <desc>XOR は、2 つの入力のうち片方だけが 1 のときに 1 になる。平面に打つと、(0,1) と (1,0) が 1、(0,0) と (1,1) が 0 で、斜めに向かい合う。左: 1 つのニューロンが引けるのは 1 本の直線だけなので、どう引いても 1 と 0 を分けられない。右: 隠れ層のニューロン 2 つがそれぞれ線を引き、出力のニューロンが 2 本の線の間を 1 とすれば分けられる。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <g id="one"><circle r="11" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/></g>
+    <g id="zero"><path d="M-9,-9 L9,9 M-9,9 L9,-9" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="800" height="360" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">XOR は、1 本の線では分けられない</text>
+  <rect x="24" y="58" width="364" height="282" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <text x="206" y="84" font-size="16" font-weight="bold" fill="#991b1b" text-anchor="middle">ニューロン 1 つ：直線 1 本</text>
+  <rect x="106" y="100" width="200" height="200" fill="#f9fafb" stroke="#d1d5db" stroke-width="2"/>
+  <use href="#zero" x="136" y="270"/>
+  <text x="136" y="250" font-size="13" fill="#4b5563" text-anchor="middle">(0,0)</text>
+  <use href="#zero" x="276" y="130"/>
+  <text x="276" y="160" font-size="13" fill="#4b5563" text-anchor="middle">(1,1)</text>
+  <use href="#one" x="136" y="130"/>
+  <text x="136" y="160" font-size="13" fill="#4b5563" text-anchor="middle">(0,1)</text>
+  <use href="#one" x="276" y="270"/>
+  <text x="276" y="250" font-size="13" fill="#4b5563" text-anchor="middle">(1,0)</text>
+  <line x1="96" y1="250" x2="316" y2="120" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="206" y="328" font-size="14" fill="#1f2937" text-anchor="middle">どう引いても、o と x が混ざる</text>
+  <rect x="412" y="58" width="364" height="282" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="594" y="84" font-size="16" font-weight="bold" fill="#166534" text-anchor="middle">隠れ層 2 つ：直線 2 本</text>
+  <rect x="494" y="100" width="200" height="200" fill="#f9fafb" stroke="#d1d5db" stroke-width="2"/>
+  <polygon points="494,100 564,100 694,230 694,300 624,300 494,170" fill="#dcfce7"/>
+  <use href="#zero" x="524" y="270"/>
+  <text x="524" y="250" font-size="13" fill="#4b5563" text-anchor="middle">(0,0)</text>
+  <use href="#zero" x="664" y="130"/>
+  <text x="664" y="160" font-size="13" fill="#4b5563" text-anchor="middle">(1,1)</text>
+  <use href="#one" x="524" y="130"/>
+  <text x="524" y="160" font-size="13" fill="#4b5563" text-anchor="middle">(0,1)</text>
+  <use href="#one" x="664" y="270"/>
+  <text x="664" y="250" font-size="13" fill="#4b5563" text-anchor="middle">(1,0)</text>
+  <line x1="556" y1="92" x2="704" y2="240" stroke="#2563eb" stroke-width="3"/>
+  <line x1="484" y1="160" x2="634" y2="310" stroke="#7c3aed" stroke-width="3"/>
+  <text x="594" y="328" font-size="14" fill="#1f2937" text-anchor="middle">2 本の線の間を 1 とすれば分けられる</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>コマンドの入口と出口</title>
+  <desc>コマンドには、標準入力（0 番）という入口が 1 つと、標準出力（1 番）と標準エラー（2 番）という出口が 2 つある。ふだんは入口がキーボード、出口が画面につながっている。記号を使うと、つなぎ先をファイルに変えられる。</desc>
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="800" height="330" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">コマンドの入口と出口</text>
+
+  <g text-anchor="middle">
+    <rect x="30" y="104" width="130" height="64" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="95" y="142" font-size="16" font-weight="bold" fill="#166534">キーボード</text>
+
+    <rect x="290" y="80" width="180" height="136" rx="10" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+    <text x="380" y="140" font-size="18" font-weight="bold" fill="#1f2937">コマンド</text>
+    <text x="380" y="166" font-size="13" fill="#374151">grep・sort など</text>
+
+    <rect x="650" y="80" width="120" height="136" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+    <text x="710" y="154" font-size="16" font-weight="bold" fill="#1f2937">画面</text>
+  </g>
+
+  <line x1="162" y1="136" x2="286" y2="136" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="224" y="124" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">0 番 標準入力</text>
+  <text x="224" y="158" font-size="13" fill="#166534" text-anchor="middle">文字を受け取る</text>
+
+  <line x1="472" y1="114" x2="646" y2="114" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="559" y="102" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">1 番 標準出力</text>
+  <text x="559" y="134" font-size="13" fill="#1e40af" text-anchor="middle">結果</text>
+
+  <line x1="472" y1="182" x2="646" y2="182" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="559" y="170" font-size="14" font-weight="bold" fill="#991b1b" text-anchor="middle">2 番 標準エラー</text>
+  <text x="559" y="202" font-size="13" fill="#991b1b" text-anchor="middle">エラーの知らせ</text>
+
+  <text x="24" y="240" font-size="14" fill="#374151">記号で、つなぎ先をファイルに変えられる（リダイレクト）</text>
+  <g text-anchor="middle">
+    <rect x="24" y="252" width="140" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="94" y="275" font-size="16" font-weight="bold" fill="#166534" font-family="Menlo,Consolas,monospace">&lt; ファイル</text>
+    <text x="94" y="297" font-size="13" fill="#166534">ファイルから読む</text>
+
+    <rect x="176" y="252" width="140" height="56" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="246" y="275" font-size="16" font-weight="bold" fill="#1e40af" font-family="Menlo,Consolas,monospace">&gt; ファイル</text>
+    <text x="246" y="297" font-size="13" fill="#1e40af">ファイルへ書く</text>
+
+    <rect x="328" y="252" width="140" height="56" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="398" y="275" font-size="16" font-weight="bold" fill="#1e40af" font-family="Menlo,Consolas,monospace">&gt;&gt; ファイル</text>
+    <text x="398" y="297" font-size="13" fill="#1e40af">後ろに書き足す</text>
+
+    <rect x="480" y="252" width="140" height="56" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="550" y="275" font-size="16" font-weight="bold" fill="#991b1b" font-family="Menlo,Consolas,monospace">2&gt; ファイル</text>
+    <text x="550" y="297" font-size="13" fill="#991b1b">エラーをファイルへ</text>
+
+    <rect x="632" y="252" width="140" height="56" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="702" y="275" font-size="16" font-weight="bold" fill="#991b1b" font-family="Menlo,Consolas,monospace">2&gt;&amp;1</text>
+    <text x="702" y="297" font-size="13" fill="#991b1b">エラーを 1 番の所へ</text>
+  </g>
+</svg>

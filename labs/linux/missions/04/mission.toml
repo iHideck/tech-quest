@@ -1,0 +1,9 @@
+title = "暴走プロセスを止めろ"
+goal = "5 つの仕事のプロセスのうち、CPU を食い続けている 1 つだけを終わらせる。ほかの 4 つは終わらせない"
+lesson = "linux/04-processes.md"
+workdir = "~/missions/linux-04"
+hints = [
+  "ps -u learner -o pid,%cpu,comm --sort=-%cpu | head で、CPU を多く使っている順に並べましょう。top でも見られます",
+  "%CPU がとび抜けて高いものが暴走です。kill <PID> で TERM を送ります。終わったかは ps -p <PID> で確かめます",
+  "TERM を受けても終わらないときは、kill -KILL <PID> で終わらせます。KILL は断れません",
+]

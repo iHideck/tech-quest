@@ -1,0 +1,9 @@
+title = "秘密の日記を守れ"
+goal = "~/missions/linux-03 の diary.txt・club/・lock.sh・letter.txt の権限を、orders.txt の指示どおりに直す"
+lesson = "linux/03-permissions.md"
+workdir = "~/missions/linux-03"
+hints = [
+  "まず ls -l で今の権限を見ます。「自分だけが読み書き」を rw------- のような文字にしてから、数字に直しましょう",
+  "r は 4、w は 2、x は 1 です。diary.txt と letter.txt は 600、club は 770、lock.sh は 755 になります",
+  "持ち主を変えるときと、自分の入っていないグループに変えるときは、sudo が要ります。sudo chgrp club club と sudo chown learner:learner letter.txt のあと、chmod で数字を決めます",
+]

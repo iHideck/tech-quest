@@ -22,6 +22,8 @@ def environment(catalog: Catalog, mission: Mission) -> dict[str, str]:
     return {
         "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
         "LANG": os.environ.get("LANG", "C.UTF-8"),
+        # check.sh が学ぶ人の Python を読むとき、同じ秒に直す前の控え（.pyc）を使わない
+        "PYTHONDONTWRITEBYTECODE": "1",
         "MISSION_ID": mission.id,
         "MISSION_DIR": str(mission.path),
         "WORK_DIR": work_dir(mission),

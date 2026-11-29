@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>機械学習・AI コースの地図</title>
+  <desc>1 本の道に、01 機械学習ってなに（ミッション: 未知の果物を当てろ）、02 誤差を小さくする＝学習（学習率を見つけろ）、03 分類と評価（手書き数字を当てろ）、04 ニューラルネットワーク（XOR を解け）、05 LLM のしくみ（温度をあやつれ）が順に並び、最後にボス戦「迷惑メッセージを見分けろ」がある。</desc>
+  <rect width="800" height="340" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">機械学習・AI コースの地図</text>
+  <path d="M28,196 L84,196 C144,196 150,168 210,168 C270,168 276,196 336,196 C396,196 402,168 462,168 C522,168 528,196 588,196 C648,196 654,168 714,168 L772,168" fill="none" stroke="#e5e7eb" stroke-width="26" stroke-linecap="round"/>
+  <path d="M28,196 L84,196 C144,196 150,168 210,168 C270,168 276,196 336,196 C396,196 402,168 462,168 C522,168 528,196 588,196 C648,196 654,168 714,168 L772,168" fill="none" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <circle cx="84" cy="196" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <text x="84" y="202" font-size="17" font-weight="bold" fill="#1e40af" text-anchor="middle">01</text>
+  <text x="84" y="246" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">機械学習ってなに</text>
+  <text x="84" y="266" font-size="13" font-weight="normal" fill="#1e40af" text-anchor="middle">未知の果物を当てろ</text>
+  <circle cx="210" cy="168" r="24" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+  <text x="210" y="174" font-size="17" font-weight="bold" fill="#166534" text-anchor="middle">02</text>
+  <text x="210" y="84" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">誤差を小さくする</text>
+  <text x="210" y="104" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">＝学習</text>
+  <text x="210" y="124" font-size="13" font-weight="normal" fill="#166534" text-anchor="middle">学習率を見つけろ</text>
+  <circle cx="336" cy="196" r="24" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>
+  <text x="336" y="202" font-size="17" font-weight="bold" fill="#9a3412" text-anchor="middle">03</text>
+  <text x="336" y="246" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">分類と評価</text>
+  <text x="336" y="266" font-size="13" font-weight="normal" fill="#9a3412" text-anchor="middle">手書き数字を当てろ</text>
+  <circle cx="462" cy="168" r="24" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+  <text x="462" y="174" font-size="17" font-weight="bold" fill="#5b21b6" text-anchor="middle">04</text>
+  <text x="462" y="84" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">ニューラル</text>
+  <text x="462" y="104" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">ネットワーク</text>
+  <text x="462" y="124" font-size="13" font-weight="normal" fill="#5b21b6" text-anchor="middle">XOR を解け</text>
+  <circle cx="588" cy="196" r="24" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
+  <text x="588" y="202" font-size="17" font-weight="bold" fill="#115e59" text-anchor="middle">05</text>
+  <text x="588" y="246" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">LLM のしくみ</text>
+  <text x="588" y="266" font-size="13" font-weight="normal" fill="#115e59" text-anchor="middle">温度をあやつれ</text>
+  <circle cx="714" cy="168" r="28" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <text x="714" y="174" font-size="15" font-weight="bold" fill="#991b1b" text-anchor="middle">ボス</text>
+  <text x="714" y="80" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">迷惑メッセージを</text>
+  <text x="714" y="100" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">見分けろ</text>
+  <text x="714" y="120" font-size="13" font-weight="normal" fill="#991b1b" text-anchor="middle">ボス戦</text>
+  <text x="400" y="324" font-size="13" fill="#6b7280" text-anchor="middle">色の文字は、その回のミッション。最後のボス戦で、学んだことを全部使う</text>
+</svg>

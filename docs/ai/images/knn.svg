@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>近い k 個の多数決</title>
+  <desc>幅と高さの平面に、レモン（x）・りんご（+）・みかん（o）がそれぞれまとまっている。調べる果物（?）はレモンの群れの中にあり、いちばん近い 1 個は札を付け間違えたりんごなので、k が 1 だとりんごと間違える。近い 5 個はレモン 4 個とりんご 1 個なので、k が 5 なら多数決でレモンと当たる。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <g id="lemon"><path d="M-6,-6 L6,6 M-6,6 L6,-6" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="apple"><path d="M-7,0 H7 M0,-7 V7" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="mikan"><circle r="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/></g>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">近い k 個の多数決</text>
+
+  <g fill="none" stroke="#6b7280" stroke-width="2">
+    <path d="M60,372 V64" marker-end="url(#arrow)"/>
+    <path d="M60,372 H470" marker-end="url(#arrow)"/>
+  </g>
+  <text x="70" y="70" font-size="14" fill="#4b5563">高さ</text>
+  <text x="462" y="362" font-size="14" fill="#4b5563" text-anchor="end">幅</text>
+
+  <circle cx="200" cy="140" r="48" fill="#ede9fe" fill-opacity="0.45" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+  <g stroke="#7c3aed" stroke-width="1.5">
+    <line x1="200" y1="140" x2="172" y2="118"/>
+    <line x1="200" y1="140" x2="176" y2="168"/>
+    <line x1="200" y1="140" x2="160" y2="152"/>
+    <line x1="200" y1="140" x2="230" y2="172"/>
+  </g>
+  <line x1="200" y1="140" x2="219" y2="130" stroke="#dc2626" stroke-width="3"/>
+
+  <g>
+    <use href="#lemon" x="172" y="118"/>
+    <use href="#lemon" x="176" y="168"/>
+    <use href="#lemon" x="160" y="152"/>
+    <use href="#lemon" x="230" y="172"/>
+    <use href="#lemon" x="126" y="104"/>
+    <use href="#lemon" x="112" y="160"/>
+    <use href="#lemon" x="140" y="208"/>
+    <use href="#lemon" x="96" y="124"/>
+    <use href="#apple" x="219" y="130"/>
+    <use href="#apple" x="350" y="112"/>
+    <use href="#apple" x="394" y="98"/>
+    <use href="#apple" x="414" y="150"/>
+    <use href="#apple" x="368" y="176"/>
+    <use href="#apple" x="436" y="116"/>
+    <use href="#apple" x="336" y="152"/>
+    <use href="#mikan" x="160" y="290"/>
+    <use href="#mikan" x="202" y="270"/>
+    <use href="#mikan" x="232" y="306"/>
+    <use href="#mikan" x="178" y="332"/>
+    <use href="#mikan" x="222" y="342"/>
+    <use href="#mikan" x="128" y="318"/>
+  </g>
+  <circle cx="200" cy="140" r="11" fill="#7c3aed"/>
+  <text x="200" y="145" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">?</text>
+
+  <path d="M226,124 L268,88" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="272" y="86" font-size="13" fill="#991b1b">札の付け間違い（りんご）</text>
+
+  <g font-size="14" fill="#1f2937">
+    <use href="#mikan" x="520" y="72"/>
+    <text x="534" y="77">みかん</text>
+    <use href="#lemon" x="600" y="72"/>
+    <text x="614" y="77">レモン</text>
+    <use href="#apple" x="680" y="72"/>
+    <text x="694" y="77">りんご</text>
+  </g>
+
+  <rect x="500" y="104" width="276" height="104" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="516" y="132" font-size="16" font-weight="bold" fill="#991b1b">k = 1 のとき</text>
+  <text x="516" y="158" font-size="14" fill="#1f2937">いちばん近い 1 個は + だけ</text>
+  <text x="516" y="186" font-size="15" font-weight="bold" fill="#991b1b">→ りんご（まちがい）</text>
+
+  <rect x="500" y="224" width="276" height="120" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="516" y="252" font-size="16" font-weight="bold" fill="#166534">k = 5 のとき（円の中）</text>
+  <text x="516" y="278" font-size="14" fill="#1f2937">x が 4 個、+ が 1 個</text>
+  <text x="516" y="306" font-size="15" font-weight="bold" fill="#166534">→ 多数決でレモン</text>
+  <text x="516" y="330" font-size="13" fill="#4b5563">間違いが 1 個混じっても負けない</text>
+</svg>

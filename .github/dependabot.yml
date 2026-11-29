@@ -20,11 +20,12 @@ updates:
     groups:
       docker:
         patterns: ["*"]
-    # 教材の出力は Ubuntu 24.04（GNU の基本コマンド）で確かめている。
-    # 26.04 からは ls などが Rust 製に替わるので、大きな版は教材を確かめ直してから人が上げる
+    # 教材の出力は Ubuntu 24.04 LTS（GNU の基本コマンド）で確かめている。
+    # 26.04 からは ls などが Rust 製に替わり、24.10 などの中間の版はすぐ終わるので、
+    # 版は教材を確かめ直してから人が上げる
     ignore:
       - dependency-name: "ubuntu"
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   # 相手役のサーバー（Mosquitto・nginx）
   - package-ecosystem: docker-compose
     directory: /

@@ -24,6 +24,8 @@ SVG_NS = "{http://www.w3.org/2000/svg}"
 SITE_ONLY = re.compile(r"^\s*(!!!|\?\?\?\+?|===)\s")
 # 「#2 の…」のように # の直後に空白が無い行は、サイトでは見出しになるが、GitHub ではならない
 TIGHT_HEADING = re.compile(r"^#{1,6}[^#\s]")
+# 表の中の \| は、GitHub では | と出るが、サイトでは \| と逆スラッシュつきで出る
+TABLE_PIPE = re.compile(r"^\s*\|.*\\\|")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 LAB_START = re.compile(r"lab start ([a-z-]+-(?:\d{2}|boss))")
 MAX_SVG_BYTES = 200_000
@@ -47,6 +49,11 @@ def check_page(page: Path, problems: list[str]) -> None:
             )
         if not in_fence and TIGHT_HEADING.match(line):
             problems.append(f"{where}:{number}: 行の頭の # のあとに空白を入れてください")
+        if not in_fence and TABLE_PIPE.match(line):
+            problems.append(
+                f"{where}:{number}: 表の中の \\| はサイトで \\| と出ます。"
+                "<code>&#124;</code> と書いてください"
+            )
     if "準備中" in text:
         problems.append(f"{where}: 「準備中」のままです")
     body = lines

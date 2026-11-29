@@ -1,3 +1,6 @@
+import os
+import subprocess
+import sys
 import textwrap
 from pathlib import Path
 
@@ -158,3 +161,36 @@ def test_doctest_expects_marked_blocks_to_fail(tmp_path):
 def test_doctest_stops_a_block_that_hangs(tmp_path):
     page = write_page(tmp_path, "```bash\nsleep 30\n```\n")
     assert not doctest.run(page, limit=1)
+
+
+def test_cutting_the_output_short_prints_no_error():
+    # 読み口を先に閉じた管に書かせて、lab list | head で途中で切られたときと同じにする
+    read_end, write_end = os.pipe()
+    os.close(read_end)
+    result = subprocess.run(
+        [sys.executable, "-m", "labcli", "list"],
+        stdout=write_end,
+        stderr=subprocess.PIPE,
+        text=True,
+        env={**os.environ, "PYTHONPATH": str(REPO / "lab"), "LAB_STATE_DIR": "/tmp/lab-pipe-test"},
+        check=False,
+    )
+    os.close(write_end)
+    assert result.stderr == ""
+
+
+def test_mission_scripts_read_the_latest_python_even_within_the_same_second(tmp_path):
+    # 学ぶ人が答えを直し、同じ秒のうちに lab check を打った場面をつくる
+    from labcli import runner
+
+    loaded = catalog.load(make_repo(tmp_path, GOOD))
+    env = runner.environment(loaded, loaded.find("linux-01"))
+    answer = tmp_path / "answer.py"
+    read = [sys.executable, "-c", "import answer; print(answer.VALUE)"]
+    for value in ("1", "2"):
+        answer.write_text(f"VALUE = {value}\n", encoding="utf-8")
+        os.utime(answer, (1_000_000_000, 1_000_000_000))
+        result = subprocess.run(
+            read, cwd=tmp_path, env=env, capture_output=True, text=True, check=True
+        )
+        assert result.stdout.strip() == value
