@@ -1,5 +1,5 @@
 # lab コマンドが読むコースの一覧。並びは教材を進める順
-site = "https://ihideck.github.io/__REPO__/"
+site = "https://ihideck.github.io/tech-quest/"
 
 [[courses]]
 id = "linux"

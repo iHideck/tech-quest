@@ -4,12 +4,12 @@ hide:
   - toc
 ---
 
-# __TITLE__
+# テッククエスト
 
 <p class="lead">エンジニアが仕事で使う 6 つの技術を、図で理解して、コマンドを打って体験し、ミッションで腕だめしする教材です。</p>
 
 [はじめかた](start.md){ .md-button .md-button--primary }
-[GitHub で見る](https://github.com/iHideck/__REPO__){ .md-button }
+[GitHub で見る](https://github.com/iHideck/tech-quest){ .md-button }
 
 ## コース
 

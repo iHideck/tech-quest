@@ -1,8 +1,8 @@
-site_name: __TITLE__
-site_url: https://ihideck.github.io/__REPO__/
+site_name: テッククエスト
+site_url: https://ihideck.github.io/tech-quest/
 site_description: Linux・ネットワーク・AI・フィジカルAI・IoT・ブロックチェーンを、コマンドを打って図で学ぶ教材
-repo_url: https://github.com/iHideck/__REPO__
-repo_name: iHideck/__REPO__
+repo_url: https://github.com/iHideck/tech-quest
+repo_name: iHideck/tech-quest
 edit_uri: edit/main/docs/
 
 theme:

@@ -1,10 +1,10 @@
-# __TITLE__
+# テッククエスト
 
 エンジニアが仕事で使う 6 つの技術を、図で理解して、コマンドを打って体験し、ミッションで腕だめしする教材です。
 
-サイト: https://ihideck.github.io/__REPO__/
+サイト: https://ihideck.github.io/tech-quest/
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/iHideck/__REPO__?quickstart=1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/iHideck/tech-quest?quickstart=1)
 
 ## できること
 

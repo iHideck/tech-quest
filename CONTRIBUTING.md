@@ -176,7 +176,7 @@ source "$LAB_LIB/mission.sh"
 
 ```html
 <div class="playground" data-playground="linux">
-<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/__REPO__/linux/playground/">サイトで開く</a></p>
+<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/tech-quest/linux/playground/">サイトで開く</a></p>
 </div>
 ```
 

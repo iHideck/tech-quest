@@ -1,5 +1,5 @@
 {
-  "name": "__TITLE__",
+  "name": "テッククエスト",
   "dockerComposeFile": "../compose.yaml",
   "service": "lab",
   "workspaceFolder": "/workspace",

@@ -15,7 +15,7 @@
 
 1. 次のボタンを押します。GitHub にログインしていなければ、ログインします
 
-    [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/iHideck/__REPO__?quickstart=1)
+    [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/iHideck/tech-quest?quickstart=1)
 
 2. 「Create new codespace」を押します。初めては、準備に数分かかります
 3. 画面の下にターミナルが開き、「ようこそ！」と出たら準備完了です
@@ -31,8 +31,8 @@ Codespaces は、GitHub の無料枠の中で使えます。使い終わった�
 
     <!-- doctest: skip -->
     ```bash
-    git clone https://github.com/iHideck/__REPO__.git
-    cd __REPO__
+    git clone https://github.com/iHideck/tech-quest.git
+    cd tech-quest
     make start
     make enter
     ```

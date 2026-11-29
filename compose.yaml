@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: lab/Dockerfile
     # どの作業フォルダから動かしても、同じイメージを使い回す
-    image: repo-placeholder-lab:dev
+    image: tech-quest-lab:dev
     hostname: lab
     # ip netns・tc・unshare など、ネットワークとコンテナのしくみを試すのに要る
     privileged: true
