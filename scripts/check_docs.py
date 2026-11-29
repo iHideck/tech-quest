@@ -22,6 +22,8 @@ COURSES = ["linux", "network", "ai", "physical-ai", "iot", "blockchain"]
 SVG_NS = "{http://www.w3.org/2000/svg}"
 # サイト（MkDocs）でしか読めない書き方。GitHub の画面では、ただの文字になってしまう
 SITE_ONLY = re.compile(r"^\s*(!!!|\?\?\?\+?|===)\s")
+# 「#2 の…」のように # の直後に空白が無い行は、サイトでは見出しになるが、GitHub ではならない
+TIGHT_HEADING = re.compile(r"^#{1,6}[^#\s]")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 LAB_START = re.compile(r"lab start ([a-z-]+-(?:\d{2}|boss))")
 MAX_SVG_BYTES = 200_000
@@ -43,6 +45,8 @@ def check_page(page: Path, problems: list[str]) -> None:
             problems.append(
                 f"{where}:{number}: GitHub で読めない書き方です（> [!NOTE] や <details> を使う）"
             )
+        if not in_fence and TIGHT_HEADING.match(line):
+            problems.append(f"{where}:{number}: 行の頭の # のあとに空白を入れてください")
     if "準備中" in text:
         problems.append(f"{where}: 「準備中」のままです")
     body = lines
