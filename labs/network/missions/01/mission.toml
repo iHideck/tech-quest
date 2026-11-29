@@ -1,0 +1,9 @@
+title = "パケットを捕まえろ"
+goal = "指令書 order.txt に書かれた web のページへの HTTP の要求を捕まえて、~/missions/network-01/capture.pcap に保存する"
+lesson = "network/01-layers.md"
+workdir = "~/missions/network-01"
+hints = [
+  "cat ~/missions/network-01/order.txt で指令書を読みましょう。要求を送る先のパスが書いてあります",
+  "先に sudo tcpdump -i eth0 -w capture.pcap 'tcp port 80' & で捕まえ始めてから、curl で要求を送ります。終わったら kill %1 で止めます",
+  "捕まえたものは tshark -r capture.pcap で確かめられます。GET の行と、web からの返事（404 Not Found）の行があれば合格です",
+]

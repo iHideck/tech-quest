@@ -1,0 +1,9 @@
+title = "名前で呼べるようにせよ"
+goal = "town の DNS サーバー（dnsmasq）を直して、guest から http://shop.lab/ を開くと、引っ越した新しい店のページが出るようにする"
+lesson = "network/05-dns-http.md"
+workdir = "~/missions/network-05"
+hints = [
+  "sudo ip netns exec guest curl -s http://shop.lab/ で、今どの店が出るかを見ましょう。sudo ip -n town -br addr で、town が持つアドレスも調べます",
+  "町のアドレスを 1 つずつ curl で開くと、新しい店が見つかります。dnsmasq.conf の address= の行を、そのアドレスに書きかえます",
+  "設定を変えたら、dnsmasq を起こし直します。sudo kill $(cat dnsmasq.pid) で止め、sudo ip netns exec town dnsmasq -C dnsmasq.conf で起こします。/etc/hosts に書くのはなしです",
+]
