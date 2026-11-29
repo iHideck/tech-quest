@@ -1,0 +1,9 @@
+title = "割れた台帳をひとつにせよ"
+goal = "3 つのノード（127.0.0.1 の 8001・8002・8003）のうち、正しい台帳を見極め、その後ろに ~/missions/blockchain-boss/passphrase.txt の合言葉を入れたブロックを掘って届け、3 つのノードの台帳を 1 つにそろえる"
+lesson = "blockchain/boss.md"
+workdir = "~/missions/blockchain-boss"
+hints = [
+  "for port in 8001 8002 8003; do curl -s http://127.0.0.1:$port/; done で、3 つのノードのブロックの数と最後のハッシュを比べましょう。1 つだけちがうノードがあります",
+  "curl -s http://127.0.0.1:8003/chain -o node3.json のように台帳を取ってきて、python3 -m minichain verify で確かめます（先に export PYTHONPATH=/labs/blockchain）。正しくない台帳の後ろに足しても、ノードは受け取りません",
+  "正しい台帳に python3 -m minichain add で合言葉のブロックを足し、curl -s -X POST --data-binary @node1.json http://127.0.0.1:8001/chain で届けます。届いたノードが、ほかのノードにも伝えます",
+]
