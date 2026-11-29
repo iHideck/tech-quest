@@ -35,6 +35,10 @@ RUN for path in /usr/sbin/mosquitto /usr/bin/tshark /usr/bin/dig /usr/bin/nslook
    && ln -s "$(basename "$path").real" "$path"; \
     done
 
+# RDMA の機器がある機械（GitHub Actions の VM など）では、libpcap が読み込む libibverbs が、設定のフォルダが無いと警告を出す。
+# dumpcap はその警告を tshark への知らせに混ぜてしまい、tshark が 1 つも捕まえずに終わる。空のフォルダを置けば警告は出ない
+RUN install -d /etc/libibverbs.d
+
 # 公式のイメージにある ubuntu（UID 1000）を、学ぶ人の learner に置きかえる
 RUN userdel -r ubuntu \
  && useradd -m -s /bin/bash -u 1000 -G wireshark learner \
