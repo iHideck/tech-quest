@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>ノイズとかたより</title>
+  <desc>左はノイズ。測った値が本当の値のまわりに上下にばらつき、平均すると本当の値に近づく。右はかたより。測った値がいつも同じ向きにずれ、平均しても消えない。校正で測って引く。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">ノイズとかたより</text>
+  <rect x="24" y="60" width="364" height="268" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="24" y="60" width="364" height="36" rx="10" fill="#dbeafe"/>
+  <rect x="24" y="86" width="364" height="10" fill="#dbeafe"/>
+  <text x="40" y="84" font-size="16" font-weight="bold" fill="#1e40af">ノイズ（ばらつき）</text>
+  <line x1="48" y1="252" x2="364" y2="252" stroke="#9ca3af" stroke-width="2"/>
+  <text x="364" y="270" font-size="13" fill="#6b7280" text-anchor="end">測った回 →</text>
+  <line x1="48" y1="204.0" x2="364" y2="204.0" stroke="#16a34a" stroke-width="2"/>
+  <text x="50" y="222.0" font-size="13" fill="#166534">本当の値</text>
+  <circle cx="158.0" cy="203.2" r="5" fill="#2563eb"/>
+  <circle cx="169.7" cy="195.3" r="5" fill="#2563eb"/>
+  <circle cx="181.5" cy="212.6" r="5" fill="#2563eb"/>
+  <circle cx="193.2" cy="197.4" r="5" fill="#2563eb"/>
+  <circle cx="204.9" cy="186.7" r="5" fill="#2563eb"/>
+  <circle cx="216.7" cy="196.3" r="5" fill="#2563eb"/>
+  <circle cx="228.4" cy="174.8" r="5" fill="#2563eb"/>
+  <circle cx="240.1" cy="220.6" r="5" fill="#2563eb"/>
+  <circle cx="251.9" cy="202.7" r="5" fill="#2563eb"/>
+  <circle cx="263.6" cy="217.2" r="5" fill="#2563eb"/>
+  <circle cx="275.3" cy="218.7" r="5" fill="#2563eb"/>
+  <circle cx="287.1" cy="207.4" r="5" fill="#2563eb"/>
+  <circle cx="298.8" cy="199.9" r="5" fill="#2563eb"/>
+  <circle cx="310.5" cy="196.2" r="5" fill="#2563eb"/>
+  <circle cx="322.3" cy="194.5" r="5" fill="#2563eb"/>
+  <circle cx="334.0" cy="162.2" r="5" fill="#2563eb"/>
+  <text x="40" y="294" font-size="13" fill="#1f2937">測るたびに上下にばらつく</text>
+  <text x="40" y="314" font-size="13" fill="#1f2937">平均すると、本当の値に近づく</text>
+  <rect x="412" y="60" width="364" height="268" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <rect x="412" y="60" width="364" height="36" rx="10" fill="#ffedd5"/>
+  <rect x="412" y="86" width="364" height="10" fill="#ffedd5"/>
+  <text x="428" y="84" font-size="16" font-weight="bold" fill="#9a3412">かたより（決まったずれ）</text>
+  <line x1="436" y1="252" x2="752" y2="252" stroke="#9ca3af" stroke-width="2"/>
+  <text x="752" y="270" font-size="13" fill="#6b7280" text-anchor="end">測った回 →</text>
+  <line x1="436" y1="204.0" x2="752" y2="204.0" stroke="#16a34a" stroke-width="2"/>
+  <text x="438" y="222.0" font-size="13" fill="#166534">本当の値</text>
+  <line x1="436" y1="172.1" x2="752" y2="172.1" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="438" y="164.1" font-size="13" fill="#9a3412">測った値の平均</text>
+  <line x1="732" y1="201.0" x2="732" y2="175.1" stroke="#9a3412" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="724" y="193.1" font-size="13" font-weight="bold" fill="#9a3412" text-anchor="end">かたより</text>
+  <circle cx="546.0" cy="164.7" r="5" fill="#ea580c"/>
+  <circle cx="557.7" cy="179.8" r="5" fill="#ea580c"/>
+  <circle cx="569.5" cy="168.7" r="5" fill="#ea580c"/>
+  <circle cx="581.2" cy="173.8" r="5" fill="#ea580c"/>
+  <circle cx="592.9" cy="173.2" r="5" fill="#ea580c"/>
+  <circle cx="604.7" cy="162.0" r="5" fill="#ea580c"/>
+  <circle cx="616.4" cy="171.4" r="5" fill="#ea580c"/>
+  <circle cx="628.1" cy="181.9" r="5" fill="#ea580c"/>
+  <circle cx="639.9" cy="168.1" r="5" fill="#ea580c"/>
+  <circle cx="651.6" cy="171.8" r="5" fill="#ea580c"/>
+  <circle cx="663.3" cy="177.2" r="5" fill="#ea580c"/>
+  <circle cx="675.1" cy="175.6" r="5" fill="#ea580c"/>
+  <circle cx="686.8" cy="173.8" r="5" fill="#ea580c"/>
+  <circle cx="698.5" cy="170.1" r="5" fill="#ea580c"/>
+  <circle cx="710.3" cy="172.6" r="5" fill="#ea580c"/>
+  <circle cx="722.0" cy="169.6" r="5" fill="#ea580c"/>
+  <text x="428" y="294" font-size="13" fill="#1f2937">いつも同じ向きにずれる。平均しても消えない</text>
+  <text x="428" y="314" font-size="13" fill="#1f2937">本当の値が分かる物を測って差を出し、引く（校正）</text>
+</svg>

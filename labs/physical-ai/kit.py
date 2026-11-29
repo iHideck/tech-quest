@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import importlib.util
 import sys
 import traceback
+import types
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -14,10 +14,11 @@ def load(path: str, *names: str) -> list:
     file = Path(path).expanduser().resolve()
     if not file.is_file():
         raise SystemExit(f"❌ {path} が見つかりません")
-    spec = importlib.util.spec_from_file_location(f"learner_{file.stem}", file)
-    module = importlib.util.module_from_spec(spec)
+    module = types.ModuleType(f"learner_{file.stem}")
+    module.__file__ = str(file)
+    # import を使うと、同じ秒に同じ大きさで書きかえたとき、古い .pyc が使われてしまう
     with blame(file):
-        spec.loader.exec_module(module)
+        exec(compile(file.read_text(encoding="utf-8"), str(file), "exec"), module.__dict__)
     missing = [name for name in names if not hasattr(module, name)]
     if missing:
         raise SystemExit(f"❌ {file.name} に {'・'.join(missing)} がありません")
@@ -47,14 +48,15 @@ def chart(
     series: list[tuple[list[float], list[float], str, str, bool]],
     xlabel: str,
     ylim: tuple[float, float] | None = None,
+    xticks: list[float] | None = None,
     size: tuple[int, int] = (72, 20),
 ) -> None:
     """端末に線のグラフを描く。series は (x, y, 印, 名前, 線でつなぐか) の並び。"""
     import plotext as plt
 
     figure = plt.figure
-    for xs, ys, marker, label, lines in series:
-        signal = figure.signal(xs, ys, marker=marker).label(label)
+    for xs, ys, marker, _label, lines in series:
+        signal = figure.signal(xs, ys, marker=marker)
         if lines:
             signal.lines()
         figure.draw(signal)
@@ -63,4 +65,7 @@ def chart(
     figure.label(xlabel, axis="x")
     if ylim:
         figure.ruler("y").lim(*ylim)
+    if xticks:
+        figure.ruler("x").ticks(xticks)
     figure.show(colorless=not sys.stdout.isatty())
+    print("　".join(f"{marker} {label}" for _, _, marker, label, _ in series))
