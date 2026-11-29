@@ -3,7 +3,7 @@
 倉庫の地図の上で、ロボットが A* で道を探し、PID で道をたどります。つまみやボタンを変えると、走り方がその場で変わります。
 
 <div class="playground" data-playground="physical-ai">
-<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/__REPO__/physical-ai/playground/">サイトで開く</a></p>
+<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/tech-quest/physical-ai/playground/">サイトで開く</a></p>
 </div>
 
 ## 見えているもの
