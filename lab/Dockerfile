@@ -1,6 +1,6 @@
 # 学習用のコンテナ。コマンドを打って試すための道具を、1 つのイメージにまとめる
-FROM ghcr.io/foundry-rs/foundry:v1.5.1 AS foundry
-FROM ghcr.io/astral-sh/uv:0.13.6 AS uv
+FROM ghcr.io/foundry-rs/foundry:v1.10.1 AS foundry
+FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
 
 FROM ubuntu:24.04
 
