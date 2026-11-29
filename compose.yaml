@@ -1,4 +1,5 @@
-# 学習用のコンテナ（lab）と、教材が相手にするサーバー（mqtt・web）
+# 学習用のコンテナ（lab）と、教材が相手にするサーバー（mqtt・web）。
+# mqtt と web は lab から名前で届く。PC のポートは、ほかのアプリとぶつからないよう開けない
 services:
   lab:
     build:
@@ -23,16 +24,11 @@ services:
     image: eclipse-mosquitto:2.0.23
     volumes:
       - ./labs/iot/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
-    ports:
-      - "127.0.0.1:${MQTT_PORT:-1883}:1883"
-      - "127.0.0.1:${MQTT_WS_PORT:-9001}:9001"
 
   web:
     image: nginx:1.31-alpine
     volumes:
       - ./labs/network/web:/usr/share/nginx/html:ro
-    ports:
-      - "127.0.0.1:${WEB_PORT:-8080}:80"
 
 volumes:
   home:

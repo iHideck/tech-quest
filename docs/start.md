@@ -67,6 +67,5 @@ Codespaces は、GitHub の無料枠の中で使えます。使い終わった�
 
 | こんなとき | どうするか |
 |---|---|
-| `make start` で「port is already allocated」と出る | ほかのアプリが同じポートを使っています。`WEB_PORT=18080 MQTT_PORT=11883 MQTT_WS_PORT=19001 make start` のように、空いている番号にします |
 | `make start` がとても遅い・止まる | Docker Desktop の設定で、メモリを 4GB 以上にします |
 | 何をしても直らない | `make reset` で、まっさらに戻します |
