@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>名前解決の順番</title>
+  <desc>アプリ（curl）が名前 web のアドレスを知りたいとき、1. まず /etc/hosts を見るが、web は書いていない。2. /etc/resolv.conf の nameserver の行から、DNS サーバーが 127.0.0.11 だと知る。3. DNS サーバーに「web の A レコードは？」と問い合わせる。4. 答え 172.23.0.3 を受け取る。5. アプリは 172.23.0.3 の web につなぐ。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">名前解決の順番</text>
+
+  <rect x="24" y="150" width="160" height="96" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="104" y="184" font-size="17" font-weight="bold" fill="#1e40af" text-anchor="middle">アプリ</text>
+  <text x="104" y="208" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937" text-anchor="middle">curl http://web/</text>
+  <text x="104" y="230" font-size="13" fill="#374151" text-anchor="middle">「web」はどこ？</text>
+
+  <rect x="248" y="60" width="224" height="84" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <text x="262" y="86" font-size="14" font-weight="bold" fill="#374151">1. /etc/hosts を見る</text>
+  <text x="262" y="108" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">172.23.0.4  lab</text>
+  <text x="262" y="130" font-size="13" fill="#dc2626">web は書いていない</text>
+
+  <rect x="248" y="178" width="224" height="84" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <text x="262" y="204" font-size="14" font-weight="bold" fill="#374151">2. /etc/resolv.conf を見る</text>
+  <text x="262" y="226" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">nameserver 127.0.0.11</text>
+  <text x="262" y="248" font-size="13" fill="#374151">問い合わせ先が分かる</text>
+
+  <rect x="584" y="150" width="192" height="112" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="598" y="178" font-size="16" font-weight="bold" fill="#5b21b6">DNS サーバー</text>
+  <text x="598" y="200" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">127.0.0.11</text>
+  <text x="598" y="224" font-size="13" fill="#374151">名前とアドレスの</text>
+  <text x="598" y="244" font-size="13" fill="#374151">対応を答える</text>
+
+  <rect x="584" y="316" width="192" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="598" y="344" font-size="16" font-weight="bold" fill="#166534">web</text>
+  <text x="598" y="370" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">172.23.0.3</text>
+
+  <path d="M184,172 C214,150 218,110 244,104" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="184" y1="220" x2="244" y2="220" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="472" y1="200" x2="580" y2="200" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="526" y="170" font-size="13" font-weight="bold" fill="#5b21b6" text-anchor="middle">3. 問い</text>
+  <text x="526" y="190" font-size="13" fill="#374151" text-anchor="middle">web の A は？</text>
+
+  <path d="M584,252 C480,302 220,302 120,250" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="340" y="312" font-size="13" font-weight="bold" fill="#5b21b6" text-anchor="middle">4. 答え 172.23.0.3</text>
+
+  <path d="M104,248 V356 H578" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="330" y="378" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">5. そのアドレスにつなぐ</text>
+</svg>

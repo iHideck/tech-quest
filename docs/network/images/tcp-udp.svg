@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>途中で 1 つ失われたとき（TCP と UDP）</title>
+  <desc>3 つのデータを送る途中で 2 つ目が失われたとき。TCP では、受け手が「2 がまだ」と ACK で知らせ、送り手が 2 を送り直すので、受け手は 1・2・3 を順番どおりにそろえて受け取る。UDP は確かめも送り直しもしないので、受け手は 1 と 3 だけを受け取る。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="440" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">途中で 1 つ失われたとき</text>
+
+  <rect x="24" y="56" width="368" height="364" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="44" y="84" font-size="17" font-weight="bold" fill="#166534">TCP（確かめて送り直す）</text>
+  <g font-size="13" fill="#374151" text-anchor="middle">
+    <text x="96" y="110">送り手</text>
+    <text x="320" y="110">受け手</text>
+  </g>
+  <line x1="96" y1="118" x2="96" y2="352" stroke="#9ca3af" stroke-width="2"/>
+  <line x1="320" y1="118" x2="320" y2="352" stroke="#9ca3af" stroke-width="2"/>
+  <g font-size="14" font-weight="bold" fill="#1f2937">
+    <line x1="98" y1="134" x2="316" y2="150" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <text x="150" y="134">1</text>
+    <line x1="98" y1="170" x2="206" y2="178" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="150" y="168">2</text>
+    <text x="214" y="186" fill="#dc2626">✕ 失われた</text>
+    <line x1="98" y1="206" x2="316" y2="222" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <text x="150" y="206">3</text>
+  </g>
+  <line x1="318" y1="246" x2="100" y2="262" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="208" y="246" font-size="13" fill="#374151" text-anchor="middle">ACK「2 がまだ届かない」</text>
+  <line x1="98" y1="290" x2="316" y2="306" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="150" y="288" font-size="14" font-weight="bold" fill="#1f2937">2（送り直し）</text>
+  <rect x="44" y="364" width="328" height="40" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="208" y="389" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">受け手に 1・2・3 がそろう</text>
+
+  <rect x="408" y="56" width="368" height="364" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="428" y="84" font-size="17" font-weight="bold" fill="#9a3412">UDP（確かめない）</text>
+  <g font-size="13" fill="#374151" text-anchor="middle">
+    <text x="480" y="110">送り手</text>
+    <text x="704" y="110">受け手</text>
+  </g>
+  <line x1="480" y1="118" x2="480" y2="352" stroke="#9ca3af" stroke-width="2"/>
+  <line x1="704" y1="118" x2="704" y2="352" stroke="#9ca3af" stroke-width="2"/>
+  <g font-size="14" font-weight="bold" fill="#1f2937">
+    <line x1="482" y1="134" x2="700" y2="150" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <text x="534" y="134">1</text>
+    <line x1="482" y1="170" x2="590" y2="178" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="534" y="168">2</text>
+    <text x="598" y="186" fill="#dc2626">✕ 失われた</text>
+    <line x1="482" y1="206" x2="700" y2="222" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <text x="534" y="206">3</text>
+  </g>
+  <text x="592" y="270" font-size="13" fill="#374151" text-anchor="middle">ACK も送り直しもない</text>
+  <rect x="428" y="364" width="328" height="40" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <text x="592" y="389" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="middle">受け手には 1 と 3 だけ。2 は失われたまま</text>
+</svg>

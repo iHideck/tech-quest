@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" width="800" height="280" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>netns と veth で作る 2 台の PC</title>
+  <desc>練習用の Linux の中に、pc1 と pc2 という 2 つの netns を作り、1 本の veth でつなぐ。両端の名前はどちらも eth0。pc1 は 192.168.2.10/24、pc2 は 192.168.2.20/24。</desc>
+  <rect width="800" height="280" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">netns と veth で作る 2 台の PC</text>
+
+  <rect x="24" y="56" width="752" height="204" rx="12" fill="#f9fafb" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="44" y="84" font-size="14" font-weight="bold" fill="#374151">練習用の Linux（lab）1 台の中</text>
+
+  <rect x="64" y="104" width="220" height="132" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="84" y="134" font-size="17" font-weight="bold" fill="#1e40af">pc1</text>
+  <text x="84" y="156" font-size="13" fill="#374151">netns。線・アドレス・経路表を</text>
+  <text x="84" y="174" font-size="13" fill="#374151">別に持つ小さな PC</text>
+  <rect x="212" y="190" width="56" height="32" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="240" y="211" font-size="14" font-family="Menlo,Consolas,monospace" fill="#1e40af" text-anchor="middle">eth0</text>
+  <text x="78" y="211" font-size="14" font-family="Menlo,Consolas,monospace" fill="#1f2937">192.168.2.10/24</text>
+
+  <rect x="516" y="104" width="220" height="132" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="536" y="134" font-size="17" font-weight="bold" fill="#166534">pc2</text>
+  <text x="536" y="156" font-size="13" fill="#374151">netns。pc1 とは別の</text>
+  <text x="536" y="174" font-size="13" fill="#374151">ネットワークの設定を持つ</text>
+  <rect x="532" y="190" width="56" height="32" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="560" y="211" font-size="14" font-family="Menlo,Consolas,monospace" fill="#166534" text-anchor="middle">eth0</text>
+  <text x="596" y="211" font-size="14" font-family="Menlo,Consolas,monospace" fill="#1f2937">192.168.2.20/24</text>
+
+  <line x1="268" y1="206" x2="532" y2="206" stroke="#ea580c" stroke-width="4"/>
+  <circle cx="268" cy="206" r="5" fill="#ea580c"/>
+  <circle cx="532" cy="206" r="5" fill="#ea580c"/>
+  <text x="400" y="184" font-size="15" font-weight="bold" fill="#9a3412" text-anchor="middle">veth</text>
+  <text x="400" y="232" font-size="13" fill="#374151" text-anchor="middle">両端で 1 組の仮想 LAN ケーブル</text>
+</svg>

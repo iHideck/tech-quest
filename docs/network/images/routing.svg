@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>ルーターが 2 つのネットワークをつなぐ</title>
+  <desc>tokyo（10.3.1.10/24）と osaka（10.3.2.10/24）の間に router がある。router は eth0 に 10.3.1.1、eth1 に 10.3.2.1 を持ち、ip_forward が 1。tokyo の経路表は default via 10.3.1.1、osaka は default via 10.3.2.1。tokyo から osaka へのパケットは、router を通ると、IP の宛先は 10.3.2.10 のまま、TTL は 64 から 63 に減り、イーサネットの MAC アドレスは付けかえられる。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">ルーターが 2 つのネットワークをつなぐ</text>
+
+  <rect x="24" y="60" width="200" height="120" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="40" y="88" font-size="17" font-weight="bold" fill="#1e40af">tokyo</text>
+  <text x="40" y="112" font-size="14" font-family="Menlo,Consolas,monospace" fill="#1f2937">10.3.1.10/24</text>
+  <text x="40" y="142" font-size="13" fill="#374151">経路表</text>
+  <text x="40" y="162" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">default via 10.3.1.1</text>
+
+  <rect x="300" y="60" width="200" height="120" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="316" y="88" font-size="17" font-weight="bold" fill="#9a3412">router</text>
+  <text x="316" y="112" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">eth0 10.3.1.1/24</text>
+  <text x="316" y="134" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">eth1 10.3.2.1/24</text>
+  <text x="316" y="162" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">ip_forward = 1</text>
+
+  <rect x="576" y="60" width="200" height="120" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="592" y="88" font-size="17" font-weight="bold" fill="#166534">osaka</text>
+  <text x="592" y="112" font-size="14" font-family="Menlo,Consolas,monospace" fill="#1f2937">10.3.2.10/24</text>
+  <text x="592" y="142" font-size="13" fill="#374151">経路表</text>
+  <text x="592" y="162" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">default via 10.3.2.1</text>
+
+  <line x1="224" y1="120" x2="300" y2="120" stroke="#6b7280" stroke-width="4"/>
+  <line x1="500" y1="120" x2="576" y2="120" stroke="#6b7280" stroke-width="4"/>
+  <text x="262" y="206" font-size="13" fill="#374151" text-anchor="middle">10.3.1.0/24</text>
+  <text x="538" y="206" font-size="13" fill="#374151" text-anchor="middle">10.3.2.0/24</text>
+  <line x1="262" y1="124" x2="262" y2="190" stroke="#9ca3af" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="538" y1="124" x2="538" y2="190" stroke="#9ca3af" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <text x="24" y="246" font-size="14" font-weight="bold" fill="#1f2937">router に着く前のパケット</text>
+  <rect x="24" y="258" width="344" height="92" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="2"/>
+  <text x="40" y="286" font-size="13" font-weight="bold" fill="#5b21b6">イーサネット</text>
+  <text x="128" y="286" font-size="13" fill="#1f2937">tokyo の MAC → router の MAC</text>
+  <text x="40" y="314" font-size="13" font-weight="bold" fill="#9a3412">IP</text>
+  <text x="128" y="314" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">10.3.1.10 → 10.3.2.10</text>
+  <text x="128" y="338" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">TTL 64</text>
+
+  <text x="432" y="246" font-size="14" font-weight="bold" fill="#1f2937">router を出たあとのパケット</text>
+  <rect x="432" y="258" width="344" height="92" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="2"/>
+  <text x="448" y="286" font-size="13" font-weight="bold" fill="#5b21b6">イーサネット</text>
+  <text x="536" y="286" font-size="13" font-weight="bold" fill="#dc2626">router の MAC → osaka の MAC</text>
+  <text x="448" y="314" font-size="13" font-weight="bold" fill="#9a3412">IP</text>
+  <text x="536" y="314" font-size="13" font-family="Menlo,Consolas,monospace" fill="#1f2937">10.3.1.10 → 10.3.2.10</text>
+  <text x="536" y="338" font-size="13" font-family="Menlo,Consolas,monospace" font-weight="bold" fill="#dc2626">TTL 63</text>
+
+  <line x1="372" y1="304" x2="428" y2="304" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="24" y="384" font-size="14" fill="#374151">IP の宛先は最後まで同じ。<tspan fill="#dc2626" font-weight="bold">赤い所</tspan>だけが変わる。</text>
+  <text x="24" y="406" font-size="14" fill="#374151">MAC アドレスは「となりの機械」を指すので線ごとに付けかえ、TTL はルーターを通るたびに 1 減る。</text>
+</svg>
