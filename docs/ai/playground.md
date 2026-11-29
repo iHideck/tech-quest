@@ -3,7 +3,7 @@
 ブラウザの中で、小さなニューラルネットワークが、2 色の点の分かれ目を学びます。形は [04 の回](04-neural-network.md) で作ったものと同じです（入力 2 つ → 隠れ層 → 出力 1 つ）。
 
 <div class="playground" data-playground="ai">
-<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/__REPO__/ai/playground/">サイトで開く</a></p>
+<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/tech-quest/ai/playground/">サイトで開く</a></p>
 </div>
 
 ## 遊び方
