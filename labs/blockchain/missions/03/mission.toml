@@ -1,0 +1,9 @@
+title = "改ざんを見破れ"
+goal = "~/missions/blockchain-03/ledger.json の 20 個のブロックのうち、取引を書きかえられた 1 つ（書きかえた人は、そのブロックのハッシュも計算し直した）を見つけ、その番号を answer.txt に書く"
+lesson = "blockchain/03-chain.md"
+workdir = "~/missions/blockchain-03"
+hints = [
+  "export PYTHONPATH=/labs/blockchain を打ってから、cd ~/missions/blockchain-03 で作業場所に入り、python3 -m minichain verify ledger.json で台帳を確かめましょう",
+  "最初に ❌ が出たブロックは「前のハッシュが合わない」と言っています。そのブロックの中身は書きかわっていません。覚えていた前のブロックのハッシュと、今のハッシュがちがうのです",
+  "書きかえられたのは、最初に ❌ が出たブロックの 1 つ前です。たとえば #13 で前のハッシュが合わないなら、echo 12 > answer.txt と書きます",
+]

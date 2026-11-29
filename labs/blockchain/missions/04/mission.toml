@@ -1,0 +1,9 @@
+title = "ブロックを掘り当てろ"
+goal = "~/missions/blockchain-04/passphrase.txt の合言葉を入れたブロックを、難しさ 6（ハッシュの頭に 0 が 6 個）で掘り、chain.json の最後につなぐ"
+lesson = "blockchain/04-mining.md"
+workdir = "~/missions/blockchain-04"
+hints = [
+  "export PYTHONPATH=/labs/blockchain を打ってから、cd ~/missions/blockchain-04 で作業場所に入り、cat passphrase.txt で合言葉を見ましょう",
+  "python3 -m minichain add chain.json \"データ\" は、chain.json の難しさで掘って、最後につなぎます。データに合言葉を入れます",
+  "例: python3 -m minichain add chain.json \"合言葉 $(cat passphrase.txt)\"。約 1,678 万回の計算が要るので、数秒から数十秒待ちます",
+]

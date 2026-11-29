@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>秘密鍵から公開鍵、公開鍵からアドレス</title>
+  <desc>秘密鍵（32 バイトのでたらめな数）から公開鍵（曲線の上の点 X と Y）を計算し、公開鍵の Keccak-256 の最後の 20 バイトがアドレスになる。矢印の向きにだけ計算でき、逆には戻せない。秘密鍵はだれにも見せず、公開鍵とアドレスはみんなに配ってよい。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="800" height="330" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">秘密鍵から公開鍵、公開鍵からアドレス</text>
+
+  <g text-anchor="middle">
+    <rect x="24" y="64" width="170" height="124" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="109" y="98" font-size="19" font-weight="bold" fill="#991b1b">秘密鍵</text>
+    <text x="109" y="126" font-size="13" fill="#7f1d1d">32 バイトの</text>
+    <text x="109" y="146" font-size="13" fill="#7f1d1d">でたらめな数</text>
+    <text x="109" y="172" font-size="13" fill="#991b1b" font-family="Menlo,Consolas,monospace">4d83626b…</text>
+
+    <rect x="315" y="64" width="170" height="124" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="400" y="98" font-size="19" font-weight="bold" fill="#1e40af">公開鍵</text>
+    <text x="400" y="126" font-size="13" fill="#1e3a8a">曲線の上の点</text>
+    <text x="400" y="146" font-size="13" fill="#1e3a8a">X と Y（64 バイト）</text>
+    <text x="400" y="172" font-size="13" fill="#1e40af" font-family="Menlo,Consolas,monospace">412b17ee…</text>
+
+    <rect x="606" y="64" width="170" height="124" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="691" y="98" font-size="19" font-weight="bold" fill="#166534">アドレス</text>
+    <text x="691" y="126" font-size="13" fill="#14532d">20 バイト</text>
+    <text x="691" y="146" font-size="13" fill="#14532d">送り先の名前になる</text>
+    <text x="691" y="172" font-size="13" fill="#166534" font-family="Menlo,Consolas,monospace">0x9a71e6db…</text>
+
+    <text x="254" y="106" font-size="13" fill="#4b5563">楕円曲線の計算</text>
+    <text x="545" y="90" font-size="13" fill="#4b5563">Keccak-256 の</text>
+    <text x="545" y="106" font-size="13" fill="#4b5563">最後の 20 バイト</text>
+    <g font-size="13" font-weight="bold" fill="#dc2626">
+      <text x="254" y="176">✕ 戻せない</text>
+      <text x="545" y="176">✕ 戻せない</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke-width="2">
+    <path d="M198,120 L309,120" stroke="#6b7280" marker-end="url(#arrow)"/>
+    <path d="M489,120 L600,120" stroke="#6b7280" marker-end="url(#arrow)"/>
+    <path d="M311,152 L202,152" stroke="#dc2626" stroke-dasharray="5 4" marker-end="url(#arrow-red)"/>
+    <path d="M602,152 L493,152" stroke="#dc2626" stroke-dasharray="5 4" marker-end="url(#arrow-red)"/>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="24" y="214" width="170" height="92" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="109" y="248" font-size="16" font-weight="bold" fill="#991b1b">自分だけが持つ</text>
+    <text x="109" y="276" font-size="13" fill="#7f1d1d">だれにも見せない</text>
+    <text x="109" y="294" font-size="13" fill="#7f1d1d">署名を作るのに使う</text>
+
+    <rect x="315" y="214" width="461" height="92" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="545" y="248" font-size="16" font-weight="bold" fill="#166534">みんなに配ってよい</text>
+    <text x="545" y="276" font-size="13" fill="#14532d">公開鍵で、署名が本物かを確かめる</text>
+    <text x="545" y="294" font-size="13" fill="#14532d">アドレスで、だれのものかを見分ける</text>
+  </g>
+</svg>

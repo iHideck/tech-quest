@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>ブロックの中身</title>
+  <desc>ブロックは、番号・前のハッシュ・マークルルート・ナンスが入ったヘッダーと、データが入った本体でできている。データはまとめてマークルルートになり、ヘッダーを SHA-256 にかけた値が、このブロックのハッシュになる。このハッシュは、次のブロックの前のハッシュになる。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="380" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">ブロックの中身（#2 の例）</text>
+
+  <rect x="24" y="60" width="420" height="296" rx="10" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+  <text x="40" y="88" font-size="15" font-weight="bold" fill="#1f2937">ヘッダー</text>
+  <g font-size="14">
+    <rect x="40" y="100" width="388" height="36" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="2"/>
+    <text x="54" y="124" fill="#374151">番号</text>
+    <text x="196" y="124" fill="#1f2937" font-family="Menlo,Consolas,monospace">2</text>
+    <rect x="40" y="142" width="388" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="54" y="166" fill="#1e40af">前のハッシュ</text>
+    <text x="196" y="166" fill="#1e40af" font-family="Menlo,Consolas,monospace">a4c4c19d1d31…</text>
+    <rect x="40" y="184" width="388" height="36" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="54" y="208" fill="#9a3412">マークルルート</text>
+    <text x="196" y="208" fill="#9a3412" font-family="Menlo,Consolas,monospace">46c32978a4e5…</text>
+    <rect x="40" y="226" width="388" height="36" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="2"/>
+    <text x="54" y="250" fill="#374151">ナンス</text>
+    <text x="196" y="250" fill="#1f2937" font-family="Menlo,Consolas,monospace">0</text>
+    <text x="250" y="250" font-size="13" fill="#6b7280">（04 で使う）</text>
+  </g>
+  <text x="40" y="290" font-size="15" font-weight="bold" fill="#1f2937">本体（データ）</text>
+  <rect x="40" y="302" width="388" height="38" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="54" y="327" font-size="14" fill="#9a3412" font-family="Menlo,Consolas,monospace">bob -&gt; carol 3</text>
+  <path d="M410,302 C 452,280 452,226 432,206" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="458" y="268" font-size="13" fill="#9a3412">まとめて</text>
+  <text x="458" y="286" font-size="13" fill="#9a3412">1 つに</text>
+
+  <g text-anchor="middle">
+    <rect x="566" y="110" width="160" height="70" rx="10" fill="#1f2937"/>
+    <text x="646" y="142" font-size="18" font-weight="bold" fill="#ffffff" font-family="Menlo,Consolas,monospace">SHA-256</text>
+    <text x="646" y="164" font-size="13" fill="#e5e7eb">ヘッダーをハッシュに</text>
+
+    <rect x="546" y="222" width="200" height="66" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="646" y="248" font-size="14" font-weight="bold" fill="#166534">このブロックのハッシュ</text>
+    <text x="646" y="272" font-size="14" fill="#166534" font-family="Menlo,Consolas,monospace">907146880158…</text>
+
+    <text x="646" y="326" font-size="13" fill="#4b5563">次の #3 の</text>
+    <text x="646" y="344" font-size="13" fill="#4b5563">「前のハッシュ」になる</text>
+  </g>
+  <g fill="none" stroke="#6b7280" stroke-width="2">
+    <path d="M444,145 L560,145" marker-end="url(#arrow)"/>
+    <path d="M646,180 L646,216" marker-end="url(#arrow)"/>
+    <path d="M646,290 L646,306" marker-end="url(#arrow)"/>
+  </g>
+</svg>

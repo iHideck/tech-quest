@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>ハッシュ関数は、データの指紋を作る</title>
+  <desc>hello、Hello、6.9 MB の長い文章を SHA-256 に入れると、どれも 64 文字のハッシュが出てくる。hello と Hello のハッシュは全くちがう。下に、一方向・少し変えると全く変わる・衝突しにくい、の 3 つの性質が並ぶ。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="430" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">ハッシュ関数は、データの指紋を作る</text>
+
+  <g text-anchor="middle">
+    <text x="139" y="72" font-size="13" fill="#6b7280">入れるデータ（長さは自由）</text>
+    <rect x="24" y="84" width="230" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="139" y="112" font-size="16" fill="#1e40af" font-family="Menlo,Consolas,monospace">hello</text>
+    <rect x="24" y="140" width="230" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="139" y="168" font-size="16" fill="#1e40af" font-family="Menlo,Consolas,monospace">Hello</text>
+    <rect x="24" y="196" width="230" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="139" y="224" font-size="15" fill="#1e40af">長い文章（6.9 MB）</text>
+
+    <rect x="318" y="106" width="164" height="112" rx="10" fill="#1f2937"/>
+    <text x="400" y="158" font-size="22" font-weight="bold" fill="#ffffff" font-family="Menlo,Consolas,monospace">SHA-256</text>
+    <text x="400" y="188" font-size="13" fill="#e5e7eb">ハッシュ関数</text>
+
+    <text x="661" y="72" font-size="13" fill="#6b7280">出てくるハッシュ（いつも 64 文字）</text>
+    <rect x="546" y="84" width="230" height="44" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="661" y="111" font-size="15" fill="#166534" font-family="Menlo,Consolas,monospace">2cf24dba…38b9824</text>
+    <rect x="546" y="140" width="230" height="44" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="661" y="167" font-size="15" fill="#166534" font-family="Menlo,Consolas,monospace">185f8db3…6381969</text>
+    <rect x="546" y="196" width="230" height="44" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="661" y="223" font-size="15" fill="#166534" font-family="Menlo,Consolas,monospace">90433fcb…0b6b14f</text>
+  </g>
+
+  <g fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M256,106 L314,140"/>
+    <path d="M256,162 L314,162"/>
+    <path d="M256,218 L314,184"/>
+    <path d="M486,140 L542,108"/>
+    <path d="M486,162 L542,162"/>
+    <path d="M486,184 L542,216"/>
+  </g>
+
+  <g>
+    <rect x="24" y="270" width="240" height="140" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="40" y="300" font-size="17" font-weight="bold" fill="#9a3412">① 一方向</text>
+    <text x="40" y="330" font-size="14" fill="#7c2d12">データ → ハッシュは計算できる</text>
+    <text x="40" y="354" font-size="14" fill="#7c2d12">ハッシュ → データには戻せない</text>
+    <text x="40" y="386" font-size="13" fill="#9a3412">中身を見せずに比べられる</text>
+
+    <rect x="280" y="270" width="240" height="140" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <text x="296" y="300" font-size="17" font-weight="bold" fill="#115e59">② 少し変えると全く変わる</text>
+    <text x="296" y="330" font-size="14" fill="#134e4a">1 文字ちがうだけで、</text>
+    <text x="296" y="354" font-size="14" fill="#134e4a">ハッシュは別物になる</text>
+    <text x="296" y="386" font-size="13" fill="#115e59">なだれ効果と呼ぶ</text>
+
+    <rect x="536" y="270" width="240" height="140" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="552" y="300" font-size="17" font-weight="bold" fill="#5b21b6">③ 衝突しにくい</text>
+    <text x="552" y="330" font-size="14" fill="#4c1d95">同じハッシュになる</text>
+    <text x="552" y="354" font-size="14" fill="#4c1d95">2 つのデータを見つけられない</text>
+    <text x="552" y="386" font-size="13" fill="#5b21b6">ハッシュが同じなら中身も同じ</text>
+  </g>
+</svg>

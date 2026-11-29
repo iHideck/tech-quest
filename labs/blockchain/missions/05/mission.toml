@@ -1,0 +1,9 @@
+title = "コントラクトに合言葉を刻め"
+goal = "~/missions/blockchain-05/order.txt に書いてあるアカウントから、掲示板のコントラクトの write を呼び、合言葉を書き込む"
+lesson = "blockchain/05-transactions.md"
+workdir = "~/missions/blockchain-05"
+hints = [
+  "cd ~/missions/blockchain-05 で作業場所に入り、cat order.txt と cat Board.sol を見ましょう。掲示板の住所（アドレス）・書き込むアカウントの番号・合言葉・関数の形が分かります",
+  "アカウントの秘密鍵は、anvil が起きたときに出した anvil.log の Private Keys にあります。sed -n '/Private Keys/,/Wallet/p' anvil.log で見られます",
+  "例: cast send 掲示板のアドレス \"write(string)\" \"合言葉\" --private-key そのアカウントの秘密鍵。cast call 掲示板のアドレス \"message()(string)\" で、書けたかを確かめます",
+]

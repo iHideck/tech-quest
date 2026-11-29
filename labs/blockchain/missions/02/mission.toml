@@ -1,0 +1,9 @@
+title = "本物の注文書を見抜け"
+goal = "~/missions/blockchain-02 の keys/ からお店の公開鍵を shop.txt のアドレスで見つけ、orders/ の注文書のうち、お店の署名が合う本物の名前を answer.txt に 1 行に 1 つずつ書く"
+lesson = "blockchain/02-signature.md"
+workdir = "~/missions/blockchain-02"
+hints = [
+  "cd ~/missions/blockchain-02 で作業場所に入り、cat shop.txt でお店のアドレスを見ましょう。keys/ の 3 つの公開鍵のうち、アドレスが同じになるものが、お店の鍵です",
+  "公開鍵からアドレスを作る手順は、レッスンの address 関数です。address keys/key-a.pem のように、3 つの鍵で試します",
+  "お店の鍵で、注文書を 1 通ずつ確かめます。例: openssl dgst -sha256 -verify keys/お店の鍵.pem -signature orders/order-1.sig orders/order-1.txt。Verified OK と出たものだけを answer.txt に書きます",
+]

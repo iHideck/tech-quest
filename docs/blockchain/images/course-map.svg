@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" width="800" height="290" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>ブロックチェーン・暗号資産のコースの地図</title>
+  <desc>1 本の道に、01 ハッシュ関数（sha256sum で改ざんを見つける）、02 電子署名（openssl で本物を見抜く）、03 ブロックをつなぐ（minichain で書きかえを見破る）、04 マイニング（minichain mine でブロックを掘る）、05 取引とコントラクト（anvil と cast で送金して呼び出す）、ボス戦（curl でノードの台帳をそろえる）が順に並ぶ。</desc>
+  <rect width="800" height="290" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">コースの地図</text>
+
+  <path d="M70,110 H730" fill="none" stroke="#e5e7eb" stroke-width="14" stroke-linecap="round"/>
+  <path d="M70,110 H730" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="70" y="66" font-size="13" fill="#6b7280" text-anchor="middle">スタート</text>
+  <text x="730" y="66" font-size="13" fill="#6b7280" text-anchor="middle">ゴール</text>
+
+  <g text-anchor="middle">
+    <circle cx="70" cy="110" r="30" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="70" y="117" font-size="19" font-weight="bold" fill="#1e40af">01</text>
+    <text x="70" y="172" font-size="14" font-weight="bold" fill="#1e40af">ハッシュ関数</text>
+    <text x="70" y="194" font-size="13" fill="#374151">改ざんを見つける</text>
+    <text x="70" y="216" font-size="13" fill="#6b7280" font-family="Menlo,Consolas,monospace">sha256sum</text>
+
+    <circle cx="202" cy="110" r="30" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="202" y="117" font-size="19" font-weight="bold" fill="#5b21b6">02</text>
+    <text x="202" y="172" font-size="14" font-weight="bold" fill="#5b21b6">電子署名</text>
+    <text x="202" y="194" font-size="13" fill="#374151">本物を見抜く</text>
+    <text x="202" y="216" font-size="13" fill="#6b7280" font-family="Menlo,Consolas,monospace">openssl</text>
+
+    <circle cx="334" cy="110" r="30" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="334" y="117" font-size="19" font-weight="bold" fill="#166534">03</text>
+    <text x="334" y="172" font-size="14" font-weight="bold" fill="#166534">ブロックをつなぐ</text>
+    <text x="334" y="194" font-size="13" fill="#374151">書きかえを見破る</text>
+    <text x="334" y="216" font-size="13" fill="#6b7280" font-family="Menlo,Consolas,monospace">minichain</text>
+
+    <circle cx="466" cy="110" r="30" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="466" y="117" font-size="19" font-weight="bold" fill="#9a3412">04</text>
+    <text x="466" y="172" font-size="14" font-weight="bold" fill="#9a3412">マイニング</text>
+    <text x="466" y="194" font-size="13" fill="#374151">ブロックを掘る</text>
+    <text x="466" y="216" font-size="13" fill="#6b7280" font-family="Menlo,Consolas,monospace">minichain mine</text>
+
+    <circle cx="598" cy="110" r="30" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <text x="598" y="117" font-size="19" font-weight="bold" fill="#115e59">05</text>
+    <text x="598" y="172" font-size="14" font-weight="bold" fill="#115e59">取引とコントラクト</text>
+    <text x="598" y="194" font-size="13" fill="#374151">送金して呼び出す</text>
+    <text x="598" y="216" font-size="13" fill="#6b7280" font-family="Menlo,Consolas,monospace">anvil・cast</text>
+
+    <circle cx="730" cy="110" r="34" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+    <text x="730" y="116" font-size="16" font-weight="bold" fill="#991b1b">ボス</text>
+    <text x="730" y="172" font-size="14" font-weight="bold" fill="#991b1b">ボス戦</text>
+    <text x="730" y="194" font-size="13" fill="#374151">台帳をそろえる</text>
+    <text x="730" y="216" font-size="13" fill="#6b7280" font-family="Menlo,Consolas,monospace">curl</text>
+  </g>
+
+  <text x="24" y="264" font-size="13" fill="#4b5563">どの回も「図でしくみを知る → コマンドを打つ → ミッション」の順。最後のボス戦で、全部を組み合わせる。</text>
+</svg>
