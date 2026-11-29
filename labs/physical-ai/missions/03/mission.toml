@@ -1,0 +1,9 @@
+title = "ドローンをホバリングさせよ"
+goal = "荷物を積んで重くなったドローンを高さ 2 m に浮かべる。~/missions/physical-ai-03/gains.toml のゲインで、行き過ぎ 10% 以下・落ち着くまで 4 秒以下・残る誤差 0.01 m 以下をすべて満たす"
+lesson = "physical-ai/03-pid.md"
+workdir = "~/missions/physical-ai-03"
+hints = [
+  "cd ~/missions/physical-ai-03 で入り、python3 /labs/physical-ai/drone.py --drone drone.toml --kp 10 --ki 10 --kd 4 のように、ゲインを変えながらグラフを見ましょう",
+  "上がるのが遅いときは kp を、揺れるときは kd を上げます。kp を上げたら、kd もいっしょに上げると揺れにくくなります。残る誤差は ki で消し、行き過ぎるなら ki を下げます",
+  "kp を 30〜50、kd を 10〜20、ki を 10〜15 のあたりで試してみましょう",
+]
