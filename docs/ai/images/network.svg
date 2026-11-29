@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+  <title>層を重ねる：順伝播と逆伝播</title>
+  <desc>入力層の 2 つのニューロンが、隠れ層の 4 つのニューロンにすべてつながり、隠れ層の 4 つが出力層の 1 つにつながる。順伝播では、入力から出力へ順に計算する。出力と正解のずれ（例: 出力 0.93、正解 1）を、逆伝播でうしろから前へ配り、それぞれの重みを勾配降下で少しずつ動かす。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="38" font-size="20" font-weight="bold" fill="#1f2937">層を重ねる：順伝播と逆伝播</text>
+  <g stroke="#9ca3af" stroke-width="1.5">
+    <line x1="150" y1="182" x2="380" y2="142"/>
+    <line x1="150" y1="182" x2="380" y2="195"/>
+    <line x1="150" y1="182" x2="380" y2="248"/>
+    <line x1="150" y1="182" x2="380" y2="301"/>
+    <line x1="150" y1="262" x2="380" y2="142"/>
+    <line x1="150" y1="262" x2="380" y2="195"/>
+    <line x1="150" y1="262" x2="380" y2="248"/>
+    <line x1="150" y1="262" x2="380" y2="301"/>
+    <line x1="380" y1="142" x2="610" y2="222"/>
+    <line x1="380" y1="195" x2="610" y2="222"/>
+    <line x1="380" y1="248" x2="610" y2="222"/>
+    <line x1="380" y1="301" x2="610" y2="222"/>
+  </g>
+  <circle cx="150" cy="182" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="150" y="187" font-size="15" font-weight="bold" fill="#1e40af" text-anchor="middle">x₁</text>
+  <circle cx="150" cy="262" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="150" y="267" font-size="15" font-weight="bold" fill="#1e40af" text-anchor="middle">x₂</text>
+  <circle cx="380" cy="142" r="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="380" cy="195" r="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="380" cy="248" r="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="380" cy="301" r="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="610" cy="222" r="24" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <g font-size="15" font-weight="bold" text-anchor="middle">
+    <text x="150" y="126" fill="#1e40af">入力層</text>
+    <text x="380" y="112" fill="#5b21b6">隠れ層</text>
+    <text x="610" y="176" fill="#166534">出力層</text>
+  </g>
+  <line x1="130" y1="78" x2="630" y2="78" stroke="#2563eb" stroke-width="4" marker-end="url(#blue)"/>
+  <text x="380" y="68" font-size="15" font-weight="bold" fill="#1e40af" text-anchor="middle">順伝播：入力から出力へ、順に計算する</text>
+  <rect x="652" y="170" width="124" height="104" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <g font-size="14" fill="#1f2937">
+    <text x="666" y="196">出力 0.93</text>
+    <text x="666" y="220">正解 1</text>
+    <text x="666" y="252" font-weight="bold" fill="#991b1b">ずれ −0.07</text>
+  </g>
+  <line x1="630" y1="344" x2="130" y2="344" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 6" marker-end="url(#red)"/>
+  <text x="380" y="372" font-size="15" font-weight="bold" fill="#991b1b" text-anchor="middle">逆伝播：ずれを、うしろから前へ配る</text>
+  <text x="380" y="400" font-size="13" fill="#4b5563" text-anchor="middle">どの重みも「重み − 学習率 × 傾き」で少しずつ動かす（02 の回の勾配降下と同じ）</text>
+</svg>

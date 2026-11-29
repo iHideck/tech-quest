@@ -1,0 +1,9 @@
+title = "XOR を解け"
+goal = "~/missions/ai-04 の config.toml と xor.py の逆伝播を直して、ちがう乱数の種で 5 回学習させても、毎回 XOR を全問正解させる"
+lesson = "ai/04-neural-network.md"
+workdir = "~/missions/ai-04"
+hints = [
+  "誤差が増えていくのは、坂を下るはずが登っているからです。逆伝播の出発点 d_out の、ずれの向き（引き算の順番）を確かめましょう",
+  "隠れ層のニューロンが 1 つでは、線を 1 本しか引けません。config.toml の hidden を増やしましょう",
+  "d_out = (out - y) / len(X) に直し、hidden を 8 くらいにします。数が少ないと、重みの初めの値しだいで解けないことがあります",
+]

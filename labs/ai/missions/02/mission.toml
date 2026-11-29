@@ -1,0 +1,9 @@
+title = "学習率を見つけろ"
+goal = "~/missions/ai-02/config.toml の学習率と回数（20 回まで）を決めて、data.csv に当てはめた直線の誤差を、目標より小さくする"
+lesson = "ai/02-gradient-descent.md"
+workdir = "~/missions/ai-02"
+hints = [
+  "python3 train.py で、1 回ごとの w と誤差が出ます。誤差がほとんど減らないなら、学習率が小さすぎます",
+  "学習率を 10 倍ずつ大きくして試しましょう。誤差が増えていったら大きすぎ（発散）なので、1 つ前の値の 3 倍くらいを試します",
+  "for lr in 0.001 0.01 0.1 1; do sed -i \"s/^learning_rate = .*/learning_rate = $lr/\" config.toml; echo \"$lr $(python3 train.py --quiet)\"; done で、学習率ごとの最後の誤差を並べて比べられます",
+]

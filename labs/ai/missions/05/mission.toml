@@ -1,0 +1,9 @@
+title = "温度をあやつれ"
+goal = "~/missions/ai-05/sampling.py の softmax（温度付き、大きな数でもあふれない）と sample_top_k（上位 k 個から確率どおりに選ぶ）を書き、毎回ちがう数で確かめる採点に通る"
+lesson = "ai/05-llm.md"
+workdir = "~/missions/ai-05"
+hints = [
+  "softmax は、点数を温度で割ってから exp し、合計で割ります。点数が 1000 だと exp があふれるので、先にいちばん大きい値を引きます（確率は変わりません）",
+  "sample_top_k は、np.argsort(logits)[::-1][:k] で点数の高い k 個の番号を取り出し、その k 個だけで softmax します",
+  "選ぶのは rng.choice(len(top), p=確率) です。返すのは、k 個の中の何番めかではなく、もとの logits での番号（top[選んだ番め]）です",
+]
