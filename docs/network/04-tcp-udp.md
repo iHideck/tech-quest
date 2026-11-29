@@ -319,7 +319,7 @@ cat ~/missions/network-04/order.txt
 🚩 ミッション network-04「ノックに応えよ」
    目標: visitor が house のどこかのポートをノックし続けている。そのポートを突き止めて house で待ち受け、届いた言葉を ~/missions/network-04/received.txt に保存する
    作業場所: ~/missions/network-04
-   教材: https://ihideck.github.io/__REPO__/network/04-tcp-udp/
+   教材: https://ihideck.github.io/tech-quest/network/04-tcp-udp/
 
 準備ができました。できたら lab check network-04、困ったら lab hint network-04
 🚪 指令

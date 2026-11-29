@@ -253,7 +253,7 @@ cat ~/missions/network-01/order.txt
 🚩 ミッション network-01「パケットを捕まえろ」
    目標: 指令書 order.txt に書かれた web のページへの HTTP の要求を捕まえて、~/missions/network-01/capture.pcap に保存する
    作業場所: ~/missions/network-01
-   教材: https://ihideck.github.io/__REPO__/network/01-layers/
+   教材: https://ihideck.github.io/tech-quest/network/01-layers/
 
 準備ができました。できたら lab check network-01、困ったら lab hint network-01
 🕵️ 指令

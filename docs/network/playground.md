@@ -3,7 +3,7 @@
 PC のブラウザで `http://shop.lab/` を開いてから、ページが届くまでの旅を、1 歩ずつ進めて見る図です。
 
 <div class="playground" data-playground="network">
-<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/__REPO__/network/playground/">サイトで開く</a></p>
+<p>この図は、サイトで開くと動きます。<a href="https://ihideck.github.io/tech-quest/network/playground/">サイトで開く</a></p>
 </div>
 
 ## 見どころ

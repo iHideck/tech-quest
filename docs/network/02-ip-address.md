@@ -276,7 +276,7 @@ cat ~/missions/network-02/order.txt
 🚩 ミッション network-02「2 台の PC をつなげ」
    目標: red と blue という 2 つの netns を veth でつなぎ、指令書のサブネットのアドレスを付けて、red から blue へ ping を通す
    作業場所: ~/missions/network-02
-   教材: https://ihideck.github.io/__REPO__/network/02-ip-address/
+   教材: https://ihideck.github.io/tech-quest/network/02-ip-address/
 
 準備ができました。できたら lab check network-02、困ったら lab hint network-02
 🖧 指令

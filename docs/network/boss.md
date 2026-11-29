@@ -41,7 +41,7 @@ cat ~/missions/network-boss/order.txt
 🚩 ミッション network-boss「つながらない！を解決せよ」
    目標: 社内ネットワークの故障をすべて直して、desk から curl http://api.corp:8080/status の返事が取れるようにする
    作業場所: ~/missions/network-boss
-   教材: https://ihideck.github.io/__REPO__/network/boss/
+   教材: https://ihideck.github.io/tech-quest/network/boss/
 
 準備ができました。できたら lab check network-boss、困ったら lab hint network-boss
 🚨 緊急

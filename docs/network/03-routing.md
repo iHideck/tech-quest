@@ -362,7 +362,7 @@ cat ~/missions/network-03/order.txt
 🚩 ミッション network-03「ルーターを作れ」
    目標: west と east の 2 つのネットワークの間を、ルーター gw が中継するように直し、west から east へ ping を通す
    作業場所: ~/missions/network-03
-   教材: https://ihideck.github.io/__REPO__/network/03-routing/
+   教材: https://ihideck.github.io/tech-quest/network/03-routing/
 
 準備ができました。できたら lab check network-03、困ったら lab hint network-03
 🛰️ 指令

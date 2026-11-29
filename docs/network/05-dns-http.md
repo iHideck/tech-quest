@@ -487,7 +487,7 @@ cat ~/missions/network-05/order.txt
 🚩 ミッション network-05「名前で呼べるようにせよ」
    目標: town の DNS サーバー（dnsmasq）を直して、guest から http://shop.lab/ を開くと、引っ越した新しい店のページが出るようにする
    作業場所: ~/missions/network-05
-   教材: https://ihideck.github.io/__REPO__/network/05-dns-http/
+   教材: https://ihideck.github.io/tech-quest/network/05-dns-http/
 
 準備ができました。できたら lab check network-05、困ったら lab hint network-05
 🏪 指令
