@@ -165,12 +165,13 @@ sudo ip -n laptop link set eth0 up
 sudo ip -n cloud link set eth0 up
 ```
 
-cloud で、Web サーバーを裏で動かします。`python3 -m http.server` は、フォルダの中身を Web で見せる小さなサーバーです。
+cloud で、Web サーバーを裏で動かします。`python3 -m http.server` は、フォルダの中身を Web で見せる小さなサーバーです。起きて待ち受けを始めるまで、1 秒待ちます。
 
 ```bash
 mkdir -p ~/site
 echo "<h1>ようこそ、hello.lab へ</h1>" > ~/site/index.html
 sudo ip netns exec cloud python3 -m http.server 80 --bind 10.5.0.80 --directory ~/site > /dev/null 2>&1 &
+sleep 1
 ```
 
 dnsmasq の設定ファイルを書いて、cloud で起こします。
