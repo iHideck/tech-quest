@@ -11,23 +11,23 @@ lab = [
   "cryptography>=51.0.1",
   "gymnasium>=1.2",
   "matplotlib>=3.10",
-  "mujoco>=4.1.0",
-  "numpy>=2.2",
+  "mujoco>=4.2.0",
+  "numpy>=2.6.0",
   "paho-mqtt>=2.1",
   "pandas>=3.1.2",
   "plotext>=5.3",
-  "pyopengl>=3.1",
+  "pyopengl>=4.0.0",
   "requests>=2.32",
   "scikit-learn>=1.10.0",
 ]
 # サイトを作る道具
 site = [
   "markdown-callouts>=0.4",
-  "zensical>=0.1.6",
+  "zensical>=0.1.8",
 ]
 dev = [
   "pytest>=8.4",
-  "ruff>=0.17.7",
+  "ruff>=0.17.8",
 ]
 
 [tool.uv]
